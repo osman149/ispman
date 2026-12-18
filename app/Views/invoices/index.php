@@ -1,3 +1,7 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('nav.dashboard'), 'url' => '/'],
+  ['label' => __('nav.invoices'), 'url' => '/invoices'],
+]]) ?>
 <div class="page-head"><h1><?= e(__('nav.invoices')) ?></h1><?php if (can('invoices.create')): ?><a class="btn btn-primary" href="<?= e(url('/invoices/create')) ?>"><i class="bi bi-plus-lg me-1"></i><?= e(__('invoices.new')) ?></a><?php endif; ?></div>
 <div data-ajax-list>
   <form data-filter class="card card-body mb-3" action="<?= e(url('/invoices')) ?>" method="get"><div class="row g-2">

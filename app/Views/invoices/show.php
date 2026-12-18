@@ -1,3 +1,8 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('nav.dashboard'), 'url' => '/'],
+  ['label' => __('nav.invoices'), 'url' => '/invoices'],
+  ['label' => $i['invoice_no'], 'url' => null],
+]]) ?>
 <?php $i = $invoice; $due = due_of($i); $open = in_array($i['status'], ['issued', 'partially_paid', 'overdue'], true); ?>
 <div class="page-head"><div><h1><?= e($i['invoice_no']) ?> <?= inv_badge($i['status']) ?></h1><div class="text-muted"><a href="<?= e(url('/customers/' . $i['customer_id'])) ?>"><?= e($customer['full_name']) ?></a> · <?= e($customer['customer_code']) ?></div></div>
   <div class="d-flex flex-wrap gap-2"><a class="btn btn-outline-secondary" target="_blank" href="<?= e(url('/invoices/' . $i['id'] . '/pdf')) ?>"><i class="bi bi-file-earmark-pdf me-1"></i><?= e(__('invoices.pdf')) ?></a>

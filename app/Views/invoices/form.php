@@ -1,3 +1,8 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('nav.dashboard'), 'url' => '/'],
+  ['label' => __('nav.invoices'), 'url' => '/invoices'],
+  ['label' => $title, 'url' => null],
+]]) ?>
 <div class="page-head"><h1><?= e($title) ?></h1><a class="btn btn-outline-secondary" href="<?= e(url('/invoices')) ?>"><?= e(__('common.cancel')) ?></a></div>
 <form method="post" action="<?= e(url('/invoices')) ?>" novalidate><?= csrf_field() ?><input type="hidden" name="token" value="<?= e($token) ?>">
 <fieldset class="group"><legend><?= e(__('common.customer')) ?></legend><?= \App\Core\View::partial('partials/customer_picker', ['customer' => $customer, 'errors' => $errors]) ?></fieldset>
