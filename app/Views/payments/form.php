@@ -1,3 +1,8 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('nav.dashboard'), 'url' => '/'],
+  ['label' => __('nav.payments'), 'url' => '/payments'],
+  ['label' => $title, 'url' => null],
+]]) ?>
 <div class="page-head"><h1><?= e($title) ?></h1><a class="btn btn-outline-secondary" href="<?= e(url('/payments')) ?>"><?= e(__('common.cancel')) ?></a></div>
 <form method="post" action="<?= e(url('/payments')) ?>" novalidate id="payForm"><?= csrf_field() ?><input type="hidden" name="idem" value="<?= e($idem) ?>">
 <div class="row g-3"><div class="col-lg-7">

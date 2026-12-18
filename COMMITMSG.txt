@@ -1,5 +1,5 @@
-Phase 6: Billing and invoice UI enhancement
+Phase 7: Payment management UI enhancement
 
-- Added breadcrumb navigation to invoice list, show, and create/edit form views
+- Added breadcrumb navigation to payment list, show, and create form views
 - Consistent page-head layout matching global design system
 - All static checks pass (11/11)

@@ -1,3 +1,7 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('nav.dashboard'), 'url' => '/'],
+  ['label' => __('nav.payments'), 'url' => '/payments'],
+]]) ?>
 <div class="page-head"><h1><?= e(__('nav.payments')) ?></h1><?php if (can('payments.collect')): ?><a class="btn btn-primary" href="<?= e(url('/payments/create')) ?>"><i class="bi bi-cash-coin me-1"></i><?= e(__('payments.collect')) ?></a><?php endif; ?></div>
 <div data-ajax-list>
   <form data-filter class="card card-body mb-3" action="<?= e(url('/payments')) ?>" method="get"><div class="row g-2">

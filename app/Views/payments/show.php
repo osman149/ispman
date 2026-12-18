@@ -1,3 +1,8 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('nav.dashboard'), 'url' => '/'],
+  ['label' => __('nav.payments'), 'url' => '/payments'],
+  ['label' => 'receipt #' . e($p['receipt_no']), 'url' => null],
+]]) ?>
 <?php $p = $payment; ?>
 <div class="page-head"><div><h1><?= e(__('payments.receipt')) ?> <?= e($p['receipt_no']) ?> <?= inv_badge($p['status']) ?></h1><div class="text-muted"><a href="<?= e(url('/customers/' . $p['customer_id'])) ?>"><?= e($customer['full_name']) ?></a> · <?= e($customer['customer_code']) ?></div></div>
   <div class="d-flex gap-2"><a class="btn btn-outline-secondary" target="_blank" href="<?= e(url('/payments/' . $p['id'] . '/pdf')) ?>"><i class="bi bi-file-earmark-pdf me-1"></i><?= e(__('invoices.pdf')) ?></a><a class="btn btn-teal" href="<?= e(url('/payments/create?customer_id=' . $p['customer_id'])) ?>"><?= e(__('payments.collect')) ?></a></div></div>
