@@ -32,6 +32,7 @@ $nav = [
   ]],
   [__('nav.group.admin'), [
     ['/users', 'bi-person-gear', 'nav.users', 'users.view'],
+    ['/resellers', 'bi-diagram-2', 'nav.resellers', 'resellers.view'],
     ['/employees', 'bi-person-badge', 'nav.employees', 'employees.view'],
     ['/importexport', 'bi-cloud-arrow-up-down', 'nav.importexport', 'importexport.import'],
     ['/areas', 'bi-geo-alt', 'nav.areas', 'areas.manage'],
@@ -96,6 +97,7 @@ $company = SettingsService::get('company.name', 'Baizid Online (BOL)');
           <button class="btn btn-light d-flex align-items-center gap-2" data-bs-toggle="dropdown"><i class="bi bi-person-circle"></i><span class="d-none d-md-inline"><?= e($u['name']) ?></span></button>
           <div class="dropdown-menu dropdown-menu-end">
             <div class="px-3 py-1 text-muted small"><?= e($u['role_name']) ?></div>
+            <?php if (!empty($u['reseller_id'])): ?><a class="dropdown-item" href="<?= e(url('/my-wallet')) ?>"><i class="bi bi-wallet2 me-2"></i><?= e(__('resellers.my_wallet')) ?></a><?php endif; ?>
             <form method="post" action="<?= e(url('/logout')) ?>"><?= csrf_field() ?><button class="dropdown-item"><i class="bi bi-box-arrow-right me-2"></i><?= e(__('common.logout')) ?></button></form>
           </div>
         </div>

@@ -1,4 +1,4 @@
-# Upgrading an Existing Install (Phase 7)
+# Upgrading an Existing Install (Phase 8)
 
 Upgrades are additive. Existing customers, invoices, payments, ledger rows, settings, routes and tables are preserved.
 
@@ -20,9 +20,19 @@ Upgrades are additive. Existing customers, invoices, payments, ledger rows, sett
    php tests/static_check.php
    ```
 
-6. Check **Admin → Users/Roles** for new permissions and grant them where needed.
+6. Check **Admin → Users/Roles** for new permissions (`resellers.view`, `resellers.manage`) and grant them where needed.
 
 ## Version-specific notes
+
+### Phase 7 → 8
+
+- No new migration is required: `resellers`, `users.reseller_id`, `payments.reseller_id` and `reseller_wallet_transactions` already exist from earlier migrations.
+- `config/app.php` version string is now `1.8.0-phase8`.
+- New `ResellerService` and `ResellerController` manage partner CRUD and the partner wallet (top-up / commission / correction / statement).
+- `reseller_wallet` added to `PaymentService::METHODS`. Collecting a customer payment by Reseller Wallet debits the reseller wallet inside the atomic payment transaction and writes `reseller_wallet_transactions` plus a ledger entry.
+- New permissions `resellers.view` / `resellers.manage` are seeded; grant them via **Admin → Users/Roles**.
+- New nav entry: Resellers under Administration; `/my-wallet` is available to linked reseller users.
+- Language keys added (English; Bengali falls back).
 
 ### Phase 4 → 5
 
@@ -56,7 +66,7 @@ Point the domain back to the previous release directory and restore the database
 - [ ] Backup downloaded and `bin/verify_backup.php` passes.
 - [ ] `config/env.php` and `storage/` preserved.
 - [ ] Pending migrations applied, including `014_fix_bengali_templates.sql`.
-- [ ] Seeder re-run; new permissions granted.
-- [ ] `/tickets`, `/inventory`, `/integrations`, `/network/topology`, `/ai` all open without 500 errors.
+- [ ] Seeder re-run; new permissions granted (`resellers.view`, `resellers.manage`).
+- [ ] `/tickets`, `/inventory`, `/integrations`, `/network/topology`, `/ai`, `/resellers`, `/my-wallet` all open without 500 errors.
 - [ ] Static check, PHP lint and runtime health check pass.
 - [ ] Cron entries updated in cPanel.

@@ -2,9 +2,9 @@
 
 **Company:** Baizid Online (BOL)  
 **Website:** https://www.baizid.online  
-**Current Phase:** Phase 7 complete (Testing & Production) — all phases 1–7 delivered  
+**Current Phase:** Phase 8 complete (Reseller/Partner Management) — all phases 1–8 delivered  
 **Last Updated:** 2026-12-18  
-**Version:** 1.7.0-phase7 (`config/app.php`)
+**Version:** 1.8.0-phase8 (`config/app.php`)
 
 ---
 
@@ -177,6 +177,15 @@
 - [x] Repaired mojibake Bengali templates in `013_phase6_integrations.sql`; added idempotent repair migration `014_fix_bengali_templates.sql`
 - [x] Removed UTF-8 BOMs from first-party PHP/SQL; static check prevents regressions
 - [x] Production docs: `docs/DEPLOYMENT.md`, `docs/TESTING.md`, `docs/UPGRADING.md`, `docs/BACKUP_RECOVERY.md`; status/README/TODO/ARCHITECTURE refreshed
+
+### Phase 8 — Reseller/Partner Management ✅ DONE
+- [x] `ResellerService` — partner CRUD, wallet balance cache, credit/debit movements, top-up/correction/commission with double-entry ledger, `NumberSequence` reseller codes (`RSL-0001`…)
+- [x] `ResellerController` — index/show/create/store/edit/update/toggle/wallet/topup/commission/adjust/statement/myWallet; read-only `/my-wallet` for linked reseller users
+- [x] Views: `app/Views/resellers/` (index, form, show, wallet, statement, my_wallet, `_movements` partial)
+- [x] Routes: `/resellers`, `/resellers/create`, `/resellers/{id}`, `/resellers/{id}/edit`, `/resellers/{id}/toggle`, `/resellers/{id}/wallet`, `/resellers/{id}/wallet/{topup,commission,adjust}`, `/resellers/{id}/statement`, `/my-wallet`
+- [x] `reseller_wallet` added to `PaymentService::METHODS`; debits reseller wallet inside the atomic payment transaction with ledger + `reseller_wallet_transactions`
+- [x] Permissions `resellers.view`/`resellers.manage` added to Seeder (accountant + reseller roles); nav entry under Administration
+- [x] Language keys added (English); Bengali falls back to English
 
 ---
 

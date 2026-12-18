@@ -68,4 +68,5 @@ Job types are already defined: provision, update_rate, suspend, reactivate, remo
 * **Phase 5 — DONE** AI assistant, forecast, churn, anomalies, automated reports, optional encrypted provider keys.
 * **Phase 6 — DONE** SMS, WhatsApp, email (vendored PHPMailer), notification queue/logs, network topology.
 * **Phase 7 — DONE** Static checks, CLI preflight, backup verifier, migration repair, production docs. See `docs/TESTING.md`, `docs/DEPLOYMENT.md`, `docs/UPGRADING.md`, `docs/BACKUP_RECOVERY.md`.
+* **Phase 8 — DONE** Reseller/partner management: partner CRUD, partner wallet (top-up/commission/correction/statement), reseller wallet as a payment method, audit + double-entry ledger, `NumberSequence` partner codes (`RSL-0001`), `resellers.view`/`resellers.manage` permissions and nav entry.
 

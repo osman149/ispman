@@ -48,6 +48,15 @@
 - [x] Production deployment, upgrade, testing and recovery documentation
 - [x] Route import, access-level, superglobal and encoding regressions fixed
 
+## Phase 8: Reseller/Partner Management ✅ DONE
+- [x] `ResellerService` — partner CRUD, wallet balance cache, credit/debit movements, top-up/correction/commission with double-entry ledger, `NumberSequence` partner codes (`RSL-0001`)
+- [x] `ResellerController` — index/show/create/store/edit/update/toggle/wallet/topup/commission/adjust/statement/myWallet; read-only `/my-wallet` for linked reseller users
+- [x] Views under `app/Views/resellers/` (index, form, show, wallet, statement, my_wallet, `_movements` partial)
+- [x] Routes: `/resellers`, `/resellers/create`, `/resellers/{id}`, `/resellers/{id}/edit`, `/resellers/{id}/toggle`, `/resellers/{id}/wallet`, `/resellers/{id}/wallet/{topup,commission,adjust}`, `/resellers/{id}/statement`, `/my-wallet`
+- [x] `reseller_wallet` added to `PaymentService::METHODS`; wallet debited inside the atomic payment transaction with ledger + `reseller_wallet_transactions`
+- [x] Permissions `resellers.view`/`resellers.manage` added to Seeder; nav entry under Administration
+- [x] English language keys added (Bengali falls back to English)
+
 ### On-site verification (blocked locally — no MySQL/env.php)
 - [ ] Run `tests/run.php` and `tests/agent_e2e.php` against a throwaway `*_test` DB, record results in `PROJECT_STATUS.md`
 - [ ] Run `php bin/system_check.php --runtime` on the target host

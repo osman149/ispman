@@ -53,6 +53,7 @@ php tests/agent_e2e.php HOST bol_test USER PASS
 | AI | Open assistant/forecast/churn/anomalies/reports without an API key; save encrypted key in settings and test provider. |
 | Integrations | Configure one SMS/email/WhatsApp channel, use Test, queue an event, process queue, inspect delivery log. |
 | Topology | Open `/network/topology`; routers and connections render read-only from live data. |
+| Resellers | Create a partner (code/name/phone/commission/credit limit); toggle status; top up wallet with cash/bank/bKash/Nagad/Rocket; pay commission; adjust wallet; verify movements appear and balance updates. Collect a customer payment by Reseller Wallet — verify the reseller wallet is debited inside the payment transaction and `reseller_wallet_transactions` is written. Open `/my-wallet` as a linked reseller user (read-only). Open the wallet statement page. |
 
 ## 4. Data integrity & security verification
 

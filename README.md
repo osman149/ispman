@@ -1,4 +1,4 @@
-# BOL ISP Manager — Phases 1–7 (Testing & Production)
+# BOL ISP Manager — Phase 8 (Reseller/Partner Management)
 
 Billing and network management for **Baizid Online (BOL)**, Chattogram. Pure PHP 8.2+, MySQL 8 / MariaDB 10.4+, Bootstrap 5, vanilla JS. No framework. Runs on cPanel shared hosting, a VPS, and XAMPP.
 
@@ -14,6 +14,7 @@ Billing and network management for **Baizid Online (BOL)**, Chattogram. Pure PHP
 | 5 | AI intelligence | Local deterministic assistant (English + Bangla), revenue forecast, churn risk, anomaly detection, PDF reports, optional encrypted OpenAI/Claude/Gemini keys |
 | 6 | Integrations | SMS (generic HTTP / BulkSMSBD / Infobip), WhatsApp (Meta Cloud / generic JSON), email via vendored PHPMailer, notification queue + logs, network topology view, `bin/notify.php` |
 | 7 | Testing & production | Static route/view/security checks, CLI preflight, backup verifier, migration repair, deployment/testing/upgrade/recovery docs |
+| 8 | Reseller/partner management | Reseller CRUD, partner wallet (top-up / commission / correction / statement), reseller wallet as a payment method, audit + double-entry ledger, `NumberSequence` partner codes |
 
 Full status: `PROJECT_STATUS.md`. Roadmap/history: `TODO.md`.
 
@@ -63,7 +64,7 @@ php tests/agent_e2e.php H DB_test U P  server + real agent + simulated router (D
 ```
 
 ## Testing
-See `docs/TESTING.md` for the full smoke matrix, backup drill (`docs/BACKUP_RECOVERY.md`) and cPanel go-live checklist. In this workspace no MySQL server or `config/env.php` exists, so DB-backed suites and runtime health checks were **not** run locally; PHP lint (217 files), `tests/static_check.php` (11 checks) and `tests/agent_unit.php` (42 assertions) pass.
+See `docs/TESTING.md` for the full smoke matrix, backup drill (`docs/BACKUP_RECOVERY.md`) and cPanel go-live checklist. In this workspace no MySQL server or `config/env.php` exists, so DB-backed suites and runtime health checks were **not** run locally; PHP lint (218 files), `tests/static_check.php` (11 checks) and `tests/agent_unit.php` (42 assertions) pass.
 
 ## Security notes
 * `config/env.php` holds DB credentials and the **encryption key**. Back it up separately: without it, stored router passwords and integration secrets cannot be decrypted. It is created `0600`.

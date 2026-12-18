@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 use App\Controllers\{NetworkController, NetworkTopologyController, AgentApiController, AccountingController, AdjustmentController, AgentController, AiController, BillingController, EmployeeController, ImportExportController, IntegrationController, InventoryController, InvoiceController, PaymentController, RefundController, ReportController, StatementController, TicketController, AreaController, AuditController, AuthController, CustomerController, DashboardController, InstallController,
-    NotificationController, PackageController, RouterController, SearchController, SettingsController, UserController};
+    NotificationController, PackageController, ResellerController, RouterController, SearchController, SettingsController, UserController};
 
 /** @var App\Core\Router $router */
 
@@ -35,6 +35,21 @@ $router->post('/customers/{id}', [CustomerController::class, 'update'], ['perm:c
 $router->post('/customers/{id}/status', [CustomerController::class, 'status'], ['perm:customers.edit']);
 $router->post('/customers/{id}/delete', [CustomerController::class, 'destroy'], ['perm:customers.delete']);
 $router->post('/customers/{id}/connections/{connId}/reveal', [CustomerController::class, 'revealPassword'], ['perm:customers.edit']);
+
+// Phase 8: resellers / partner wallet
+$router->get('/resellers', [ResellerController::class, 'index'], ['perm:resellers.view']);
+$router->get('/resellers/create', [ResellerController::class, 'create'], ['perm:resellers.manage']);
+$router->post('/resellers', [ResellerController::class, 'store'], ['perm:resellers.manage']);
+$router->get('/resellers/{id}', [ResellerController::class, 'show'], ['perm:resellers.view']);
+$router->get('/resellers/{id}/edit', [ResellerController::class, 'edit'], ['perm:resellers.manage']);
+$router->post('/resellers/{id}', [ResellerController::class, 'update'], ['perm:resellers.manage']);
+$router->post('/resellers/{id}/toggle', [ResellerController::class, 'toggle'], ['perm:resellers.manage']);
+$router->get('/resellers/{id}/wallet', [ResellerController::class, 'wallet'], ['perm:resellers.view']);
+$router->post('/resellers/{id}/wallet/topup', [ResellerController::class, 'topup'], ['perm:resellers.manage']);
+$router->post('/resellers/{id}/wallet/commission', [ResellerController::class, 'commission'], ['perm:resellers.manage']);
+$router->post('/resellers/{id}/wallet/adjust', [ResellerController::class, 'adjust'], ['perm:resellers.manage']);
+$router->get('/resellers/{id}/statement', [ResellerController::class, 'statement'], ['perm:resellers.view']);
+$router->get('/my-wallet', [ResellerController::class, 'myWallet'], ['auth']);
 
 // Packages
 $router->get('/packages', [PackageController::class, 'index'], ['perm:packages.view']);

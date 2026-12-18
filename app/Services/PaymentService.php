@@ -3,11 +3,12 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Core\{Auth, Database};
+use App\Services\{ResellerService};
 use App\Support\{Accounts, Money};
 
 final class PaymentService
 {
-    public const METHODS = ['cash', 'bkash', 'nagad', 'rocket', 'bank', 'card'];
+    public const METHODS = ['cash', 'bkash', 'nagad', 'rocket', 'bank', 'card', 'reseller_wallet'];
     private const MAX_AMOUNT = '10000000.00';
 
     /**
@@ -50,6 +51,11 @@ final class PaymentService
                     $byId = array_column($open, null, 'id');
                     $open = [];
                     foreach ($chosen as $cid) { if (!isset($byId[$cid])) { throw new \DomainException(__('billing.invoice_not_open')); } $open[] = $byId[$cid]; }
+                }
+                if ($method === 'reseller_wallet') {
+                    $resellerId = (int) Database::value('SELECT reseller_id FROM customers WHERE id = ? FOR UPDATE', [$customerId]);
+                    if (!$resellerId) { throw new \DomainException(__('billing.reseller_required')); }
+                    ResellerService::debit($resellerId, Money::fromMinor($amtMinor), 'customer_payment', 'payment', $pid);
                 }
                 $remaining = $amtMinor; $allocated = 0;
                 foreach ($open as $inv) {
