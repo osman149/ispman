@@ -1,0 +1,12 @@
+.git
+.gitignore
+COMMITMSG.txt
+tagmsg.txt
+config/env.php
+storage/
+tests/
+agent/
+docs/
+lib/dompdf/vendor/
+lib/PHPMailer/
+.github/

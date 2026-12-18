@@ -1,5 +1,6 @@
-Use universal GitHub-hosted ispman.png logo across all views
+Add Dockerfile and GitHub Actions for GHCR publishing
 
-- Replace local img/logo.svg references with https://github.com/osman149/ispman/blob/main/public/assets/img/ispman.png
-- Updated: admin layout, portal layout, admin login, portal login, portal register, installer wizard
-- All static checks pass (11/11)
+- Dockerfile: PHP 8.2 Apache image with required extensions, document root set to public/
+- .github/workflows/docker.yml: builds and pushes to ghcr.io/osman149/ispman on push to main and tags
+- .dockerignore: excludes git, storage, tests, agent, docs, vendored libs
+- Populates GitHub Packages section with container images
