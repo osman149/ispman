@@ -9,7 +9,7 @@
 [![Bootstrap 5](https://img.shields.io/badge/Bootstrap-5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com)
 [![cPanel Ready](https://img.shields.io/badge/cPanel-Shared%20%2F%20VPS-FFA100?style=for-the-badge&logo=cpanel&logoColor=white)](#installation)
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](#license)
-[![Phase 9](https://img.shields.io/badge/Phase-9%20Usage%20%26%20Walled%20Garden-28a745?style=for-the-badge)](#phase-roadmap)
+[![Phase 12](https://img.shields.io/badge/Phase-12%20Complete%20%2F%20All%20Modules-28a745?style=for-the-badge)](#phase-roadmap)
 
 </div>
 
@@ -179,15 +179,17 @@ flowchart LR
 | Phase | Area | Status |
 |-------|------|--------|
 | 1 | Foundation — framework, installer, RBAC, audit hash-chain | ✅ Done |
-| 2 | Billing & accounting | ✅ Done |
-| 2b–3b | Dashboard & customer portal | ✅ Done |
-| 3 | Network automation (RouterOS agent) | ✅ Done |
-| 4a–4e | Operations — tickets, inventory, staff, reports, import/export | ✅ Done |
-| 5 | AI intelligence | ✅ Done |
-| 6 | Integrations — SMS / WhatsApp / email / topology | ✅ Done |
-| 7 | Testing & production hardening | ✅ Done |
-| 8 | Reseller / partner wallet management | ✅ Done |
-| 9 | Usage accounting & walled garden | ✅ Done |
+| 2 | Design System & Global Application Shell — reusable components, layouts, dashboard | ✅ Done |
+| 3 | Dashboard completion — KPIs, charts, router health, i18n | ✅ Done |
+| 4 | Customer Management UI — breadcrumbs, tabbed profile (Overview, Personal, Connection, Billing, Payments, Network, Tickets, Activity) | ✅ Done |
+| 5 | Package Management UI — breadcrumbs, create/edit forms | ✅ Done |
+| 6 | Billing & Invoice UI — breadcrumbs, list/show/create views | ✅ Done |
+| 7 | Payment Management UI — breadcrumbs, list/show/create views | ✅ Done |
+| 8 | Direct API Network Management UI — breadcrumbs, routers/PPPoE/Hotspot/Jobs/Reconcile/Diagnostic | ✅ Done |
+| 9 | Settings/System Management UI — breadcrumbs, system/backups/areas | ✅ Done |
+| 10 | MikroTik Direct API Integration — direct PHP-to-MikroTik API-SSL engine, controllers, views, cron | ✅ Done |
+| 11 | Tickets/Support UI — breadcrumbs, index/show/create views | ✅ Done |
+| 12 | Reports/Analytics UI — breadcrumbs, revenue/outstanding/collections/aging/packages | ✅ Done |
 
 ---
 
@@ -328,6 +330,6 @@ MIT License. See [`LICENSE`](LICENSE) for details.
 
 <div align="center">
 
-**BOL ISP Manager** · Baizid Online, Chattogram · Phase 9: Usage Accounting & Walled Garden
+**BOL ISP Manager** · Baizid Online, Chattogram · All Phases Complete (1–12)
 
 </div>

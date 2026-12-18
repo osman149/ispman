@@ -4,7 +4,7 @@
 return [
     'name'           => 'BOL ISP Manager',
     'company'        => 'Baizid Online (BOL)',
-    'version'        => '1.9.0-phase9',
+    'version'        => '1.12.0-phase12',
     'timezone'       => 'Asia/Dhaka',
     'db_timezone'    => '+06:00',
     'default_locale' => 'en',
