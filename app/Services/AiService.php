@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Core\{Auth, Database, Logger};
+use App\Services\AiRateLimiter;
 
 /**
  * Phase 5 — AI Intelligence.
@@ -75,11 +76,25 @@ final class AiService
         }
 
         $cfg = self::config();
+        
+        // Rate limiting check
+        $allowed = AiRateLimiter::check($cfg);
+        if (!$allowed[0]) {
+            $retryAfter = $allowed[2];
+            $bn = self::isBangla($question);
+            $answer = $bn
+                ? 'আপনি রেট লিমিট অতিক্রম করেছেন। ' . $retryAfter . ' সেকেন্ড পর চেষ্টা করুন।'
+                : 'Rate limit exceeded. Please try again in ' . $retryAfter . ' seconds.';
+            return self::result('rate_limited', $answer, null, null, ['retry_after' => $retryAfter], 'local');
+        }
+        
         $start = microtime(true);
         if ($cfg['enabled'] && $cfg['api_key'] !== '') {
             try {
                 $answer = self::providerComplete($cfg, self::systemPrompt(), $question);
                 if ($answer !== '') {
+                    // Record usage for rate limiting
+                    AiRateLimiter::record($cfg);
                     self::logUsage($question, $answer, $cfg, (int) round((microtime(true) - $start) * 1000));
                     return self::result('provider', $answer, null, null, null, $cfg['provider']);
                 }

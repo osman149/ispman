@@ -500,4 +500,77 @@ final class AiController extends Controller
             'analysis' => $analysis,
         ], 'layouts/main');
     }
+
+    // ─────────────────────────── Exports ───────────────────────────
+
+    public function exportUsage(): void
+    {
+        $format = $this->request->query('format', 'csv');
+        $filters = [
+            'provider' => $this->request->query('provider'),
+            'status'   => $this->request->query('status'),
+            'date_from'=> $this->request->query('date_from'),
+            'date_to'  => $this->request->query('date_to'),
+            'user_id'  => $this->request->query('user_id'),
+        ];
+        AiExport::exportUsageLogs($format, $filters);
+    }
+
+    public function exportPredictions(): void
+    {
+        $format = $this->request->query('format', 'csv');
+        $filters = [
+            'category' => $this->request->query('category'),
+            'date_from'=> $this->request->query('date_from'),
+            'date_to'  => $this->request->query('date_to'),
+        ];
+        AiExport::exportPredictions($format, $filters);
+    }
+
+    public function exportRouterHealth(): void
+    {
+        $format = $this->request->query('format', 'csv');
+        AiExport::exportRouterHealth($format);
+    }
+
+    public function exportBusinessHealth(): void
+    {
+        $format = $this->request->query('format', 'csv');
+        AiExport::exportBusinessHealth($format);
+    }
+
+    public function exportAutomation(): void
+    {
+        $format = $this->request->query('format', 'csv');
+        AiExport::exportAutomationRules($format);
+    }
+
+    public function exportApprovals(): void
+    {
+        $format = $this->request->query('format', 'csv');
+        $filters = [
+            'status'   => $this->request->query('status'),
+            'date_from'=> $this->request->query('date_from'),
+            'date_to'  => $this->request->query('date_to'),
+        ];
+        AiExport::exportApprovals($format, $filters);
+    }
+
+    public function exportAnomalies(): void
+    {
+        $format = $this->request->query('format', 'csv');
+        AiExport::exportAnomalies($format);
+    }
+
+    public function exportChurn(): void
+    {
+        $format = $this->request->query('format', 'csv');
+        AiExport::exportChurn($format);
+    }
+
+    public function exportForecast(): void
+    {
+        $format = $this->request->query('format', 'csv');
+        AiExport::exportForecast($format);
+    }
 }

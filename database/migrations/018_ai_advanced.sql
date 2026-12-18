@@ -181,10 +181,26 @@ INSERT IGNORE INTO ai_automation_rules (name, description, category, is_enabled,
   ('Billing Reminder', 'Send intelligent billing reminders to customers with upcoming or overdue dues.', 'billing_reminder', 0, 1, '0 10 * * *', '{"overdue_days_gt": 0}', '{"channel":"notification","template":"payment_reminder"}', NULL),
   ('Network Anomaly Alert', 'Alert on router outages, high CPU, overheating, repeated job failures.', 'network_anomaly', 0, 0, '*/15 * * * *', '{"severity":["high","medium"]}', '{"channel":"notification","escalate":true}', NULL);
 
+-- AI Usage Quotas (for rate limiting and cost tracking)
+CREATE TABLE IF NOT EXISTS ai_usage_quotas (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NULL,
+  provider VARCHAR(40) NOT NULL,
+  date DATE NOT NULL,
+  month CHAR(7) NOT NULL COMMENT 'YYYY-MM',
+  tokens_used INT UNSIGNED NOT NULL DEFAULT 0,
+  cost_usd DECIMAL(10,6) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_quota_user_date (user_id, date),
+  INDEX idx_quota_user_month (user_id, month),
+  CONSTRAINT fk_quota_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Seed built-in AI provider config into settings (overrides from migration 012)
 INSERT IGNORE INTO settings (setting_key, setting_value) VALUES
   ('ai.provider', 'openai'),
   ('ai.model', ''),
   ('ai.temperature', '0.3'),
   ('ai.max_tokens', '800'),
-  ('ai.base_url', '');
+  ('ai.base_url', ''),
+  ('ai.rate_limits', '{"requests_per_minute":20,"requests_per_hour":100,"requests_per_day":500,"tokens_per_day":100000,"tokens_per_month":1000000,"cost_usd_per_day":5.00,"cost_usd_per_month":50.00}');

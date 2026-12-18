@@ -218,6 +218,17 @@ $router->get('/ai/usage', [AiController::class, 'usage'], ['perm:ai.usage']);
 $router->get('/ai/predictive', [AiController::class, 'predictive'], ['perm:ai.view']);
 $router->get('/ai/health', [AiController::class, 'health'], ['perm:ai.view']);
 
+// AI Exports
+$router->get('/ai/export/usage', [AiController::class, 'exportUsage'], ['perm:ai.usage']);
+$router->get('/ai/export/predictions', [AiController::class, 'exportPredictions'], ['perm:ai.view']);
+$router->get('/ai/export/router-health', [AiController::class, 'exportRouterHealth'], ['perm:ai.view']);
+$router->get('/ai/export/business-health', [AiController::class, 'exportBusinessHealth'], ['perm:ai.view']);
+$router->get('/ai/export/automation', [AiController::class, 'exportAutomation'], ['perm:ai.automation']);
+$router->get('/ai/export/approvals', [AiController::class, 'exportApprovals'], ['perm:ai.approvals']);
+$router->get('/ai/export/anomalies', [AiController::class, 'exportAnomalies'], ['perm:ai.view']);
+$router->get('/ai/export/churn', [AiController::class, 'exportChurn'], ['perm:ai.view']);
+$router->get('/ai/export/forecast', [AiController::class, 'exportForecast'], ['perm:ai.view']);
+
 // Phase 6: integrations (SMS/email/WhatsApp) + topology
 $router->get('/integrations', [IntegrationController::class, 'index'], ['perm:integrations.manage']);
 $router->post('/integrations', [IntegrationController::class, 'save'], ['perm:integrations.manage']);

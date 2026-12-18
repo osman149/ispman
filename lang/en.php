@@ -376,6 +376,11 @@ return [
     'ai.health_desc' => 'Real-time health scores for routers and business metrics with factor breakdowns.',
     'ai.no_recurring_problems' => 'No recurring problems detected.',
     'ai.no_data' => 'No data available.',
+    'ai.export' => 'Export', 'ai.export_format' => 'Format', 'ai.export_csv' => 'CSV', 'ai.export_xlsx' => 'Excel (XLSX)',
+    'ai.export_usage' => 'Usage Logs', 'ai.export_predictions' => 'Predictions', 'ai.export_router_health' => 'Router Health',
+    'ai.export_business_health' => 'Business Health', 'ai.export_automation' => 'Automation Rules',
+    'ai.export_approvals' => 'Approvals', 'ai.export_anomalies' => 'Anomalies', 'ai.export_churn' => 'Churn Risk',
+    'ai.export_forecast' => 'Revenue Forecast',
     // Phase 6 - Integrations & Topology
     'nav.integrations' => 'Integrations',
     'nav.topology' => 'Topology',
