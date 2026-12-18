@@ -17,7 +17,7 @@
 
 <div align="center">
 
-> **BOL ISP Manager** — A complete internet service provider management platform for **Baizid Online (BOL)**, Chattogram.  
+> **BOL ISP Manager** — A complete internet service provider management platform by **Baizid Online (BOL)**.  
 > Built on a dependency-free PHP 8.2+ framework. No Laravel. No Composer required. Dompdf and PHPMailer are vendored in `lib/`.
 
 </div>
