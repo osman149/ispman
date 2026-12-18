@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOL ISP Manager — Professional ISP Management Platform</title>
+<style>
+  :root {
+    --navy: #102A43;
+    --blue: #1769AA;
+    --blue2: #2488D8;
+    --teal: #0D9488;
+    --bg: #F4F7FB;
+    --card: #FFFFFF;
+    --text: #1F2937;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --success: #059669;
+    --warning: #D97706;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  img { max-width: 100%; height: auto; display: block; }
+
+  /* Header / Hero */
+  header { background: var(--navy); color: #fff; padding: 72px 0 48px; position: relative; overflow: hidden; }
+  header::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 80% -10%, rgba(36,136,216,0.15), transparent 55%);
+    pointer-events: none;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(13,148,136,0.15); color: var(--teal);
+    padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    border: 1px solid rgba(13,148,136,0.35); margin-bottom: 16px; letter-spacing: 0.5px;
+  }
+  header h1 { font-size: 40px; font-weight: 800; line-height: 1.12; margin-bottom: 18px; letter-spacing: -0.5px; }
+  header p.sub { font-size: 17px; color: #CBD5E1; max-width: 700px; margin-bottom: 24px; line-height: 1.5; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px;
+    border-radius: 10px; font-weight: 700; font-size: 15px; text-decoration: none;
+    transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary { background: var(--blue2); color: #fff; box-shadow: 0 4px 12px rgba(36,136,216,0.25); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(36,136,216,0.35); background: #1c6cc8; }
+  .btn-outline { background: transparent; color: var(--blue2); border: 2px solid var(--blue2); }
+  .btn-outline:hover { background: rgba(36,136,216,0.08); }
+  .stats-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px; margin-top: 40px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .stat { background: rgba(255,255,255,0.06); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); }
+  .stat .num { font-size: 28px; font-weight: 800; color: var(--blue2); display: block; }
+  .stat .lbl { font-size: 12.5px; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.6px; margin-top: 6px; }
+
+  /* Section */
+  section { padding: 72px 0; }
+  section.alt { background: var(--card); }
+  .section-head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+  .section-head .kicker { font-size: 13px; font-weight: 800; color: var(--blue2); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 10px; }
+  .section-head h2 { font-size: 30px; font-weight: 800; color: var(--navy); margin-bottom: 16px; line-height: 1.25; }
+  .section-head p { color: var(--muted); font-size: 16.5px; }
+
+  /* Cards grid */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 28px 24px; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px -8px rgba(16,42,67,0.08); border-color: #D1D5DB; }
+  .card .icon {
+    width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px; font-size: 22px; color: #fff;
+  }
+  .card h3 { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+  .card p { font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+  .card .tag { display: inline-block; margin-top: 16px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.5px; border-radius: 6px; padding: 4px 10px; }
+  .tag-done { background: rgba(5,150,105,0.1); color: var(--success); }
+  .tag-planned { background: rgba(217,119,6,0.1); color: var(--warning); }
+
+  /* Two column feature */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; gap: 32px; } .grid { grid-template-columns: 1fr; } }
+  .feature-image { background: linear-gradient(135deg, var(--navy), var(--blue)); border-radius: 18px; padding: 40px; color: #fff; position: relative; overflow: hidden; }
+  .feature-image::after { content: ''; position: absolute; inset: -50%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='10' cy='10' r='2' fill='white' fill-opacity='0.08'/%3E%3Ccircle cx='90' cy='90' r='2' fill='white' fill-opacity='0.06'/%3E%3Ccircle cx='50' cy='30' r='1.5' fill='white' fill-opacity='0.07'/%3E%3C/svg%3E") repeat; opacity: 0.6; pointer-events: none; }
+  .feature-image h3 { font-size: 24px; font-weight: 800; margin-bottom: 14px; }
+  .feature-image ul { list-style: none; margin-top: 18px; }
+  .feature-image li { margin-bottom: 10px; font-size: 15px; display: flex; align-items: center; gap: 10px; opacity: 0.95; }
+  .feature-image li::before { content: '✔'; color: var(--teal); font-weight: 900; }
+
+  /* Pricing / Edition */
+  .edition { border: 2px solid var(--border); border-radius: 18px; padding: 36px; text-align: center; position: relative; }
+  .edition.featured { border-color: var(--teal); background: linear-gradient(180deg, #FFFFFF 0%, #F0FDFC 100%); box-shadow: 0 20px 40px -12px rgba(13,148,136,0.12); }
+  .ribbon { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--teal); color: #fff; font-size: 11px; font-weight: 800; padding: 4px 16px; border-radius: 6px 6px 10px 10px; letter-spacing: 0.5px; }
+  .edition h3 { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+  .edition .price { font-size: 34px; font-weight: 900; color: var(--blue2); margin-bottom: 6px; }
+  .edition .price span { font-size: 15px; color: var(--muted); font-weight: 600; }
+  .edition p { color: var(--muted); font-size: 14.5px; margin-bottom: 24px; }
+  .edition ul { list-style: none; text-align: left; margin-bottom: 28px; }
+  .edition li { margin-bottom: 8px; font-size: 14px; color: var(--text); }
+  .edition li::before { content: '✓'; color: var(--success); font-weight: 800; margin-right: 8px; }
+
+  /* CTA */
+  .cta { background: var(--navy); color: #fff; border-radius: 20px; padding: 60px 32px; text-align: center; margin-top: 8px; }
+  .cta h2 { font-size: 28px; font-weight: 800; margin-bottom: 14px; }
+  .cta p { color: #CBD5E1; font-size: 16px; margin-bottom: 28px; max-width: 620px; margin-left: auto; margin-right: auto; }
+
+  footer { border-top: 1px solid var(--border); padding: 40px 0; color: var(--muted); font-size: 13px; text-align: center; }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .brand { font-weight: 800; color: var(--navy); font-size: 16px; letter-spacing: -0.5px; }
+  .brand span { color: var(--blue2); }
+
+  /* Chips */
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+  .chip { font-size: 12px; padding: 5px 12px; border-radius: 8px; background: #F1F5F9; color: var(--navy); font-weight: 700; border: 1px solid var(--border); }
+
+  ul.check { list-style: none; margin-top: 12px; }
+  ul.check li { margin-bottom: 8px; font-size: 14.5px; color: var(--text); display: flex; align-items: start; gap: 10px; }
+  ul.check li::before { content: '✓'; color: var(--teal); font-weight: 900; flex-shrink: 0; }
+  .small { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- Header / Hero -->
+<header>
+  <div class="container">
+    <span class="badge">● Open Source · Self-Hosted · cPanel Ready</span>
+    <h1>BOL ISP Manager</h1>
+    <p class="sub">A complete AI-powered Internet Service Provider management platform for Bangladesh — billing, network automation, customer portal, and intelligent analytics in one lightweight PHP application.</p>
+    <div class="hero-actions">
+      <a href="#features" class="btn btn-primary">Explore Features →</a>
+      <a href="https://github.com/osman149/ispman" class="btn btn-outline">GitHub Repo →</a>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><span class="num">5</span><span class="lbl">AI Intelligence Phases</span></div>
+      <div class="stat"><span class="num">18</span><span class="lbl">Migrations (Additive)</span></div>
+      <div class="stat"><span class="num">48+</span><span class="lbl">Database Tables</span></div>
+      <div class="stat"><span class="num">6</span><span class="lbl">LLM Providers</span></div>
+      <div class="stat"><span class="num">2</span><span class="lbl">Languages (EN · BN)</span></div>
+      <div class="stat"><span class="num">42</span><span class="lbl">Unit Tests Passing</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- Features -->
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Core Capabilities</span>
+      <h2>Everything an ISP Needs, Built for Bangladesh</h2>
+      <p>From subscriber lifecycle and billing to MikroTik automation and AI-assisted operations — no framework bloat, no template rewrite, just clean PHP 8.2+ that runs on shared hosting.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="icon" style="background: var(--blue2);">💳</div>
+        <h3>Billing & Payments</h3>
+        <p>Three billing modes (calendar, fixed-monthly, anniversary), pro-rating, invoices, payments, credit/debit notes, refunds, advance balances, dunning, and full double-entry ledger with immutable finance rules.</p>
+        <span class="tag tag-done">Done</span>
+      </div>
+      <div class="card">
+        <div class="icon" style="background: var(--teal);">🌐</div>
+        <h3>Network Automation</h3>
+        <p>BOL Network Agent inside the LAN provisions, suspends, reactivates, and syncs PPP/Hotspot users on MikroTik routers via RouterOS API — never exposing router credentials to the public internet.</p>
+        <span class="tag tag-done">Done</span>
+      </div>
+      <div class="card">
+        <div class="icon" style="background: var(--blue);">🤖</div>
+        <h3>AI Intelligence</h3>
+        <p>Multi-provider LLM (OpenAI, Claude, Gemini, OpenRouter, Groq, Custom), natural-language queries, revenue forecasting, churn prediction, anomaly detection, predictive maintenance, and router/business health scoring.</p>
+        <span class="tag tag-done">Done</span>
+      </div>
+      <div class="card">
+        <div class="icon" style="background: #6366f1;">🎫</div>
+        <h3>Support & Operations</h3>
+        <p>Staff and customer portal ticket system, inventory & stock tracking, employee attendance & tasks, notification queue (SMS/WhatsApp/email), and a full reporting center with CSV/PDF export.</p>
+        <span class="tag tag-done">Done</span>
+      </div>
+      <div class="card">
+        <div class="icon" style="background: #ec4899;">👥</div>
+        <h3>Reseller Management</h3>
+        <p>Partner CRUD, reseller wallets with top-up/commission/correction, wallet-as-payment-method, double-entry ledger, auto-generated partner codes (RSL-0001), and read-only /my-wallet portal.</p>
+        <span class="tag tag-done">Done</span>
+      </div>
+      <div class="card">
+        <div class="icon" style="background: #059669;">🔐</div>
+        <h3>Security & Compliance</h3>
+        <p>Role-based access control, AES-256-GCM encrypted secrets, prompt injection protection (16 patterns), rate limiting with quotas, audit logging with hash-chain integrity, and CSRF protection on all POST routes.</p>
+        <span class="tag tag-done">Done</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI Section -->
+<section class="alt">
+  <div class="container">
+    <div class="two-col">
+      <div class="feature-image">
+        <h3>AI-Assisted ISP Management</h3>
+        <ul>
+          <li>Provider-independent LLM abstraction (6 providers)</li>
+          <li>Natural-language queries in English &amp; Bengali</li>
+          <li>Revenue forecasting &amp; churn risk prediction</li>
+          <li>Network anomaly detection &amp; automated reports</li>
+          <li>Bandwidth exhaustion &amp; recurring problem prediction</li>
+          <li>Router health (0–100) &amp; business health scoring</li>
+          <li>Automation rules with approval workflow</li>
+          <li>CSV / Excel export for all AI data</li>
+          <li>Rate limiting, token quotas &amp; cost ceilings</li>
+        </ul>
+      </div>
+      <div style="padding: 0 10px;">
+        <div class="card" style="border-top: 4px solid var(--teal);">
+          <div style="font-size: 13px; font-weight: 800; color: var(--teal); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px;">AI Security by Design</div>
+          <ul class="check">
+            <li>No hardcoded API keys — encrypted at rest (AES-256-GCM)</li>
+            <li>API keys never displayed after saving</li>
+            <li>Read-only AI diagnostics by default</li>
+            <li>Never exposes router credentials to AI models</li>
+            <li>16-pattern prompt injection detection with audit logging</li>
+            <li>Per-user/provider rate limits and cost ceilings</li>
+            <li>Sensitive data redacted before logging</li>
+            <li>Immutable ai_audit_logs for all AI operations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tech Stack -->
+<section>
+  <div class="container">
+    <div class="section-head" style="max-width: 900px;">
+      <span class="kicker">Technology Stack</span>
+      <h2>Lightweight, Host-Agnostic, Production-Ready</h2>
+      <p>Zero Composer dependencies for core runtime. Dompdf and PHPMailer are vendored in <code>lib/</code>. Runs on cPanel shared hosting, VPS, or XAMPP.</p>
+    </div>
+    <div class="grid">
+      <div class="card" style="text-align: left;">
+        <h3 style="color: var(--blue2);">Backend</h3>
+        <p class="small" style="margin-bottom: 10px;">PHP 8.2+</p>
+        <div class="chips">
+          <span class="chip">PDO / MySQLi</span>
+          <span class="chip">MySQL 8.0 / MariaDB 10.4+</span>
+          <span class="chip">OpenSSL</span>
+          <span class="chip">mbstring</span>
+        </div>
+      </div>
+      <div class="card" style="text-align: left;">
+        <h3 style="color: var(--teal);">Frontend</h3>
+        <p class="small" style="margin-bottom: 10px;">Bootstrap 5 · Vanilla JS</p>
+        <div class="chips">
+          <span class="chip">Responsive Design</span>
+          <span class="chip">Dark Mode</span>
+          <span class="chip">Chart.js</span>
+          <span class="chip">AJAX</span>
+        </div>
+      </div>
+      <div class="card" style="text-align: left;">
+        <h3 style="color: #6366f1;">Infrastructure</h3>
+        <p class="small" style="margin-bottom: 10px;">cPanel · VPS · XAMPP</p>
+        <div class="chips">
+          <span class="chip">Cron Jobs</span>
+          <span class="chip">Dockerfile</span>
+          <span class="chip">GHCR Publishing</span>
+          <span class="chip">Git Versioned</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Roadmap -->
+<section class="alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Delivery Roadmap</span>
+      <h2>All Phases Complete</h2>
+      <p>Phases 1–8 core platform delivered. Phases 13–17 complete the AI-Assisted ISP Management Engine.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3 style="font-size: 16px; margin-bottom: 8px;">Phases 1–8 · Core Platform</h3>
+        <ul class="check" style="font-size: 13.5px;">
+          <li>Framework, RBAC, audit chain, migrations</li>
+          <li>Customers, packages, billing engine</li>
+          <li>Customer portal &amp; dark mode</li>
+          <li>Tickets, inventory, employees, reports</li>
+          <li>BOL Network Agent &amp; MikroTik automation</li>
+          <li>SMS, WhatsApp, email integrations</li>
+          <li>Network topology &amp; reseller wallets</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size: 16px; margin-bottom: 8px;">Phase 13 · AI Provider Abstraction</h3>
+        <ul class="check" style="font-size: 13.5px;">
+          <li>OpenAI, Claude, Gemini, OpenRouter, Groq, Custom</li>
+          <li>Usage logging &amp; encrypted API keys</li>
+          <li>Automation rules + approvals + usage UI</li>
+          <li>Migration 018 (additive schema)</li>
+          <li>English + Bengali translations</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size: 16px; margin-bottom: 8px;">Phase 14 · Predictive Maintenance</h3>
+        <ul class="check" style="font-size: 13.5px;">
+          <li>Bandwidth exhaustion prediction</li>
+          <li>Recurring problem detection</li>
+          <li>Router health score (0–100)</li>
+          <li>Business health score (0–100)</li>
+          <li>/ai/predictive &amp; /ai/health views</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size: 16px; margin-bottom: 8px;">Phase 15 · Rate Limiting &amp; Export</h3>
+        <ul class="check" style="font-size: 13.5px;">
+          <li>Per-user/provider limits &amp; quotas</li>
+          <li>Token quotas &amp; cost ceilings (USD)</li>
+          <li>CSV / XLSX export — 9 report types</li>
+          <li>Export routes for all AI data</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size: 16px; margin-bottom: 8px;">Phase 16 · Security &amp; Audit</h3>
+        <ul class="check" style="font-size: 13.5px;">
+          <li>16-pattern prompt injection detection</li>
+          <li>Centralized audit logging</li>
+          <li>Security keys translated (EN · BN)</li>
+          <li>Rate limiting integrated into AiService</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size: 16px; margin-bottom: 8px;">Phase 17 · Documentation</h3>
+        <ul class="check" style="font-size: 13.5px;">
+          <li>README.md, PROJECT_STATUS.md updated</li>
+          <li>ARCHITECTURE, TESTING, DEPLOYMENT docs</li>
+          <li>UPGRADING &amp; BACKUP_RECOVERY guides</li>
+          <li>11/11 static checks · 42/42 unit tests</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Ready to Modernize Your ISP?</h2>
+  <p>Download BOL ISP Manager from GitHub and deploy on cPanel, VPS, or your own infrastructure in minutes.</p>
+  <div class="hero-actions" style="justify-content: center; margin-top: 4px;">
+    <a href="https://github.com/osman149/ispman" class="btn btn-primary">View on GitHub →</a>
+    <a href="#features" class="btn btn-outline">Feature Tour →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="brand">BOL<span>ISP</span> Manager</div>
+    <div class="small">Baizid Online · Connecting You to a Better Tomorrow · v1.16.0-phase5 · MIT-licensed · <a href="https://github.com/osman149/ispman" style="color: var(--blue2); text-decoration: underline;">github.com/osman149/ispman</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
