@@ -2,7 +2,7 @@
 <div class="auth-wrap">
   <section class="auth-art">
     <svg class="wave" viewBox="0 0 600 800" preserveAspectRatio="none" aria-hidden="true"><path d="M0 560C120 520 180 600 300 560S480 480 600 520V800H0Z" fill="#13315c"/><path d="M0 640C140 600 200 690 330 640S500 580 600 610V800H0Z" fill="#0f9d9a" opacity=".55"/></svg>
-    <img src="<?= e(asset('img/logo.svg')) ?>" alt="BOL" width="56" height="56" class="mb-4" style="position:relative">
+    <img src="https://github.com/osman149/ispman/blob/main/public/assets/img/ispman.png" alt="BOL" width="56" height="56" class="mb-4" style="position:relative">
     <h2>Baizid Online</h2><p><?= e(__('auth.tagline')) ?></p>
   </section>
   <section class="auth-form"><div class="box">

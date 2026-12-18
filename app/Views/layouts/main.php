@@ -66,7 +66,7 @@ $theme = $_COOKIE['bol_theme'] ?? 'system';
 <body data-theme="<?= e($theme) ?>">
 <div class="app">
   <aside class="sidebar" id="sidebar" aria-label="Main navigation">
-    <a class="brand" href="<?= e(url('/')) ?>"><img src="<?= e(asset('img/logo.svg')) ?>" alt=""><span><b>BOL</b><small><?= e($company) ?></small></span></a>
+    <a class="brand" href="<?= e(url('/')) ?>"><img src="https://github.com/osman149/ispman/blob/main/public/assets/img/ispman.png" alt=""><span><b>BOL</b><small><?= e($company) ?></small></span></a>
     <nav>
       <?php foreach ($nav as [$group, $items]): $vis = array_filter($items, fn($i) => can($i[3])); if (!$vis) continue; ?>
         <div class="nav-group"><?= e($group) ?></div>

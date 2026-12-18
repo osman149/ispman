@@ -19,7 +19,7 @@ $c = Session::get('portal_customer');
   <div class="container-xxl">
     <div class="d-flex align-items-center justify-content-between">
       <a class="portal-brand" href="<?= e(url('/portal/dashboard')) ?>">
-        <img src="<?= e(asset('img/logo.svg')) ?>" alt="" width="32" height="32">
+        <img src="https://github.com/osman149/ispman/blob/main/public/assets/img/ispman.png" alt="" width="32" height="32">
         <span><b>BOL</b><small>Customer Portal</small></span>
       </a>
       <?php if ($c): ?>

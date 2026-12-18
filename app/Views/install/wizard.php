@@ -1,6 +1,6 @@
 <?php $flashes = \App\Core\Session::pullFlash(); $steps = [1 => 'install.step1', 2 => 'install.step2', 3 => 'install.step3']; ?>
 <div class="container py-5" style="max-width:760px">
-  <div class="d-flex align-items-center gap-3 mb-4"><img src="<?= e(asset('img/logo.svg')) ?>" width="48" height="48" alt=""><div><h1 class="h4 mb-0"><?= e(__('install.title')) ?></h1><div class="text-muted small">v<?= e(\App\Core\Config::get('version')) ?></div></div>
+  <div class="d-flex align-items-center gap-3 mb-4"><img src="https://github.com/osman149/ispman/blob/main/public/assets/img/ispman.png" width="48" height="48" alt=""><div><h1 class="h4 mb-0"><?= e(__('install.title')) ?></h1><div class="text-muted small">v<?= e(\App\Core\Config::get('version')) ?></div></div>
     <div class="ms-auto small"><?php foreach (\App\Core\Config::get('locales') as $c => $l): ?><a class="ms-2" href="<?= e(url('/lang/' . $c)) ?>"><?= e($l) ?></a><?php endforeach; ?></div></div>
   <div class="wizard-steps"><?php foreach ($steps as $n => $k): ?><span class="<?= $n < $step ? 'done' : ($n === $step ? 'on' : '') ?>"><?= $n ?>. <?= e(__($k)) ?></span><?php endforeach; ?></div>
   <?= \App\Core\View::partial('partials/flash', ['flashes' => $flashes]) ?>

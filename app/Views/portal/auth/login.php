@@ -2,7 +2,7 @@
   <div class="box">
     <div class="card">
       <div class="card-header text-center bg-white pb-3">
-        <img src="<?= e(asset('img/logo.svg')) ?>" alt="" width="48" height="48" class="mb-2">
+        <img src="https://github.com/osman149/ispman/blob/main/public/assets/img/ispman.png" alt="" width="48" height="48" class="mb-2">
         <h4 class="mb-0" style="color:var(--portal-navy)">BOL Customer Portal</h4>
         <p class="text-muted small mb-0"><?= e(__('portal.sign_in_to_your_account')) ?></p>
       </div>

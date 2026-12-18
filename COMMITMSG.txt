@@ -1,3 +1,5 @@
-Update README project logo to GitHub-hosted ispman.png
+Use universal GitHub-hosted ispman.png logo across all views
 
-- Replace local logo.svg reference with https://github.com/osman149/ispman/blob/main/public/assets/img/ispman.png
+- Replace local img/logo.svg references with https://github.com/osman149/ispman/blob/main/public/assets/img/ispman.png
+- Updated: admin layout, portal layout, admin login, portal login, portal register, installer wizard
+- All static checks pass (11/11)
