@@ -1,3 +1,7 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('net.dashboard'), 'url' => '/direct/dashboard'],
+  ['label' => __('net.job_queue'), 'url' => null],
+]]) ?>
 <?php $jobs = $jobs ?? []; $filters = $filters ?? []; $routers = $routers ?? []; $types = $types ?? []; $rows = $jobs['rows'] ?? []; ?>
 <div class="d-flex justify-content-between align-items-start mb-3">
   <div>
@@ -68,7 +72,7 @@
           <td class="text-center"><?= e($j['id'] ?? 0) ?></td>
           <td><?= e($j['router_name'] ?? '—') ?></td>
           <td><?= e($j['job_type'] ?? '') ?></td>
-          <td class="text-center"><span class="badge text-bg-<?= ['succeeded' => 'success', 'failed' => 'danger', 'dead' => 'danger', 'queued' => 'info', 'leased' => 'warning', 'cancelled' => 'secondary'][$j['status'] ?? ''] ?? 'secondary'] ?>"><?= e(__('status.' . ($j['status'] ?? ''))) ?></span></td>
+          <td class="text-center"><span class="badge text-bg-<?= ['succeeded' => 'success', 'failed' => 'danger', 'dead' => 'danger', 'queued' => 'info', 'leased' => 'warning', 'cancelled' => 'secondary'][$j['status'] ?? ''] ?? 'secondary' ?>"><?= e(__('status.' . ($j['status'] ?? ''))) ?></span></td>
           <td class="text-center"><?= e($j['attempts'] ?? 0) ?></td>
           <td class="text-end small"><?= e($j['created_at'] ?? '—') ?></td>
           <td class="text-end small"><?= e($j['finished_at'] ?? '—') ?></td>

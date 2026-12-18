@@ -1,3 +1,8 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('net.dashboard'), 'url' => '/direct/dashboard'],
+  ['label' => __('routers.index'), 'url' => '/direct/routers'],
+  ['label' => $router['name'] ?? '', 'url' => null],
+]]) ?>
 <?php $router = $router ?? []; $health = $health ?? []; $conns = $active_connections ?? 0; $jobs = $recent_jobs ?? []; ?>
 <div class="d-flex justify-content-between align-items-start mb-3">
   <div>

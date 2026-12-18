@@ -1,3 +1,7 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('net.dashboard'), 'url' => '/direct/dashboard'],
+  ['label' => __('net.diagnostic'), 'url' => null],
+]]) ?>
 <?php $results = $results ?? []; $all_pass = $all_pass ?? false; ?>
 <div class="d-flex justify-content-between align-items-start mb-3">
   <div>

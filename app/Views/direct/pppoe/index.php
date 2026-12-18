@@ -1,3 +1,7 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('net.dashboard'), 'url' => '/direct/dashboard'],
+  ['label' => __('net.pppoe'), 'url' => null],
+]]) ?>
 <?php $connections = $connections ?? []; $filters = $filters ?? []; $routers = $routers ?? []; $rows = $connections['rows'] ?? []; ?>
 <div class="d-flex justify-content-between align-items-start mb-3">
   <div>

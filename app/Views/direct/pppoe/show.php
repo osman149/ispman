@@ -1,3 +1,8 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('net.dashboard'), 'url' => '/direct/dashboard'],
+  ['label' => __('net.pppoe'), 'url' => '/direct/pppoe'],
+  ['label' => $connection['username'] ?? '', 'url' => null],
+]]) ?>
 <?php $connection = $connection ?? []; $sessions = $sessions ?? []; $history = $history ?? []; ?>
 <div class="d-flex justify-content-between align-items-start mb-3">
   <div>

@@ -1,3 +1,8 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('net.dashboard'), 'url' => '/direct/dashboard'],
+  ['label' => __('net.hotspot'), 'url' => '/direct/hotspot'],
+  ['label' => $connection['username'] ?? '', 'url' => null],
+]]) ?>
 <?php $connection = $connection ?? []; $sessions = $sessions ?? []; ?>
 <div class="d-flex justify-content-between align-items-start mb-3">
   <div>

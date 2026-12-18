@@ -1,3 +1,8 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('net.dashboard'), 'url' => '/direct/dashboard'],
+  ['label' => __('routers.index'), 'url' => '/direct/routers'],
+  ['label' => $title, 'url' => null],
+]]) ?>
 <?php
 use App\Core\Session;
 $router = $router ?? [];

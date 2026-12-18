@@ -1,3 +1,8 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('net.dashboard'), 'url' => '/direct/dashboard'],
+  ['label' => __('net.hotspot'), 'url' => '/direct/hotspot'],
+  ['label' => $title, 'url' => null],
+]]) ?>
 <?php
 use App\Core\Session;
 $connection = $connection ?? [];

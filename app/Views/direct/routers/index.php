@@ -1,3 +1,7 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('net.dashboard'), 'url' => '/direct/dashboard'],
+  ['label' => __('routers.index'), 'url' => null],
+]]) ?>
 <?php $routers = $routers ?? []; ?>
 <div class="d-flex justify-content-between align-items-start mb-3">
   <div>
