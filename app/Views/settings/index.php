@@ -1,3 +1,7 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('nav.dashboard'), 'url' => '/'],
+  ['label' => __('nav.settings'), 'url' => null],
+]]) ?>
 <?php $s = fn($k, $d = '') => old($old, str_replace('.', '_', $k), $values[$k] ?? $d); ?>
 <div class="page-head"><h1><?= e(__('nav.settings')) ?></h1><div class="d-flex gap-2"><a class="btn btn-outline-secondary" href="<?= e(url('/settings/system')) ?>"><i class="bi bi-heart-pulse me-1"></i><?= e(__('settings.system')) ?></a><?php if (can('backup.manage')): ?><a class="btn btn-outline-secondary" href="<?= e(url('/settings/backups')) ?>"><i class="bi bi-database-down me-1"></i><?= e(__('settings.backups')) ?></a><?php endif; ?></div></div>
 <form method="post" action="<?= e(url('/settings')) ?>" novalidate><?= csrf_field() ?>

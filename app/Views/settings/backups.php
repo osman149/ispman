@@ -1,3 +1,8 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('nav.dashboard'), 'url' => '/'],
+  ['label' => __('nav.settings'), 'url' => '/settings'],
+  ['label' => __('settings.backups'), 'url' => null],
+]]) ?>
 <div class="page-head"><h1><?= e(__('settings.backups')) ?></h1><form method="post" action="<?= e(url('/settings/backups')) ?>"><?= csrf_field() ?><button class="btn btn-primary"><i class="bi bi-database-down me-1"></i><?= e(__('settings.backup_now')) ?></button></form></div>
 <div class="alert alert-info"><?= e(__('settings.backup_cron')) ?><br><code>/usr/local/bin/php <?= e(BASE_PATH) ?>/bin/backup.php</code></div>
 <div class="card"><div class="table-responsive"><table class="table mb-0"><thead><tr><th><?= e(__('common.created')) ?></th><th>File</th><th><?= e(__('settings.size')) ?></th><th>SHA-256</th><th></th></tr></thead><tbody>

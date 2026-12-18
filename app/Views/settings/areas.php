@@ -1,3 +1,7 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('nav.dashboard'), 'url' => '/'],
+  ['label' => __('nav.areas'), 'url' => null],
+]]) ?>
 <div class="page-head"><h1><?= e(__('nav.areas')) ?></h1></div>
 <div class="row g-3"><div class="col-lg-8"><div class="card"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th><?= e(__('common.name')) ?></th><th><?= e(__('areas.district')) ?></th><th class="text-end"><?= e(__('nav.customers')) ?></th><th><?= e(__('common.status')) ?></th><th></th></tr></thead><tbody>
 <?php foreach ($areas as $a): ?><tr><td class="fw-medium"><?= e($a['name']) ?><div class="small text-muted"><?= e($a['name_bn']) ?></div></td><td><?= e($a['district']) ?></td><td class="text-end"><?= e(num($a['customers'])) ?></td><td><?= status_badge($a['is_active'] ? 'active' : 'disabled') ?></td>
