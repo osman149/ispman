@@ -1,4 +1,4 @@
-# BOL ISP Manager — Phase 8 (Reseller/Partner Management)
+# BOL ISP Manager — Phase 9 (Usage Accounting & Walled Garden)
 
 Billing and network management for **Baizid Online (BOL)**, Chattogram. Pure PHP 8.2+, MySQL 8 / MariaDB 10.4+, Bootstrap 5, vanilla JS. No framework. Runs on cPanel shared hosting, a VPS, and XAMPP.
 

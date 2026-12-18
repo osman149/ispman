@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 use App\Controllers\{NetworkController, NetworkTopologyController, AgentApiController, AccountingController, AdjustmentController, AgentController, AiController, BillingController, EmployeeController, ImportExportController, IntegrationController, InventoryController, InvoiceController, PaymentController, RefundController, ReportController, StatementController, TicketController, AreaController, AuditController, AuthController, CustomerController, DashboardController, InstallController,
-    NotificationController, PackageController, ResellerController, RouterController, SearchController, SettingsController, UserController};
+    NotificationController, PackageController, ResellerController, RouterController, SearchController, SettingsController, UserController, UsageController};
 
 /** @var App\Core\Router $router */
 
@@ -146,6 +146,13 @@ $router->post('/network/jobs/{id}/retry', [NetworkController::class, 'retryJob']
 $router->post('/network/jobs/{id}/cancel', [NetworkController::class, 'cancelJob'], ['perm:network.operate']);
 $router->get('/network/sessions', [NetworkController::class, 'sessions'], ['perm:network.view']);
 $router->post('/network/sessions/{id}/kick', [NetworkController::class, 'kick'], ['perm:network.operate']);
+
+// Phase 9: usage accounting & walled garden
+$router->get('/usage', [UsageController::class, 'index'], ['perm:usage.view']);
+$router->get('/usage/{id}', [UsageController::class, 'show'], ['perm:usage.view']);
+$router->post('/usage/{id}/reconcile', [UsageController::class, 'reconcile'], ['perm:usage.manage']);
+$router->get('/usage/report', [UsageController::class, 'report'], ['perm:usage.view']);
+
 $router->post('/routers/{id}/sync-profiles', [NetworkController::class, 'syncProfiles'], ['perm:network.operate']);
 $router->post('/customers/{id}/sync', [NetworkController::class, 'syncCustomer'], ['perm:network.operate']);
 

@@ -23,6 +23,7 @@ $nav = [
   [__('nav.group.network'), [
     ['/network', 'bi-activity', 'nav.network', 'network.view'],
     ['/network/sessions', 'bi-people-fill', 'nav.sessions', 'network.view'],
+    ['/usage', 'bi-graph-up', 'nav.usage', 'usage.view'],
     ['/routers', 'bi-router', 'nav.routers', 'routers.view'],
     ['/agents', 'bi-hdd-network', 'nav.agents', 'agents.manage'],
     ['/network/topology', 'bi-diagram-3', 'nav.topology', 'network.view'],

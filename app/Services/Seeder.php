@@ -16,6 +16,7 @@ final class Seeder
         'payments'   => ['payments.view', 'payments.collect', 'payments.reverse', 'refunds.request', 'refunds.approve', 'adjustments.create'],
         'accounting' => ['accounting.view', 'accounting.post', 'expenses.manage', 'periods.close'],
         'resellers'  => ['resellers.view', 'resellers.manage'],
+        'usage'      => ['usage.view', 'usage.manage'],
         'tickets'    => ['tickets.view', 'tickets.manage'],
         'inventory'  => ['inventory.view', 'inventory.manage'],
         'employees'  => ['employees.view', 'employees.manage'],
@@ -30,10 +31,10 @@ final class Seeder
     private const ROLES = [
         'super_admin' => ['Super Administrator', '*'],
         'admin'       => ['Administrator', '*-roles.manage'],
-        'accountant'  => ['Accountant', ['dashboard.view', 'customers.view', 'customers.export', 'customers.create', 'packages.view', 'invoices.view', 'invoices.create', 'invoices.void', 'billing.run', 'payments.view', 'payments.collect', 'payments.reverse', 'refunds.request', 'refunds.approve', 'adjustments.create', 'accounting.view', 'accounting.post', 'expenses.manage', 'periods.close', 'resellers.view', 'reports.view', 'reports.export', 'importexport.import', 'importexport.export', 'ai.view']],
-        'support'     => ['Support Agent', ['dashboard.view', 'customers.view', 'customers.create', 'customers.edit', 'packages.view', 'invoices.view', 'payments.view', 'network.view', 'tickets.view', 'tickets.manage', 'employees.view']],
-        'technician'  => ['Technician', ['dashboard.view', 'customers.view', 'routers.view', 'network.view', 'network.operate', 'tickets.view', 'tickets.manage', 'inventory.view', 'employees.view', 'employees.manage']],
-        'reseller'    => ['Reseller', ['dashboard.view', 'customers.view', 'customers.create', 'customers.edit', 'packages.view', 'invoices.view', 'payments.view', 'payments.collect', 'tickets.view', 'tickets.manage']],
+        'accountant'  => ['Accountant', ['dashboard.view', 'customers.view', 'customers.export', 'customers.create', 'packages.view', 'invoices.view', 'invoices.create', 'invoices.void', 'billing.run', 'payments.view', 'payments.collect', 'payments.reverse', 'refunds.request', 'refunds.approve', 'adjustments.create', 'accounting.view', 'accounting.post', 'expenses.manage', 'periods.close', 'resellers.view', 'usage.view', 'reports.view', 'reports.export', 'importexport.import', 'importexport.export', 'ai.view']],
+        'support'     => ['Support Agent', ['dashboard.view', 'customers.view', 'customers.create', 'customers.edit', 'packages.view', 'invoices.view', 'payments.view', 'network.view', 'tickets.view', 'tickets.manage', 'employees.view', 'usage.view']],
+        'technician'  => ['Technician', ['dashboard.view', 'customers.view', 'routers.view', 'network.view', 'network.operate', 'tickets.view', 'tickets.manage', 'inventory.view', 'employees.view', 'employees.manage', 'usage.view']],
+        'reseller'    => ['Reseller', ['dashboard.view', 'customers.view', 'customers.create', 'customers.edit', 'packages.view', 'invoices.view', 'payments.view', 'payments.collect', 'tickets.view', 'tickets.manage', 'usage.view']],
     ];
 
     private const ACCOUNTS = [
@@ -55,6 +56,7 @@ final class Seeder
         'company.name' => 'Baizid Online (BOL)', 'company.phone' => '', 'company.email' => '', 'company.address' => '', 'company.tagline' => 'Reliable internet for Chattogram',
         'billing.default_mode' => 'calendar', 'billing.default_grace_days' => '5', 'billing.due_days' => '7', 'billing.tax_percent' => '0.00',
         'network.auto_ops_enabled' => '0', 'security.session_timeout_minutes' => '120',
+        'usage.auto_suspend' => '1', 'usage.alert_threshold_percent' => '50,75,90,100',
     ];
 
     public static function run(): void

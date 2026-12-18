@@ -3,6 +3,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Core\Database;
+use App\Services\UsageService;
 
 final class RouterHealthService
 {
@@ -17,6 +18,8 @@ final class RouterHealthService
             self::recordHealth($rid, $h);
             $routers++;
             if (array_key_exists('sessions', $h) && is_array($h['sessions']) && !empty($h['reachable'])) { $sessions += self::syncSessions($rid, $h['sessions']); }
+            // Reconcile usage quotas for this router's connections whenever sessions are refreshed.
+            try { UsageService::reconcileRouter($rid); } catch (\Throwable $e) { Logger::warning('usage reconcile failed for router ' . $rid . ': ' . $e->getMessage()); }
         }
         return ['routers' => $routers, 'sessions' => $sessions];
     }

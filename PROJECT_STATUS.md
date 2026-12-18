@@ -2,9 +2,9 @@
 
 **Company:** Baizid Online (BOL)  
 **Website:** https://www.baizid.online  
-**Current Phase:** Phase 8 complete (Reseller/Partner Management) — all phases 1–8 delivered  
+**Current Phase:** Phase 9 complete (Usage Accounting & Walled Garden) — all phases 1–9 delivered  
 **Last Updated:** 2026-12-18  
-**Version:** 1.8.0-phase8 (`config/app.php`)
+**Version:** 1.9.0-phase9 (`config/app.php`)
 
 ---
 
@@ -185,6 +185,15 @@
 - [x] Routes: `/resellers`, `/resellers/create`, `/resellers/{id}`, `/resellers/{id}/edit`, `/resellers/{id}/toggle`, `/resellers/{id}/wallet`, `/resellers/{id}/wallet/{topup,commission,adjust}`, `/resellers/{id}/statement`, `/my-wallet`
 - [x] `reseller_wallet` added to `PaymentService::METHODS`; debits reseller wallet inside the atomic payment transaction with ledger + `reseller_wallet_transactions`
 - [x] Permissions `resellers.view`/`resellers.manage` added to Seeder (accountant + reseller roles); nav entry under Administration
+- [x] Language keys added (English); Bengali falls back to English
+
+### Phase 9 — Usage Accounting & Walled Garden ✅ DONE
+- [x] `usage_accounts` + `usage_alerts` tables (migration `015_usage_accounting.sql`)
+- [x] `UsageService` — per-connection cycle usage, quota enforcement, walled-garden auto-suspend, threshold alerts, usage reports
+- [x] `UsageController` — index/show/reconcile/report; scope-aware (`Scope::customers`)
+- [x] Routes: `/usage`, `/usage/{id}`, `/usage/{id}/reconcile`, `/usage/report`; `usage.view`/`usage.manage` permissions
+- [x] Wired into `RouterHealthService::ingest()` so quotas reconcile on every agent session sync
+- [x] Views: `app/Views/usage/` (index, show, report); nav entry under Network
 - [x] Language keys added (English); Bengali falls back to English
 
 ---
