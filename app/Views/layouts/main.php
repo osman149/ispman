@@ -28,6 +28,11 @@ $nav = [
     ['/agents', 'bi-hdd-network', 'nav.agents', 'agents.manage'],
     ['/network/topology', 'bi-diagram-3', 'nav.topology', 'network.view'],
     ['/direct/routers', 'bi-router-fill', 'net.direct_api', 'routers.view'],
+    ['/direct/pppoe', 'bi-ethernet', 'net.pppoe', 'network.view'],
+    ['/direct/hotspot', 'bi-wifi', 'net.hotspot', 'network.view'],
+    ['/direct/jobs', 'bi-cpu', 'net.job_queue', 'network.operate'],
+    ['/direct/reconcile', 'bi-arrow-repeat', 'net.reconciliation', 'network.operate'],
+    ['/direct/diagnostic', 'bi-pc-display', 'net.diagnostic', 'settings.manage'],
   ]],
   [__('nav.group.intelligence'), [
     ['/ai', 'bi-stars', 'nav.ai', 'ai.view'],
@@ -46,6 +51,7 @@ $nav = [
 $unread = NotificationService::unread((int) $u['id']);
 $unreadCount = NotificationService::unreadCount((int) $u['id']);
 $company = SettingsService::get('company.name', 'Baizid Online (BOL)');
+$theme = $_COOKIE['bol_theme'] ?? 'system';
 ?><!doctype html>
 <html lang="<?= e(Lang::locale()) ?>">
 <head>
@@ -57,7 +63,7 @@ $company = SettingsService::get('company.name', 'Baizid Online (BOL)');
 <link rel="stylesheet" href="<?= e(asset('vendor/bootstrap-icons.min.css')) ?>">
 <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 </head>
-<body>
+<body data-theme="<?= e($theme) ?>">
 <div class="app">
   <aside class="sidebar" id="sidebar" aria-label="Main navigation">
     <a class="brand" href="<?= e(url('/')) ?>"><img src="<?= e(asset('img/logo.svg')) ?>" alt=""><span><b>BOL</b><small><?= e($company) ?></small></span></a>
@@ -81,20 +87,45 @@ $company = SettingsService::get('company.name', 'Baizid Online (BOL)');
         <input id="globalSearch" type="search" class="form-control" autocomplete="off" placeholder="<?= e(__('common.global_search')) ?>" data-empty="<?= e(__('common.no_results')) ?>" aria-label="<?= e(__('common.search')) ?>">
         <div id="searchResults" role="listbox"></div>
       </div>
+      <?php if (can('customers.create') || can('packages.manage') || can('routers.manage') || can('network.operate')): ?>
+      <div class="quick-create d-none d-md-flex align-items-center">
+        <button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown" aria-label="Quick create"><i class="bi bi-plus-circle me-1"></i><?= e(__('common.quick_create')) ?></button>
+        <div class="dropdown-menu dropdown-menu-end">
+          <?php if (can('customers.create')): ?><a class="dropdown-item" href="<?= e(url('/customers/create')) ?>"><i class="bi bi-person-plus me-2 text-success"></i><?= e(__('customers.add')) ?></a><?php endif; ?>
+          <?php if (can('packages.manage')): ?><a class="dropdown-item" href="<?= e(url('/packages/create')) ?>"><i class="bi bi-box-plus me-2 text-success"></i><?= e(__('packages.add')) ?></a><?php endif; ?>
+          <?php if (can('routers.manage')): ?><a class="dropdown-item" href="<?= e(url('/routers/create')) ?>"><i class="bi bi-router-fill me-2 text-success"></i><?= e(__('routers.add')) ?></a><?php endif; ?>
+          <?php if (can('network.operate')): ?>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="<?= e(url('/direct/routers/create')) ?>"><i class="bi bi-plus-square me-2 text-info"></i><?= e(__('routers.add')) ?> (Direct API)</a>
+          <?php endif; ?>
+        </div>
+      </div>
+      <?php endif; ?>
       <div class="ms-auto d-flex align-items-center gap-2">
         <div class="dropdown">
           <button class="btn btn-light position-relative" data-bs-toggle="dropdown" aria-label="<?= e(__('common.notifications')) ?>"><i class="bi bi-bell"></i>
             <?php if ($unreadCount): ?><span id="notifBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"><?= e(num($unreadCount)) ?></span><?php endif; ?></button>
-          <div class="dropdown-menu dropdown-menu-end p-0" style="width:320px">
+          <div class="dropdown-menu dropdown-menu-end p-0" style="width:340px">
             <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom"><strong><?= e(__('common.notifications')) ?></strong><button class="btn btn-link btn-sm p-0" id="markRead"><?= e(__('common.mark_read')) ?></button></div>
             <div id="notifList"><?php foreach ($unread as $n): ?><a class="dropdown-item py-2 text-wrap" href="<?= e($n['link'] ? url($n['link']) : '#') ?>"><div class="fw-medium"><?= e($n['title']) ?></div><small class="text-muted"><?= e($n['body']) ?></small></a><?php endforeach; ?>
             <?php if (!$unread): ?><div class="p-3 text-muted"><?= e(__('common.no_notifications')) ?></div><?php endif; ?></div>
           </div>
         </div>
-        <button class="btn btn-light theme-toggle" id="themeToggle" aria-label="<?= e(__('common.dark_mode')) ?>" title="<?= e(__('common.dark_mode')) ?>"><i class="bi bi-moon-stars"></i></button>
-        <div class="btn-group btn-group-sm" role="group" aria-label="<?= e(__('common.language')) ?>">
-          <?php foreach (\App\Core\Config::get('locales') as $code => $label): ?><a class="btn btn-<?= Lang::locale() === $code ? 'primary' : 'outline-secondary' ?>" href="<?= e(url('/lang/' . $code)) ?>"><?= e($label) ?></a><?php endforeach; ?>
+        <div class="btn-group btn-group-sm d-none d-md-block" role="group" aria-label="<?= e(__('common.theme')) ?>">
+          <button class="btn btn-<?= $theme === 'light' ? 'primary' : 'outline-secondary' ?> btn-sm theme-select" data-theme="light" title="Light"><i class="bi bi-sun-fill"></i></button>
+          <button class="btn btn-<?= $theme === 'dark' ? 'primary' : 'outline-secondary' ?> btn-sm theme-select" data-theme="dark" title="Dark"><i class="bi bi-moon-stars-fill"></i></button>
+          <button class="btn btn-<?= $theme === 'system' ? 'primary' : 'outline-secondary' ?> btn-sm theme-select" data-theme="system" title="System"><i class="bi bi-pc-display"></i></button>
         </div>
+        <div class="btn-group btn-group-sm d-none d-md-block" role="group" aria-label="<?= e(__('common.language')) ?>">
+          <?php foreach (\App\Core\Config::get('locales') as $code => $label): ?><a class="btn btn-<?= Lang::locale() === $code ? 'primary' : 'outline-secondary' ?> btn-sm" href="<?= e(url('/lang/' . $code)) ?>"><?= e($label) ?></a><?php endforeach; ?>
+        </div>
+        <div class="dropdown d-md-none">
+          <button class="btn btn-light btn-sm" data-bs-toggle="dropdown"><i class="bi bi-globe"></i></button>
+          <div class="dropdown-menu dropdown-menu-end p-2">
+            <?php foreach (\App\Core\Config::get('locales') as $code => $label): ?><a class="dropdown-item d-flex align-items-center gap-2 <?= Lang::locale() === $code ? 'fw-bold text-primary bg-light' : '' ?>" href="<?= e(url('/lang/' . $code)) ?>"><?= e($label) ?></a><?php endforeach; ?>
+          </div>
+        </div>
+        <button class="btn btn-light theme-toggle d-none d-md-inline" id="themeToggle" aria-label="<?= e(__('common.dark_mode')) ?>" title="<?= e(__('common.dark_mode')) ?>"><i class="bi bi-moon-stars"></i></button>
         <div class="dropdown">
           <button class="btn btn-light d-flex align-items-center gap-2" data-bs-toggle="dropdown"><i class="bi bi-person-circle"></i><span class="d-none d-md-inline"><?= e($u['name']) ?></span></button>
           <div class="dropdown-menu dropdown-menu-end">

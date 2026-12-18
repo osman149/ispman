@@ -1,4 +1,7 @@
 <?php $charts = true; ?>
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('nav.dashboard'), 'url' => null],
+]]) ?>
 <div class="page-head">
   <h1><?= e(__('nav.dashboard')) ?></h1>
   <div class="d-flex gap-2">
@@ -9,17 +12,26 @@
 
 <!-- KPI Row -->
 <div class="row g-3 mb-3">
-  <div class="col-6 col-xl-2"><div class="kpi navy"><div class="v"><?= e(num($total)) ?></div><div class="l"><?= e(__('dashboard.total_customers')) ?></div></div></div>
-  <div class="col-6 col-xl-2"><div class="kpi teal"><div class="v"><?= e(num($active)) ?></div><div class="l"><?= e(__('dashboard.active')) ?></div></div></div>
-  <div class="col-6 col-xl-2"><div class="kpi amber"><div class="v"><?= e(num($suspended)) ?></div><div class="l"><?= e(__('dashboard.suspended')) ?></div></div></div>
-  <div class="col-6 col-xl-2"><div class="kpi rose"><div class="v"><?= e(num($disconnected)) ?></div><div class="l"><?= e(__('status.disconnected')) ?></div></div></div>
-  <div class="col-6 col-xl-2"><div class="kpi slate"><div class="v"><?= e(money($collectedToday)) ?></div><div class="l"><?= e(__('dashboard.collected_today')) ?></div></div></div>
-  <div class="col-6 col-xl-2"><div class="kpi blue"><div class="v"><?= e(money($collectedThisMonth)) ?></div><div class="l"><?= e(__('dashboard.collected')) ?></div></div></div>
-  <div class="col-6 col-xl-2"><div class="kpi teal"><div class="v"><?= e(money($outstanding)) ?></div><div class="l"><?= e(__('dashboard.outstanding')) ?></div></div></div>
-  <div class="col-6 col-xl-2"><div class="kpi rose"><div class="v"><?= e(money($overdue)) ?></div><div class="l"><?= e(__('dashboard.overdue')) ?></div></div></div>
-  <div class="col-6 col-xl-2"><div class="kpi slate"><div class="v"><?= e(money($netProfit)) ?></div><div class="l"><?= e(__('dashboard.net_profit')) ?></div></div></div>
-  <div class="col-6 col-xl-2"><div class="kpi blue"><div class="v"><?= e(num($onlineSessions)) ?></div><div class="l"><?= e(__('net.sessions')) ?></div></div></div>
-  <div class="col-6 col-xl-2"><div class="kpi teal"><div class="v"><?= e(num($upcomingRenewals)) ?></div><div class="l"><?= e(__('dashboard.upcoming_renewals')) ?></div></div></div>
+  <?php include 'components/stat-card.php'; ?>
+  <?php
+  $statProps = [
+    ['value' => num($total), 'label' => __('dashboard.total_customers'), 'icon' => 'bi-people', 'color' => 'navy', 'href' => '/customers'],
+    ['value' => num($active), 'label' => __('dashboard.active'), 'icon' => 'bi-person-check-fill', 'color' => 'teal', 'href' => '/customers?status=active'],
+    ['value' => num($suspended), 'label' => __('dashboard.suspended'), 'icon' => 'bi-person-dash-fill', 'color' => 'amber', 'href' => '/customers?status=suspended'],
+    ['value' => num($disconnected), 'label' => __('status.disconnected'), 'icon' => 'bi-person-x-fill', 'color' => 'rose', 'href' => '/customers?status=disconnected'],
+    ['value' => money($collectedToday), 'label' => __('dashboard.collected_today'), 'icon' => 'bi-currency-taka', 'color' => 'slate', 'href' => '/payments?date=today'],
+    ['value' => money($collectedThisMonth), 'label' => __('dashboard.collected'), 'icon' => 'bi-cash-stack', 'color' => 'blue', 'href' => '/payments?month=this'],
+    ['value' => money($outstanding), 'label' => __('dashboard.outstanding'), 'icon' => 'bi-credit-card-2-front-fill', 'color' => 'teal', 'href' => '/invoices?status=unpaid'],
+    ['value' => money($overdue), 'label' => __('dashboard.overdue'), 'icon' => 'bi-calendar-x-fill', 'color' => 'rose', 'href' => '/invoices?status=overdue'],
+    ['value' => money($netProfit), 'label' => __('dashboard.net_profit'), 'icon' => 'bi-graph-up-arrow', 'color' => 'slate'],
+    ['value' => num($onlineSessions), 'label' => __('net.sessions'), 'icon' => 'bi-ethernet', 'color' => 'blue', 'href' => '/network/sessions'],
+    ['value' => num($upcomingRenewals), 'label' => __('dashboard.upcoming_renewals'), 'icon' => 'bi-calendar-event', 'color' => 'teal', 'href' => '/invoices?upcoming=1'],
+  ];
+  foreach ($statProps as $props): ?>
+    <div class="col-6 col-xl-2">
+      <?php extract($props); include 'components/stat-card.php'; ?>
+    </div>
+  <?php endforeach; ?>
 </div>
 
 <!-- Second KPI row (compact) -->

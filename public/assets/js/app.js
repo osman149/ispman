@@ -142,5 +142,20 @@
     if (saved) { set(saved === 'dark'); }
     else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) { set(true); }
     btn?.addEventListener('click', () => set(document.documentElement.classList.toggle('dark')));
+
+    // Theme selector buttons (light / dark / system)
+    document.querySelectorAll('.theme-select').forEach((b) => {
+      b.addEventListener('click', () => {
+        const theme = b.dataset.theme;
+        document.documentElement.classList.toggle('dark', theme === 'dark' || (theme === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches));
+        localStorage.setItem('bol-theme', theme);
+        document.querySelectorAll('.theme-select').forEach((x) => {
+          x.classList.remove('btn-primary');
+          x.classList.add('btn-outline-secondary');
+        });
+        b.classList.remove('btn-outline-secondary');
+        b.classList.add('btn-primary');
+      });
+    });
   })();
 })();

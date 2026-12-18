@@ -7,6 +7,7 @@ return [
  'common.save' => 'Save changes', 'common.cancel' => 'Cancel', 'common.edit' => 'Edit', 'common.delete' => 'Delete', 'common.search' => 'Search', 'common.filter' => 'Apply filters',
  'common.reset' => 'Reset', 'common.export' => 'Export CSV', 'common.add' => 'Add', 'common.actions' => 'Actions', 'common.status' => 'Status', 'common.none' => 'None',
  'common.all' => 'All', 'common.enable' => 'Enable', 'common.disable' => 'Disable', 'common.yes' => 'Yes', 'common.no' => 'No', 'common.logout' => 'Sign out',
+ 'common.quick_create' => 'Quick create', 'common.theme' => 'Theme', 'common.close' => 'Close',
  'common.confirm_delete' => 'Delete this record? This cannot be undone.', 'common.showing' => 'Showing :n of :total', 'common.notifications' => 'Notifications',
  'common.no_notifications' => 'You are all caught up.', 'common.mark_read' => 'Mark all read', 'common.global_search' => 'Search customers, routers, packages…',
  'common.no_results' => 'No records match these filters.', 'common.name' => 'Name', 'common.phone' => 'Phone', 'common.email' => 'Email', 'common.created' => 'Created',
