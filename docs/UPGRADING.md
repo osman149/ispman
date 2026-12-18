@@ -57,6 +57,47 @@ Upgrades are additive. Existing customers, invoices, payments, ledger rows, sett
 - New tools: `bin/system_check.php`, `bin/verify_backup.php`, `tests/static_check.php`.
 - Version string in `config/app.php` is now `1.7.0-phase7`.
 
+### Phase 8 → 13 (AI Provider Abstraction)
+
+- Applies migration `018_ai_advanced.sql` (additive; no existing tables modified): creates `ai_providers`, `ai_settings`, `ai_usage_logs`, `ai_insights`, `ai_alerts`, `ai_predictions`, `ai_automation_rules`, `ai_approval_requests`, `ai_audit_logs`, `ai_usage_quotas`.
+- New permissions: `ai.view`, `ai.manage`, `ai.automation`, `ai.approvals`, `ai.usage`. Grant via **Admin → Users/Roles**.
+- New nav group: "Intelligence" with AI Assistant, Automation, Approvals, Usage.
+- AI works without an API key (local engine); encrypted keys are optional.
+- New files: `app/Services/AiProviderManager.php` (OpenRouter, Groq, Custom providers), updated `AiService.php`.
+
+### Phase 13 → 14 (Predictive Maintenance & Health)
+
+- No new migration (uses existing migration 018 tables).
+- New routes: `/ai/predictive`, `/ai/health` with views under `app/Views/ai/`.
+- New nav entries: Predictive Maintenance, Health Scores.
+- New service: `app/Services/AiPredictiveMaintenance.php` (bandwidth exhaustion, recurring problems, router/business health scores).
+- Bengali translations added.
+
+### Phase 14 → 15 (Rate Limiting, Quotas & Export)
+
+- Migration 018 updated: adds `ai_usage_quotas` table and default `ai.rate_limits` setting.
+- New services: `AiRateLimiter.php`, `AiExport.php`.
+- Export routes: `/ai/export/{usage,predictions,router-health,business-health,automation,approvals,anomalies,churn,forecast}`.
+- CSV export always works; XLSX requires `phpoffice/phpspreadsheet` (optional, add to `composer.json`).
+- Rate limiting integrated into `AiService::ask()`.
+- Bengali translations for export keys.
+
+### Phase 15 → 16 (Prompt Injection Protection & Audit Logging)
+
+- Enhanced `isPromptInjection()` in `AiService.php` with 16 detection patterns.
+- Added `auditLog()` to `AiProviderManager.php` for centralized security logging.
+- Audit logging integrated into prompt injection detection (writes to `ai_audit_logs`).
+- Bengali translations for security keys.
+- Fixed encoding issues in `lang/bn.php`.
+
+### Phase 16 → 17 (Documentation & Final Review)
+
+- README.md updated: version 1.16.0-phase5, AI Intelligence module, AI security controls, migration 018.
+- PROJECT_STATUS.md updated with Phases 13–17.
+- Version string in `config/app.php` is now `1.16.0-phase5`.
+- All 11 static checks pass; 42 agent unit tests pass; all PHP files lint clean.
+- Tagged v1.16.0-phase5 and v1.16.0-phase5-readme.
+
 ## Rollback
 
 Point the domain back to the previous release directory and restore the database backup if schema changes must be undone. Do not reuse a newer database with older code. Keep the same `config/env.php` so encrypted values remain readable.

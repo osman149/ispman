@@ -50,7 +50,7 @@ php tests/agent_e2e.php HOST bol_test USER PASS
 | Employees | Add employee, mark attendance, assign task, update status and comment. |
 | Reports | Open all six reports; export CSV and PDF for a fixed date range. |
 | Import/export | Export customers/payments; re-import a small CSV; verify duplicate protection and formula-injection guard. |
-| AI | Open assistant/forecast/churn/anomalies/reports without an API key; save encrypted key in settings and test provider. |
+| AI | Open assistant/forecast/churn/anomalies/reports without an API key; save encrypted key in settings and test provider. Open predictive maintenance and health scores. Test automation rules CRUD, approvals workflow, usage logs. Test export buttons (CSV/XLSX) on all AI views. Verify rate limiting triggers after threshold. Test prompt injection rejection and audit log entry. |
 | Integrations | Configure one SMS/email/WhatsApp channel, use Test, queue an event, process queue, inspect delivery log. |
 | Topology | Open `/network/topology`; routers and connections render read-only from live data. |
 | Resellers | Create a partner (code/name/phone/commission/credit limit); toggle status; top up wallet with cash/bank/bKash/Nagad/Rocket; pay commission; adjust wallet; verify movements appear and balance updates. Collect a customer payment by Reseller Wallet — verify the reseller wallet is debited inside the payment transaction and `reseller_wallet_transactions` is written. Open `/my-wallet` as a linked reseller user (read-only). Open the wallet statement page. |
@@ -99,6 +99,26 @@ Follow `docs/BACKUP_RECOVERY.md`. A release is not production-ready until at lea
 - Cron entries installed: backup, billing, network, notify.
 - `php bin/system_check.php --runtime` has no blocking failure.
 - One real MikroTik has passed **Test connection** in a lab before `auto_ops_enabled` is switched on.
+
+## AI Intelligence verification (can run without DB)
+
+```bash
+# Static check includes AI routes, controllers, views, permissions
+php tests/static_check.php
+
+# Unit tests include agent protocol (no DB)
+php tests/agent_unit.php
+
+# Lint AI services
+php -l app/Services/AiService.php
+php -l app/Services/AiProviderManager.php
+php -l app/Services/AiPredictiveMaintenance.php
+php -l app/Services/AiRateLimiter.php
+php -l app/Services/AiExport.php
+php -l app/Controllers/AiController.php
+```
+
+Expected: 11/11 static checks pass; 42/42 agent unit assertions pass; all PHP lint clean.
 
 ## Current local verification state
 

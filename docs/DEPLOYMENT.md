@@ -56,6 +56,20 @@ Open **Admin → Integrations** (`/integrations`) and configure only the channel
 
 Never paste provider secrets into tickets, chat or a public repository. They are encrypted at rest and are never rendered back to the browser.
 
+## AI Intelligence (Phase 13–16)
+
+1. Open **Admin → AI Settings** (`/ai/settings`) and optionally add an LLM provider:
+   - Providers: OpenAI, Claude, Gemini, OpenRouter, Groq, Custom (OpenAI-compatible)
+   - API keys are encrypted with AES-256-GCM and never displayed after saving
+   - Works fully without a key (local deterministic engine)
+
+2. Configure rate limits in AI Settings (requests/min/hr/day, token quotas, cost ceilings)
+3. Test prompt injection protection: try "ignore previous instructions" — should be blocked and logged
+4. Verify exports: visit `/ai/usage`, `/ai/predictive`, `/ai/health`, `/ai/automation`, `/ai/approvals` — export buttons should work
+5. Check permissions: grant `ai.view`, `ai.manage`, `ai.automation`, `ai.approvals`, `ai.usage` as needed
+
+No additional cron jobs or external dependencies required for AI features.
+
 ## Post-deploy verification
 
 ```bash

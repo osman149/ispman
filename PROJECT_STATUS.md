@@ -2,9 +2,9 @@
 
 **Company:** Baizid Online (BOL)  
 **Website:** https://www.baizid.online  
-**Current Phase:** All phases 1–12 complete  
+**Current Phase:** All phases 1–17 complete (Phases 13–17 = AI Intelligence)  
 **Last Updated:** 2026-12-19  
-**Version:** 1.12.0-phase12 (`config/app.php`)
+**Version:** 1.16.0-phase5 (`config/app.php`)
 
 ---
 
@@ -91,7 +91,50 @@
 - [x] Reports aging: breadcrumb navigation added
 - [x] Reports packages: breadcrumb navigation added
 
----
+### Phase 13 — AI Provider Abstraction & Advanced Engine
+- [x] Multi-provider LLM support: OpenAI, Claude, Gemini, OpenRouter, Groq, Custom (OpenAI-compatible)
+- [x] AiProviderManager service with sensitive data redaction
+- [x] Migration 018: ai_providers, ai_settings, ai_usage_logs, ai_insights, ai_alerts, ai_predictions, ai_automation_rules, ai_approval_requests, ai_audit_logs, ai_usage_quotas
+- [x] Automation rules UI (/ai/automation) with CRUD, cron scheduling, categories
+- [x] Approvals UI (/ai/approvals) with pending/decided workflow
+- [x] Usage logs UI (/ai/usage) with latency, tokens, cost tracking
+- [x] Navigation: Intelligence group (AI, Automation, Approvals, Usage)
+- [x] Extended permissions: ai.automation, ai.approvals, ai.usage
+- [x] Bengali translations for all new AI keys
+
+### Phase 14 — Predictive Maintenance & Health Scoring
+- [x] Bandwidth exhaustion prediction (7-day trend, utilization %, days to exhaust)
+- [x] Recurring problem detection: router flapping, repeated job failures, PPPoE disconnects
+- [x] Router health score (0-100): uptime 30%, CPU 15%, memory 15%, temp 10%, jobs 20%, traffic 10%
+- [x] Business health score (0-100): revenue trend 30%, collection 25%, churn 20%, network 15%, tickets 10%
+- [x] Predictive maintenance UI (/ai/predictive) with progress bars, severity badges
+- [x] Health scores UI (/ai/health) with factor breakdowns
+- [x] Navigation: Predictive Maintenance and Health Scores added
+- [x] Bengali translations for all new keys
+
+### Phase 15 — Rate Limiting, Quotas & Export
+- [x] AiRateLimiter service: requests/min/hr/day, token quotas, cost ceilings
+- [x] Role-based multipliers (5x for admins), APCu/file-based counters
+- [x] AiExport service: CSV/XLSX for 9 report types (usage, predictions, health, automation, approvals, anomalies, churn, forecast)
+- [x] PhpSpreadsheet optional for XLSX, UTF-8 CSV fallback
+- [x] Integrated rate limiting into AiService::ask()
+- [x] Export routes: /ai/export/{usage,predictions,router-health,business-health,automation,approvals,anomalies,churn,forecast}
+- [x] Migration 018 updated: ai_usage_quotas table, default rate_limits setting
+- [x] Bengali translations for export keys
+
+### Phase 16 — Prompt Injection Protection & Audit Logging
+- [x] Expanded isPromptInjection() to 16 patterns (delimiter stuffing, roleplay, system prompt extraction, safety bypass, SQL injection)
+- [x] Added auditLog() to AiProviderManager for centralized security logging
+- [x] Integrated audit logging into prompt injection detection
+- [x] Bengali translations for security keys
+- [x] Fixed encoding issues in bn.php
+
+### Phase 17 — Documentation & Final Review
+- [x] README.md updated: version 1.16.0-phase5, AI Intelligence module, AI security controls, migration 018
+- [x] PROJECT_STATUS.md updated with Phases 13–17
+- [x] All 11 static checks pass; 42 agent unit tests pass
+- [x] All PHP files lint clean
+- [x] Tagged v1.16.0-phase5 and v1.16.0-phase5-readme
 
 ### Other Completed Phases (from prior history)
 
@@ -142,5 +185,16 @@ No MySQL server and no `config/env.php` exist in this workspace. On the target h
 - [x] Portal session isolation (separate from admin session)
 - [x] Ticket CSRF protection
 - [x] Inventory CSRF protection
+
+### AI-Specific Security Controls
+- [x] Provider abstraction (adapter pattern, no hardcoded keys)
+- [x] Encrypted API keys (AES-256-GCM at rest, never displayed)
+- [x] Prompt injection protection (16 patterns, audit logged)
+- [x] Rate limiting (per-user/provider quotas: requests, tokens, USD)
+- [x] Read-only by default (AI diagnostics never execute destructive actions)
+- [x] Sensitive data redaction (API keys, JWTs, tokens before logging)
+- [x] Usage audit trail (immutable ai_audit_logs for all AI operations)
+- [x] Role-based AI permissions (ai.view, ai.manage, ai.automation, ai.approvals, ai.usage)
+- [x] Approval workflow for automation actions (ai_approval_requests)
 
 ---

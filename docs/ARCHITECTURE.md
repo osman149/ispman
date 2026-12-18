@@ -12,14 +12,15 @@ lang/              en.php, bn.php (bn falls back to en)   bin/ CLI tools   stora
 ```
 Request flow: `public/index.php → App::run → Router (CSRF → middleware → controller) → Model/Service → View`.
 
-## Database (utf8mb4, InnoDB; migrations 001–014)
+## Database (utf8mb4, InnoDB; migrations 001–018)
 Core (`roles, permissions, role_permissions, users, login_attempts, settings, audit_logs, number_sequences, notifications, resellers`) ·
 CRM (`areas, packages, customers, customer_documents, connections, installations`) ·
 Network (`agents, routers, router_health_logs, network_jobs, active_sessions, session_history, hotspot_vouchers`) ·
 Billing (`billing_runs, invoices, invoice_items, payments, payment_allocations, adjustments, refunds, customer_wallets, wallet_transactions, reseller_wallet_transactions, advance_applications`) ·
 Accounting (`accounts, fiscal_periods, journal_entries, journal_lines, vendors, expenses`) ·
 Operations (`tickets, ticket_replies, suppliers, inventory_items, stock_movements, employees, employee_attendance, employee_tasks, employee_task_updates, notification_templates, notification_queue, backup_logs`) ·
-Phase 5 adds `ai_conversations, ai_messages`; Phase 6 adds `integration_logs` and notification channel fields. `014_fix_bengali_templates.sql` repairs seed data only (no schema change).
+AI Intelligence (`ai_providers, ai_settings, ai_usage_logs, ai_insights, ai_alerts, ai_predictions, ai_automation_rules, ai_approval_requests, ai_audit_logs, ai_usage_quotas`) ·
+Phase 6 adds `integration_logs` and notification channel fields. `014_fix_bengali_templates.sql` repairs seed data only (no schema change).
 
 ### Financial integrity rules (enforced in schema)
 * Money is `DECIMAL(14,2)`; PHP computes on integer paisa (`Money`), never floats.
@@ -59,7 +60,7 @@ cPanel never connects to MikroTik. A **BOL Network Agent** inside the LAN:
 Job types are already defined: provision, update_rate, suspend, reactivate, remove, disconnect_session, sync_profiles, health_check, collect_sessions, test_connection. `NetworkJobService::enqueue` (idempotent) is implemented.
 
 ## Integration services
-`App\Services`: `NotificationService` (channels + queue), `IntegrationService` (SMS/WhatsApp/email providers), `NetworkTopologyService`, `AiService`, `LedgerService`, `AuditService`, `BackupService`, `Migrator`, `ConfigValidator`, `NumberSequence`, `PdfService`. `bin/notify.php` drains `notification_queue`; `bin/network.php` leases jobs; `bin/system_check.php` and `bin/verify_backup.php` are the Phase 7 preflight tools.
+`App\Services`: `NotificationService` (channels + queue), `IntegrationService` (SMS/WhatsApp/email providers), `NetworkTopologyService`, `AiService`, `AiProviderManager`, `AiPredictiveMaintenance`, `AiRateLimiter`, `AiExport`, `LedgerService`, `AuditService`, `BackupService`, `Migrator`, `ConfigValidator`, `NumberSequence`, `PdfService`. `bin/notify.php` drains `notification_queue`; `bin/network.php` leases jobs; `bin/system_check.php` and `bin/verify_backup.php` are the Phase 7 preflight tools.
 
 ## Roadmap — all delivered
 * **Phase 1–2 — DONE** Framework, RBAC, audit chain, migrations, customers/packages, billing engine (Dompdf PDF), duplicate-protected payments, advance, credit/debit notes, refunds, ledger, dunning, reconciliation, accounting views.
@@ -69,4 +70,9 @@ Job types are already defined: provision, update_rate, suspend, reactivate, remo
 * **Phase 6 — DONE** SMS, WhatsApp, email (vendored PHPMailer), notification queue/logs, network topology.
 * **Phase 7 — DONE** Static checks, CLI preflight, backup verifier, migration repair, production docs. See `docs/TESTING.md`, `docs/DEPLOYMENT.md`, `docs/UPGRADING.md`, `docs/BACKUP_RECOVERY.md`.
 * **Phase 8 — DONE** Reseller/partner management: partner CRUD, partner wallet (top-up/commission/correction/statement), reseller wallet as a payment method, audit + double-entry ledger, `NumberSequence` partner codes (`RSL-0001`), `resellers.view`/`resellers.manage` permissions and nav entry.
+* **Phase 13 — DONE** AI Provider Abstraction: OpenRouter, Groq, Custom providers; usage logging; prompt injection protection; automation rules + approvals + usage logs UI; migration 018; nav + permissions; Bengali translations.
+* **Phase 14 — DONE** Predictive Maintenance & Health Scoring: bandwidth exhaustion, recurring problems, router health (0-100), business health (0-100); /ai/predictive, /ai/health routes + views; nav updates; Bengali translations.
+* **Phase 15 — DONE** Rate Limiting, Quotas & Export: AiRateLimiter (per-user/provider limits, token quotas, cost ceilings), AiExport (CSV/XLSX for 9 report types), integrated into AiService; export routes; migration 018 updated with ai_usage_quotas.
+* **Phase 16 — DONE** Prompt Injection Protection & Audit Logging: 16-pattern detection, centralized auditLog() in AiProviderManager, audit logging integrated into prompt injection detection, Bengali translations.
+* **Phase 17 — DONE** Documentation & Final Review: README.md, PROJECT_STATUS.md updated; all 11 static checks pass; 42 agent unit tests pass; all PHP files lint clean; tagged v1.16.0-phase5.
 
