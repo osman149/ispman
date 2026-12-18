@@ -242,4 +242,58 @@ $router->post('/portal/tickets', [\App\Controllers\Portal\DashboardController::c
 // Phase 9: captive portal (walled garden)
 $router->get('/portal/captive', [\App\Controllers\Portal\CaptiveController::class, 'show']);
 
+// Phase 10: MikroTik Direct API Integration (no Network Agent)
+$router->get('/direct/dashboard', [\App\Controllers\DirectDashboardController::class, 'index'], ['perm:network.view']);
+$router->get('/direct/dashboard/live', [\App\Controllers\DirectDashboardController::class, 'live'], ['perm:network.view']);
+
+// Router management (direct API)
+$router->get('/direct/routers', [\App\Controllers\DirectRouterController::class, 'index'], ['perm:routers.view']);
+$router->get('/direct/routers/create', [\App\Controllers\DirectRouterController::class, 'create'], ['perm:routers.manage']);
+$router->post('/direct/routers', [\App\Controllers\DirectRouterController::class, 'store'], ['perm:routers.manage']);
+$router->get('/direct/routers/{id}', [\App\Controllers\DirectRouterController::class, 'show'], ['perm:routers.view']);
+$router->get('/direct/routers/{id}/edit', [\App\Controllers\DirectRouterController::class, 'edit'], ['perm:routers.manage']);
+$router->post('/direct/routers/{id}', [\App\Controllers\DirectRouterController::class, 'update'], ['perm:routers.manage']);
+$router->post('/direct/routers/{id}/delete', [\App\Controllers\DirectRouterController::class, 'destroy'], ['perm:routers.manage']);
+$router->post('/direct/routers/{id}/toggle', [\App\Controllers\DirectRouterController::class, 'toggle'], ['perm:routers.manage']);
+$router->post('/direct/routers/{id}/test', [\App\Controllers\DirectRouterController::class, 'test'], ['perm:routers.manage']);
+$router->post('/direct/routers/{id}/health', [\App\Controllers\DirectRouterController::class, 'health'], ['perm:routers.view']);
+$router->get('/direct/routers/{id}/status', [\App\Controllers\DirectRouterController::class, 'status'], ['perm:routers.view']);
+$router->get('/direct/routers/list', [\App\Controllers\DirectRouterController::class, 'list'], ['perm:routers.view']);
+
+// PPPoE management (direct API)
+$router->get('/direct/pppoe', [\App\Controllers\DirectPPPoEController::class, 'index'], ['perm:network.view']);
+$router->get('/direct/pppoe/create', [\App\Controllers\DirectPPPoEController::class, 'create'], ['perm:network.operate']);
+$router->post('/direct/pppoe', [\App\Controllers\DirectPPPoEController::class, 'store'], ['perm:network.operate']);
+$router->get('/direct/pppoe/{id}', [\App\Controllers\DirectPPPoEController::class, 'show'], ['perm:network.view']);
+$router->get('/direct/pppoe/{id}/edit', [\App\Controllers\DirectPPPoEController::class, 'edit'], ['perm:network.operate']);
+$router->post('/direct/pppoe/{id}', [\App\Controllers\DirectPPPoEController::class, 'update'], ['perm:network.operate']);
+$router->post('/direct/pppoe/{id}/status', [\App\Controllers\DirectPPPoEController::class, 'status'], ['perm:network.operate']);
+$router->post('/direct/pppoe/{id}/delete', [\App\Controllers\DirectPPPoEController::class, 'destroy'], ['perm:network.operate']);
+$router->post('/direct/pppoe/sessions/{id}/kick', [\App\Controllers\DirectPPPoEController::class, 'kick'], ['perm:network.operate']);
+
+// Hotspot management (direct API)
+$router->get('/direct/hotspot', [\App\Controllers\DirectHotspotController::class, 'index'], ['perm:network.view']);
+$router->get('/direct/hotspot/create', [\App\Controllers\DirectHotspotController::class, 'create'], ['perm:network.operate']);
+$router->post('/direct/hotspot', [\App\Controllers\DirectHotspotController::class, 'store'], ['perm:network.operate']);
+$router->get('/direct/hotspot/{id}', [\App\Controllers\DirectHotspotController::class, 'show'], ['perm:network.view']);
+$router->get('/direct/hotspot/{id}/edit', [\App\Controllers\DirectHotspotController::class, 'edit'], ['perm:network.operate']);
+$router->post('/direct/hotspot/{id}', [\App\Controllers\DirectHotspotController::class, 'update'], ['perm:network.operate']);
+$router->post('/direct/hotspot/{id}/status', [\App\Controllers\DirectHotspotController::class, 'status'], ['perm:network.operate']);
+$router->post('/direct/hotspot/{id}/delete', [\App\Controllers\DirectHotspotController::class, 'destroy'], ['perm:network.operate']);
+$router->post('/direct/hotspot/sessions/{id}/kick', [\App\Controllers\DirectHotspotController::class, 'kick'], ['perm:network.operate']);
+
+// Network job queue (direct API)
+$router->get('/direct/jobs', [\App\Controllers\DirectJobController::class, 'index'], ['perm:network.operate']);
+$router->post('/direct/jobs/process', [\App\Controllers\DirectJobController::class, 'process'], ['perm:network.operate']);
+$router->post('/direct/jobs/{id}/retry', [\App\Controllers\DirectJobController::class, 'retry'], ['perm:network.operate']);
+$router->post('/direct/jobs/{id}/cancel', [\App\Controllers\DirectJobController::class, 'cancel'], ['perm:network.operate']);
+
+// Reconciliation (direct API)
+$router->get('/direct/reconcile', [\App\Controllers\DirectReconcileController::class, 'index'], ['perm:network.operate']);
+$router->post('/direct/reconcile/{id}/run', [\App\Controllers\DirectReconcileController::class, 'run'], ['perm:network.operate']);
+$router->get('/direct/reconcile/{id}/report', [\App\Controllers\DirectReconcileController::class, 'report'], ['perm:network.operate']);
+
+// Diagnostic (direct API connectivity)
+$router->get('/direct/diagnostic', [\App\Controllers\DirectDiagnosticController::class, 'index'], ['perm:settings.manage']);
+$router->post('/direct/diagnostic/test-router', [\App\Controllers\DirectDiagnosticController::class, 'testRouter'], ['perm:settings.manage']);
 

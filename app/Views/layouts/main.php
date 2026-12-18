@@ -27,6 +27,7 @@ $nav = [
     ['/routers', 'bi-router', 'nav.routers', 'routers.view'],
     ['/agents', 'bi-hdd-network', 'nav.agents', 'agents.manage'],
     ['/network/topology', 'bi-diagram-3', 'nav.topology', 'network.view'],
+    ['/direct/routers', 'bi-router-fill', 'net.direct_api', 'routers.view'],
   ]],
   [__('nav.group.intelligence'), [
     ['/ai', 'bi-stars', 'nav.ai', 'ai.view'],
