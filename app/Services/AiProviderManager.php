@@ -47,6 +47,24 @@ final class AiProviderManager
         return $t;
     }
 
+    public static function auditLog(string $action, string $entityType, ?int $entityId, array $details = []): void
+    {
+        try {
+            $u = \App\Core\Auth::user();
+            \App\Core\Database::insert('ai_audit_logs', [
+                'user_id'      => $u ? (int) $u['id'] : null,
+                'action'       => $action,
+                'entity_type'  => $entityType,
+                'entity_id'    => $entityId,
+                'new_values'   => json_encode($details, JSON_UNESCAPED_UNICODE),
+                'ip_address'   => $_SERVER['REMOTE_ADDR'] ?? null,
+                'user_agent'   => $_SERVER['HTTP_USER_AGENT'] ?? null,
+            ]);
+        } catch (\Throwable $e) {
+            // Non-blocking
+        }
+    }
+
     public static function modelFor(array $cfg, ?string $provider = null): string
     {
         $p = $provider ?? ($cfg['provider'] ?? 'openai');

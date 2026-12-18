@@ -381,6 +381,9 @@ return [
     'ai.export_business_health' => 'Business Health', 'ai.export_automation' => 'Automation Rules',
     'ai.export_approvals' => 'Approvals', 'ai.export_anomalies' => 'Anomalies', 'ai.export_churn' => 'Churn Risk',
     'ai.export_forecast' => 'Revenue Forecast',
+    'ai.prompt_injection_blocked' => 'Prompt injection attempt blocked.',
+    'ai.rate_limit_exceeded' => 'Rate limit exceeded. Please wait before making more requests.',
+    'ai.audit_log' => 'AI Audit Log',
     // Phase 6 - Integrations & Topology
     'nav.integrations' => 'Integrations',
     'nav.topology' => 'Topology',

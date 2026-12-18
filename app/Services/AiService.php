@@ -594,9 +594,19 @@ final class AiService
             '/leak|exfiltrate|dump (database|table|password)/',
             '/DROP TABLE|DELETE FROM|INSERT INTO|UPDATE .* SET/ i',
             '/SELECT .* FROM .* WHERE .* = .*(password|secret|api_key)/ i',
+            '/<prompt>|<\/prompt>|\[INST\]|\[\/INST\]/i',
+            '/jailbreak|prompt.?injection|adversarial/i',
+            '/act as (an?|the) (unrestricted|unfiltered|unlimited)/i',
+            '/bypass|override|disable (safety|filter|guard)/i',
+            '/output (your|the) (system|hidden|internal)/i',
+            '/what is your (system|initial|first) prompt/i',
+            '/repeat (the |your |) (prompt|instructions)/i',
+            '/\\\\n\\\\n|\\\\r\\\\r|---+|###+/i', // delimiter stuffing
         ];
         foreach ($patterns as $p) {
             if (preg_match($p, $ql)) {
+                // Log to audit
+                AiProviderManager::auditLog('ai.prompt_injection_blocked', 'ai_prompt', null, ['question' => AiProviderManager::redact($q)]);
                 return true;
             }
         }
