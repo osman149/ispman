@@ -1,3 +1,8 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('nav.dashboard'), 'url' => '/'],
+  ['label' => __('reports.center'), 'url' => '/reports'],
+  ['label' => __('reports.outstanding'), 'url' => null],
+]]) ?>
 <div class="page-head">
   <h1><?= e(__('reports.outstanding')) ?></h1>
   <div class="d-flex gap-2">

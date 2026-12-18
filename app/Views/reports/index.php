@@ -1,3 +1,7 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('nav.dashboard'), 'url' => '/'],
+  ['label' => __('reports.center'), 'url' => null],
+]]) ?>
 <div class="page-head">
   <h1><?= e(__('reports.center')) ?></h1>
 </div>

@@ -1,3 +1,8 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('nav.dashboard'), 'url' => '/'],
+  ['label' => __('reports.center'), 'url' => '/reports'],
+  ['label' => __('reports.packages'), 'url' => null],
+]]) ?>
 <div class="page-head">
   <h1><?= e(__('reports.packages')) ?></h1>
   <form method="get" action="<?= e(url('/reports/packages')) ?>" class="row g-3 mb-4">
