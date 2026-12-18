@@ -391,6 +391,7 @@ For detailed setup, see [`docs/NETWORK.md`](docs/NETWORK.md) and [`agent/README.
 | Backup & Recovery | Backup creation, verification, restore drill | [`docs/BACKUP_RECOVERY.md`](docs/BACKUP_RECOVERY.md) |
 | Upgrading | Upgrade notes and migration guidance | [`docs/UPGRADING.md`](docs/UPGRADING.md) |
 | Project Status | Phase completion status, testing status, security checklist | [`PROJECT_STATUS.md`](PROJECT_STATUS.md) |
+| Project Brochure | One-page marketing overview — features, AI intelligence, tech stack, roadmap | [`docs/BROCHURE.html`](docs/BROCHURE.html) |
 
 ---
 
