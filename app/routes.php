@@ -206,6 +206,14 @@ $router->get('/ai/settings', [AiController::class, 'settings'], ['perm:ai.manage
 $router->post('/ai/settings', [AiController::class, 'saveSettings'], ['perm:ai.manage']);
 $router->post('/ai/test', [AiController::class, 'test'], ['perm:ai.manage']);
 
+// AI Automation Rules & Approvals
+$router->get('/ai/automation', [AiController::class, 'automation'], ['perm:ai.automation']);
+$router->post('/ai/automation', [AiController::class, 'saveAutomation'], ['perm:ai.automation']);
+$router->post('/ai/automation/{id}/toggle', [AiController::class, 'toggleAutomation'], ['perm:ai.automation']);
+$router->get('/ai/approvals', [AiController::class, 'approvals'], ['perm:ai.approvals']);
+$router->post('/ai/approvals/{id}/decide', [AiController::class, 'decideApproval'], ['perm:ai.approvals']);
+$router->get('/ai/usage', [AiController::class, 'usage'], ['perm:ai.usage']);
+
 // Phase 6: integrations (SMS/email/WhatsApp) + topology
 $router->get('/integrations', [IntegrationController::class, 'index'], ['perm:integrations.manage']);
 $router->post('/integrations', [IntegrationController::class, 'save'], ['perm:integrations.manage']);

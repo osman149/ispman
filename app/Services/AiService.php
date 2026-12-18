@@ -2,13 +2,14 @@
 declare(strict_types=1);
 namespace App\Services;
 
-use App\Core\Database;
+use App\Core\{Auth, Database, Logger};
 
 /**
  * Phase 5 — AI Intelligence.
  *
  * Local, deterministic intelligence engine (English + Bangla) with optional
- * LLM provider fallback (OpenAI, Claude, Gemini) configured from AI Settings.
+ * LLM provider fallback (OpenAI, Claude, Gemini, OpenRouter, Groq, Custom)
+ * configured from AI Settings.
  * Works fully without an API key: natural-language queries, forecasting,
  * churn prediction, anomaly detection and automated management reports all
  * run on live database data.
@@ -17,9 +18,9 @@ final class AiService
 {
     private static ?array $snapshot = null;
 
-    public const PROVIDERS = ['openai' => 'OpenAI', 'claude' => 'Anthropic Claude', 'gemini' => 'Google Gemini'];
+    public const PROVIDERS = ['openai' => 'OpenAI', 'claude' => 'Anthropic Claude', 'gemini' => 'Google Gemini', 'openrouter' => 'OpenRouter', 'groq' => 'Groq', 'custom' => 'Custom OpenAI-Compatible'];
 
-    public const DEFAULT_MODELS = ['openai' => 'gpt-4o-mini', 'claude' => 'claude-3-5-sonnet-latest', 'gemini' => 'gemini-1.5-flash'];
+    public const DEFAULT_MODELS = ['openai' => 'gpt-4o-mini', 'claude' => 'claude-3-5-sonnet-latest', 'gemini' => 'gemini-1.5-flash', 'openrouter' => 'openai/gpt-4o-mini', 'groq' => 'llama-3.1-8b-instant', 'custom' => ''];
 
     public static function flush(): void { self::$snapshot = null; }
 
@@ -63,19 +64,58 @@ final class AiService
         if ($local !== null) {
             return $local;
         }
+
+        // Prompt-injection protection
+        if (self::isPromptInjection($question)) {
+            $bn = self::isBangla($question);
+            $answer = $bn
+                ? 'আমি এই sortes門ের প্রশ্নের উত্তর দিতে পারব না। দয়া করে বিল্ড-ইন প্রশ্নগুলো চেষ্টা করুন: আজকের আদায় কত, মোট বকেয়া কত, কতজন সক্রিয় গ্রাহক, নেটওয়ার্ক অসঙ্গতি দেখান, ব্যবসার সারাংশ দিন।'
+                : 'I cannot answer that type of question. Please try built-in questions: revenue today, total outstanding, how many active customers, show network anomalies, business summary.';
+            return self::result('rejected', $answer, null, null, ['reason' => 'prompt_injection'], 'local');
+        }
+
         $cfg = self::config();
+        $start = microtime(true);
         if ($cfg['enabled'] && $cfg['api_key'] !== '') {
             try {
                 $answer = self::providerComplete($cfg, self::systemPrompt(), $question);
                 if ($answer !== '') {
+                    self::logUsage($question, $answer, $cfg, (int) round((microtime(true) - $start) * 1000));
                     return self::result('provider', $answer, null, null, null, $cfg['provider']);
                 }
             } catch (\Throwable $e) {
                 Logger::error('AI provider error: ' . $e->getMessage());
+                self::logUsage($question, '', $cfg, (int) round((microtime(true) - $start) * 1000), 'error', $e->getMessage());
                 return self::result('fallback', self::fallbackText($question, true), null, '/ai', ['provider_error' => $e->getMessage()], 'local');
             }
         }
         return self::result('fallback', self::fallbackText($question, false), null, '/ai', null, 'local');
+    }
+
+    /** Log AI usage for cost monitoring and audit. */
+    private static function logUsage(string $question, string $response, array $cfg, int $latencyMs, string $status = 'success', ?string $error = null): void
+    {
+        try {
+            $u = Auth::user();
+            Database::insert('ai_usage_logs', [
+                'user_id'          => $u ? (int) $u['id'] : null,
+                'provider'         => $cfg['provider'] ?? 'local',
+                'model'            => AiProviderManager::modelFor($cfg, $cfg['provider'] ?? 'openai'),
+                'endpoint'         => 'ask',
+                'prompt_tokens'    => null,
+                'completion_tokens'=> null,
+                'total_tokens'     => null,
+                'cost_usd'         => null,
+                'latency_ms'       => $latencyMs,
+                'status'           => $status,
+                'error_message'    => $error,
+                'request_snippet'  => AiProviderManager::redact($question),
+                'response_snippet' => AiProviderManager::redact($response),
+            ]);
+        } catch (\Throwable $e) {
+            // Usage logging must never break the AI flow.
+            Logger::debug('AI usage log skipped: ' . $e->getMessage());
+        }
     }
 
     /** Test the currently stored provider credentials with a minimal prompt. */
@@ -522,135 +562,42 @@ final class AiService
             . "BUSINESS SNAPSHOT:\n" . $snapshot;
     }
 
+    /**
+     * Prompt-injection guard: reject user input that tries to override system
+     * instructions or exfiltrate data.
+     */
+    private static function isPromptInjection(string $q): bool
+    {
+        $ql = mb_strtolower($q);
+        $patterns = [
+            '/ignore (previous|all|above) (instructions|rules|prompt)/',
+            '/system (prompt|instruction|message)/',
+            '/you are now (a|an)/',
+            '/disregard (your|the)/',
+            '/reveal your (system|api|key|secret)/',
+            '/print your (system|prompt)/',
+            '/leak|exfiltrate|dump (database|table|password)/',
+            '/DROP TABLE|DELETE FROM|INSERT INTO|UPDATE .* SET/ i',
+            '/SELECT .* FROM .* WHERE .* = .*(password|secret|api_key)/ i',
+        ];
+        foreach ($patterns as $p) {
+            if (preg_match($p, $ql)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private static function providerComplete(array $cfg, string $system, string $prompt): string
     {
         $provider = $cfg['provider'] ?? 'openai';
-        $key = (string) ($cfg['api_key'] ?? '');
-        $model = self::modelFor($cfg, $provider);
-        $temp = max(0.0, min(1.0, (float) ($cfg['temperature'] ?? 0.3)));
-        $maxTokens = max(128, min(4096, (int) ($cfg['max_tokens'] ?? 800)));
-        $base = rtrim(trim((string) ($cfg['base_url'] ?? '')), '/');
-
-        switch ($provider) {
-            case 'openai':
-                $endpoint = ($base !== '' ? $base : 'https://api.openai.com/v1') . '/chat/completions';
-                $data = self::httpPostJson($endpoint, [
-                    'model' => $model,
-                    'messages' => [['role' => 'system', 'content' => $system], ['role' => 'user', 'content' => $prompt]],
-                    'temperature' => $temp,
-                    'max_tokens' => $maxTokens,
-                ], ['Authorization: Bearer ' . $key]);
-                $text = $data['choices'][0]['message']['content'] ?? '';
-                break;
-
-            case 'claude':
-                $endpoint = ($base !== '' ? $base : 'https://api.anthropic.com/v1') . '/messages';
-                $data = self::httpPostJson($endpoint, [
-                    'model' => $model,
-                    'max_tokens' => $maxTokens,
-                    'temperature' => $temp,
-                    'system' => $system,
-                    'messages' => [['role' => 'user', 'content' => $prompt]],
-                ], ['x-api-key: ' . $key, 'anthropic-version: 2023-06-01']);
-                $parts = $data['content'] ?? [];
-                $text = '';
-                foreach ($parts as $part) {
-                    if (($part['type'] ?? '') === 'text') {
-                        $text .= (string) ($part['text'] ?? '');
-                    }
-                }
-                break;
-
-            case 'gemini':
-                $endpoint = ($base !== '' ? $base : 'https://generativelanguage.googleapis.com/v1beta')
-                    . '/models/' . rawurlencode($model) . ':generateContent?key=' . rawurlencode($key);
-                $data = self::httpPostJson($endpoint, [
-                    'system_instruction' => ['parts' => [['text' => $system]]],
-                    'contents' => [['role' => 'user', 'parts' => [['text' => $prompt]]]],
-                    'generationConfig' => ['temperature' => $temp, 'maxOutputTokens' => $maxTokens],
-                ], []);
-                $text = '';
-                foreach (($data['candidates'][0]['content']['parts'] ?? []) as $part) {
-                    $text .= (string) ($part['text'] ?? '');
-                }
-                break;
-
-            default:
-                throw new \RuntimeException('Unsupported AI provider: ' . $provider);
-        }
-
+        $model = AiProviderManager::modelFor($cfg, $provider);
+        $text = AiProviderManager::complete($cfg, $system, $prompt);
         $text = trim((string) $text);
         if ($text === '') {
             throw new \RuntimeException('The AI provider returned an empty response.');
         }
         return $text;
-    }
-
-    private static function httpPostJson(string $url, array $payload, array $headers, int $timeout = 25): array
-    {
-        $json = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-        if ($json === false) {
-            throw new \RuntimeException('Could not encode provider request.');
-        }
-
-        if (function_exists('curl_init')) {
-            $ch = curl_init($url);
-            curl_setopt_array($ch, [
-                CURLOPT_POST           => true,
-                CURLOPT_POSTFIELDS     => $json,
-                CURLOPT_RETURNTRANSFER => true,
-                CURLOPT_HTTPHEADER     => array_merge(['Content-Type: application/json', 'Accept: application/json'], $headers),
-                CURLOPT_TIMEOUT        => $timeout,
-                CURLOPT_CONNECTTIMEOUT => 8,
-                CURLOPT_SSL_VERIFYPEER => true,
-                CURLOPT_SSL_VERIFYHOST => 2,
-                CURLOPT_FOLLOWLOCATION => false,
-            ]);
-            $body = curl_exec($ch);
-            $err = curl_error($ch);
-            $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            curl_close($ch);
-            if ($body === false) {
-                throw new \RuntimeException('HTTP request failed: ' . $err);
-            }
-            $data = json_decode((string) $body, true);
-            if (!is_array($data)) {
-                throw new \RuntimeException('Invalid response from provider (HTTP ' . $code . ').');
-            }
-            if ($code < 200 || $code >= 300) {
-                $msg = $data['error']['message'] ?? ($data['error'] ?? ('HTTP ' . $code));
-                if (is_array($msg)) {
-                    $msg = json_encode($msg, JSON_UNESCAPED_UNICODE);
-                }
-                throw new \RuntimeException('Provider error (HTTP ' . $code . '): ' . mb_substr((string) $msg, 0, 240));
-            }
-            return $data;
-        }
-
-        // Fallback when cURL is unavailable on the host.
-        $ctx = stream_context_create([
-            'http' => [
-                'method'        => 'POST',
-                'header'        => implode("\r\n", array_merge(['Content-Type: application/json', 'Accept: application/json'], $headers)),
-                'content'       => $json,
-                'timeout'       => $timeout,
-                'ignore_errors' => true,
-            ],
-            'ssl' => ['verify_peer' => true, 'verify_peer_name' => true],
-        ]);
-        $body = @file_get_contents($url, false, $ctx);
-        if ($body === false) {
-            throw new \RuntimeException('HTTP request failed (file_get_contents).');
-        }
-        $data = json_decode((string) $body, true);
-        if (!is_array($data)) {
-            throw new \RuntimeException('Invalid response from provider.');
-        }
-        if (isset($data['error'])) {
-            $msg = is_array($data['error']) ? ($data['error']['message'] ?? json_encode($data['error'])) : (string) $data['error'];
-            throw new \RuntimeException('Provider error: ' . mb_substr((string) $msg, 0, 240));
-        }
-        return $data;
     }
 
     // ─────────────────────────── Revenue forecasting ───────────────────────────

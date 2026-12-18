@@ -36,6 +36,9 @@ $nav = [
   ]],
   [__('nav.group.intelligence'), [
     ['/ai', 'bi-stars', 'nav.ai', 'ai.view'],
+    ['/ai/automation', 'bi-robot', 'ai.automation_rules', 'ai.automation'],
+    ['/ai/approvals', 'bi-check-circle', 'ai.approvals', 'ai.approvals'],
+    ['/ai/usage', 'bi-bar-chart', 'ai.usage_logs', 'ai.usage'],
   ]],
   [__('nav.group.admin'), [
     ['/users', 'bi-person-gear', 'nav.users', 'users.view'],

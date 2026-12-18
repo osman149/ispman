@@ -327,4 +327,157 @@ final class AiController extends Controller
         Session::flash($res['ok'] ? 'success' : 'danger', $res['message']);
         $this->redirect('/ai/settings');
     }
+
+    // ─────────────────────────── Automation Rules ───────────────────────────
+
+    public function automation(): void
+    {
+        $rules = Database::all(
+            'SELECT r.*, u.name AS created_by_name
+             FROM ai_automation_rules r
+             LEFT JOIN users u ON u.id = r.created_by
+             ORDER BY r.category, r.name'
+        );
+        $this->view('ai/automation', [
+            'title' => __('ai.automation_rules'),
+            'rules' => $rules,
+        ], 'layouts/main');
+    }
+
+    public function saveAutomation(): void
+    {
+        if (!Auth::can('ai.automation')) {
+            $this->json(['ok' => false, 'error' => __('errors.forbidden')], 403);
+        }
+        $in = $this->request->post();
+        $data = [
+            'name'             => trim((string) ($in['name'] ?? '')),
+            'description'      => trim((string) ($in['description'] ?? '')),
+            'category'         => trim((string) ($in['category'] ?? 'daily_summary')),
+            'is_enabled'       => !empty($in['is_enabled']) ? '1' : '0',
+            'requires_approval'=> !empty($in['requires_approval']) ? '1' : '0',
+            'cron_expression'  => trim((string) ($in['cron_expression'] ?? '0 8 * * *')),
+            'conditions'       => !empty($in['conditions']) ? $in['conditions'] : '{}',
+            'actions'          => !empty($in['actions']) ? $in['actions'] : '{}',
+        ];
+
+        $this->validate([
+            'name'             => ['required', 'max:150'],
+            'category'         => ['required', 'in:billing_reminder,payment_followup,incident_notification,network_anomaly,daily_summary,weekly_report,monthly_report'],
+            'cron_expression'  => ['required', 'max:60'],
+            'conditions'       => ['nullable', 'max:2000'],
+            'actions'          => ['nullable', 'max:2000'],
+        ], $data, '/ai/automation');
+
+        $u = Auth::user();
+        $id = (int) ($in['id'] ?? 0);
+        if ($id > 0) {
+            Database::update('ai_automation_rules', array_merge($data, ['updated_by' => (int) $u['id']]), 'id = ?', [$id]);
+            AuditService::log('ai.automation.update', 'ai_automation_rule', $id, null, $data);
+            Session::flash('success', __('ai.rule_updated'));
+        } else {
+            $id = Database::insert('ai_automation_rules', array_merge($data, ['created_by' => (int) $u['id'], 'updated_by' => (int) $u['id']]));
+            AuditService::log('ai.automation.create', 'ai_automation_rule', $id, null, $data);
+            Session::flash('success', __('ai.rule_created'));
+        }
+        $this->redirect('/ai/automation');
+    }
+
+    public function toggleAutomation(string $id): void
+    {
+        if (!Auth::can('ai.automation')) {
+            $this->json(['ok' => false, 'error' => __('errors.forbidden')], 403);
+        }
+        $rid = (int) $id;
+        $rule = Database::one('SELECT id, is_enabled FROM ai_automation_rules WHERE id = ?', [$rid]);
+        if (!$rule) {
+            Session::flash('danger', __('ai.rule_not_found'));
+            $this->redirect('/ai/automation');
+        }
+        $newVal = (int) $rule['is_enabled'] === 1 ? '0' : '1';
+        Database::update('ai_automation_rules', ['is_enabled' => $newVal, 'updated_by' => (int) Auth::id()], 'id = ?', [$rid]);
+        AuditService::log('ai.automation.toggle', 'ai_automation_rule', $rid, ['is_enabled' => (int) $rule['is_enabled']], ['is_enabled' => (int) $newVal]);
+        Session::flash('success', $newVal === '1' ? __('ai.rule_enabled') : __('ai.rule_disabled'));
+        $this->redirect('/ai/automation');
+    }
+
+    // ─────────────────────────── Approvals ───────────────────────────
+
+    public function approvals(): void
+    {
+        $pending = Database::all(
+            'SELECT ar.*, r.name AS rule_name, u.name AS requested_by_name
+             FROM ai_approval_requests ar
+             LEFT JOIN ai_automation_rules r ON r.id = ar.rule_id
+             LEFT JOIN users u ON u.id = ar.requested_by
+             WHERE ar.status = ?
+             ORDER BY ar.requested_at DESC LIMIT 50',
+            ['pending']
+        );
+        $decided = Database::all(
+            'SELECT ar.*, r.name AS rule_name, u.name AS requested_by_name, a.name AS decided_by_name
+             FROM ai_approval_requests ar
+             LEFT JOIN ai_automation_rules r ON r.id = ar.rule_id
+             LEFT JOIN users u ON u.id = ar.requested_by
+             LEFT JOIN users a ON a.id = ar.approved_by
+             WHERE ar.status <> ?
+             ORDER BY ar.decided_at DESC, ar.id DESC LIMIT 50',
+            ['pending']
+        );
+        $this->view('ai/approvals', [
+            'title'   => __('ai.approvals'),
+            'pending' => $pending,
+            'decided' => $decided,
+        ], 'layouts/main');
+    }
+
+    public function decideApproval(string $id): void
+    {
+        if (!Auth::can('ai.approvals')) {
+            $this->json(['ok' => false, 'error' => __('errors.forbidden')], 403);
+        }
+        $aid = (int) $id;
+        $in = $this->request->post();
+        $decision = trim((string) ($in['decision'] ?? ''));
+        $reason = trim((string) ($in['reason'] ?? ''));
+        if (!in_array($decision, ['approved', 'rejected'], true)) {
+            Session::flash('danger', __('ai.invalid_decision'));
+            $this->redirect('/ai/approvals');
+        }
+        $req = Database::one('SELECT id, status FROM ai_approval_requests WHERE id = ? AND status = ?', [$aid, 'pending']);
+        if (!$req) {
+            Session::flash('danger', __('ai.approval_not_found'));
+            $this->redirect('/ai/approvals');
+        }
+        Database::update('ai_approval_requests', [
+            'status'      => $decision,
+            'approved_by' => (int) Auth::id(),
+            'decided_at'  => date('Y-m-d H:i:s'),
+            'reason'      => $reason,
+        ], 'id = ?', [$aid]);
+        AuditService::log('ai.approval.' . $decision, 'ai_approval_request', $aid, null, ['decision' => $decision, 'reason' => $reason]);
+        Session::flash('success', __('ai.approval_decided', ['decision' => $decision]));
+        $this->redirect('/ai/approvals');
+    }
+
+    // ─────────────────────────── Usage Logs ───────────────────────────
+
+    public function usage(): void
+    {
+        $limit = (int) $this->request->query('limit', 100);
+        $limit = max(10, min(500, $limit));
+        $logs = Database::all(
+            'SELECT l.*, u.name AS user_name
+             FROM ai_usage_logs l
+             LEFT JOIN users u ON u.id = l.user_id
+             ORDER BY l.created_at DESC LIMIT ?',
+            [$limit]
+        );
+        $totals = Database::one('SELECT COUNT(*) c, COALESCE(SUM(latency_ms),0) t FROM ai_usage_logs');
+        $this->view('ai/usage', [
+            'title'   => __('ai.usage_logs'),
+            'logs'    => $logs,
+            'totals'  => $totals,
+        ], 'layouts/main');
+    }
 }

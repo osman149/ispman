@@ -22,7 +22,7 @@ final class Seeder
         'employees'  => ['employees.view', 'employees.manage'],
         'reports'    => ['reports.view', 'reports.export'],
         'importexport' => ['importexport.import', 'importexport.export'],
-        'ai'         => ['ai.view', 'ai.manage'],
+        'ai'         => ['ai.view', 'ai.manage', 'ai.automation', 'ai.approvals', 'ai.usage'],
             'integrations' => ['integrations.manage'],
         'users'      => ['users.view', 'users.manage', 'roles.manage'],
         'system'     => ['settings.manage', 'audit.view', 'backup.manage', 'areas.manage'],
