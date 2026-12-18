@@ -1,0 +1,220 @@
+﻿<?php
+declare(strict_types=1);
+
+use App\Controllers\{NetworkController, AgentApiController, AccountingController, AdjustmentController, AgentController, AiController, BillingController, EmployeeController, ImportExportController, InvoiceController, PaymentController, RefundController, ReportController, StatementController, AreaController, AuditController, AuthController, CustomerController, DashboardController, InstallController,
+    NotificationController, PackageController, RouterController, SearchController, SettingsController, UserController};
+
+/** @var App\Core\Router $router */
+
+// Installer (blocked by App::run once installed)
+$router->get('/install', [InstallController::class, 'index']);
+$router->get('/install/database', [InstallController::class, 'database']);
+$router->post('/install/database', [InstallController::class, 'saveDatabase']);
+$router->get('/install/account', [InstallController::class, 'account']);
+$router->post('/install/account', [InstallController::class, 'finish']);
+
+// Auth
+$router->get('/login', [AuthController::class, 'showLogin'], ['guest']);
+$router->post('/login', [AuthController::class, 'login'], ['guest']);
+$router->post('/logout', [AuthController::class, 'logout'], ['auth']);
+$router->get('/lang/{code}', [AuthController::class, 'locale']);
+
+// Core
+$router->get('/', [DashboardController::class, 'index'], ['perm:dashboard.view']);
+$router->get('/search', [SearchController::class, 'index'], ['auth']);
+$router->post('/notifications/read', [NotificationController::class, 'markRead'], ['auth']);
+
+// Customers
+$router->get('/customers', [CustomerController::class, 'index'], ['perm:customers.view']);
+$router->get('/customers/export', [CustomerController::class, 'export'], ['perm:customers.export']);
+$router->get('/customers/create', [CustomerController::class, 'create'], ['perm:customers.create']);
+$router->post('/customers', [CustomerController::class, 'store'], ['perm:customers.create']);
+$router->get('/customers/{id}', [CustomerController::class, 'show'], ['perm:customers.view']);
+$router->get('/customers/{id}/edit', [CustomerController::class, 'edit'], ['perm:customers.edit']);
+$router->post('/customers/{id}', [CustomerController::class, 'update'], ['perm:customers.edit']);
+$router->post('/customers/{id}/status', [CustomerController::class, 'status'], ['perm:customers.edit']);
+$router->post('/customers/{id}/delete', [CustomerController::class, 'destroy'], ['perm:customers.delete']);
+$router->post('/customers/{id}/connections/{connId}/reveal', [CustomerController::class, 'revealPassword'], ['perm:customers.edit']);
+
+// Packages
+$router->get('/packages', [PackageController::class, 'index'], ['perm:packages.view']);
+$router->get('/packages/create', [PackageController::class, 'create'], ['perm:packages.manage']);
+$router->post('/packages', [PackageController::class, 'store'], ['perm:packages.manage']);
+$router->get('/packages/{id}/edit', [PackageController::class, 'edit'], ['perm:packages.manage']);
+$router->post('/packages/{id}', [PackageController::class, 'update'], ['perm:packages.manage']);
+$router->post('/packages/{id}/toggle', [PackageController::class, 'toggle'], ['perm:packages.manage']);
+
+// Routers & agents
+$router->get('/routers', [RouterController::class, 'index'], ['perm:routers.view']);
+$router->get('/routers/create', [RouterController::class, 'create'], ['perm:routers.manage']);
+$router->post('/routers', [RouterController::class, 'store'], ['perm:routers.manage']);
+$router->get('/routers/{id}', [RouterController::class, 'show'], ['perm:routers.view']);
+$router->get('/routers/{id}/edit', [RouterController::class, 'edit'], ['perm:routers.manage']);
+$router->post('/routers/{id}', [RouterController::class, 'update'], ['perm:routers.manage']);
+$router->post('/routers/{id}/test', [RouterController::class, 'test'], ['perm:routers.manage']);
+$router->post('/routers/{id}/auto-ops', [RouterController::class, 'toggleAutoOps'], ['perm:routers.manage']);
+$router->post('/routers/{id}/toggle', [RouterController::class, 'toggle'], ['perm:routers.manage']);
+$router->get('/agents', [AgentController::class, 'index'], ['perm:agents.manage']);
+$router->post('/agents', [AgentController::class, 'store'], ['perm:agents.manage']);
+$router->post('/agents/{id}/rotate', [AgentController::class, 'rotate'], ['perm:agents.manage']);
+$router->post('/agents/{id}/toggle', [AgentController::class, 'toggle'], ['perm:agents.manage']);
+
+// Users, areas, audit, settings
+$router->get('/users', [UserController::class, 'index'], ['perm:users.view']);
+$router->get('/users/create', [UserController::class, 'create'], ['perm:users.manage']);
+$router->post('/users', [UserController::class, 'store'], ['perm:users.manage']);
+$router->get('/users/{id}/edit', [UserController::class, 'edit'], ['perm:users.manage']);
+$router->post('/users/{id}', [UserController::class, 'update'], ['perm:users.manage']);
+$router->post('/users/{id}/toggle', [UserController::class, 'toggle'], ['perm:users.manage']);
+$router->get('/areas', [AreaController::class, 'index'], ['perm:areas.manage']);
+$router->post('/areas', [AreaController::class, 'store'], ['perm:areas.manage']);
+$router->post('/areas/{id}/toggle', [AreaController::class, 'toggle'], ['perm:areas.manage']);
+$router->get('/audit', [AuditController::class, 'index'], ['perm:audit.view']);
+$router->post('/audit/verify', [AuditController::class, 'verify'], ['perm:audit.view']);
+$router->get('/settings', [SettingsController::class, 'index'], ['perm:settings.manage']);
+$router->post('/settings', [SettingsController::class, 'update'], ['perm:settings.manage']);
+$router->get('/settings/system', [SettingsController::class, 'system'], ['perm:settings.manage']);
+$router->post('/settings/migrate', [SettingsController::class, 'migrate'], ['perm:settings.manage']);
+$router->get('/settings/backups', [SettingsController::class, 'backups'], ['perm:backup.manage']);
+$router->post('/settings/backups', [SettingsController::class, 'backupCreate'], ['perm:backup.manage']);
+$router->get('/settings/backups/{name:[A-Za-z0-9._\-]+}', [SettingsController::class, 'backupDownload'], ['perm:backup.manage']);
+
+// Phase 2: billing, payments, notes, refunds, accounting
+$router->get('/customers/lookup', [CustomerController::class, 'lookup'], ['perm:customers.view']);
+$router->get('/customers/{id}/statement', [StatementController::class, 'show'], ['perm:invoices.view']);
+$router->get('/customers/{id}/statement/pdf', [StatementController::class, 'pdf'], ['perm:invoices.view']);
+
+$router->get('/invoices', [InvoiceController::class, 'index'], ['perm:invoices.view']);
+$router->get('/invoices/create', [InvoiceController::class, 'create'], ['perm:invoices.create']);
+$router->post('/invoices', [InvoiceController::class, 'store'], ['perm:invoices.create']);
+$router->get('/invoices/{id}', [InvoiceController::class, 'show'], ['perm:invoices.view']);
+$router->get('/invoices/{id}/pdf', [InvoiceController::class, 'pdf'], ['perm:invoices.view']);
+$router->post('/invoices/{id}/void', [InvoiceController::class, 'void'], ['perm:invoices.void']);
+
+$router->get('/payments', [PaymentController::class, 'index'], ['perm:payments.view']);
+$router->get('/payments/create', [PaymentController::class, 'create'], ['perm:payments.collect']);
+$router->post('/payments', [PaymentController::class, 'store'], ['perm:payments.collect']);
+$router->get('/payments/customer/{id}', [PaymentController::class, 'customerInfo'], ['perm:payments.collect']);
+$router->get('/payments/{id}', [PaymentController::class, 'show'], ['perm:payments.view']);
+$router->get('/payments/{id}/pdf', [PaymentController::class, 'pdf'], ['perm:payments.view']);
+$router->post('/payments/{id}/reverse', [PaymentController::class, 'reverse'], ['perm:payments.reverse']);
+
+$router->get('/adjustments', [AdjustmentController::class, 'index'], ['perm:invoices.view']);
+$router->get('/adjustments/create', [AdjustmentController::class, 'create'], ['perm:adjustments.create']);
+$router->post('/adjustments', [AdjustmentController::class, 'store'], ['perm:adjustments.create']);
+
+$router->get('/refunds', [RefundController::class, 'index'], ['perm:payments.view']);
+$router->get('/refunds/create', [RefundController::class, 'create'], ['perm:refunds.request']);
+$router->post('/refunds', [RefundController::class, 'store'], ['perm:refunds.request']);
+$router->post('/refunds/{id}/approve', [RefundController::class, 'approve'], ['perm:refunds.approve']);
+$router->post('/refunds/{id}/reject', [RefundController::class, 'reject'], ['perm:refunds.approve']);
+$router->post('/refunds/{id}/pay', [RefundController::class, 'pay'], ['perm:refunds.approve']);
+
+$router->get('/billing', [BillingController::class, 'index'], ['perm:billing.run']);
+$router->post('/billing/preview', [BillingController::class, 'preview'], ['perm:billing.run']);
+$router->post('/billing/run', [BillingController::class, 'run'], ['perm:billing.run']);
+
+$router->get('/accounting', [AccountingController::class, 'trialBalance'], ['perm:accounting.view']);
+$router->get('/accounting/journal', [AccountingController::class, 'journal'], ['perm:accounting.view']);
+
+// Phase 3: BOL Network Agent API (token auth, no session, no CSRF)
+$router->get('/api/agent/ping', [AgentApiController::class, 'ping']);
+$router->post('/api/agent/poll', [AgentApiController::class, 'poll'], [], false);
+$router->post('/api/agent/jobs/{id}/result', [AgentApiController::class, 'result'], [], false);
+$router->post('/api/agent/health', [AgentApiController::class, 'health'], [], false);
+
+// Phase 3: network operations UI
+$router->get('/network', [NetworkController::class, 'index'], ['perm:network.view']);
+$router->get('/network/topology', [NetworkTopologyController::class, 'index'], ['perm:network.view']);
+$router->post('/network/sync', [NetworkController::class, 'sync'], ['perm:network.operate']);
+$router->post('/network/jobs/{id}/retry', [NetworkController::class, 'retryJob'], ['perm:network.operate']);
+$router->post('/network/jobs/{id}/cancel', [NetworkController::class, 'cancelJob'], ['perm:network.operate']);
+$router->get('/network/sessions', [NetworkController::class, 'sessions'], ['perm:network.view']);
+$router->post('/network/sessions/{id}/kick', [NetworkController::class, 'kick'], ['perm:network.operate']);
+$router->post('/routers/{id}/sync-profiles', [NetworkController::class, 'syncProfiles'], ['perm:network.operate']);
+$router->post('/customers/{id}/sync', [NetworkController::class, 'syncCustomer'], ['perm:network.operate']);
+
+// Support Tickets (staff side)
+$router->get('/tickets', [TicketController::class, 'index'], ['perm:tickets.view']);
+$router->get('/tickets/create', [TicketController::class, 'create'], ['perm:tickets.manage']);
+$router->post('/tickets', [TicketController::class, 'store'], ['perm:tickets.manage']);
+$router->get('/tickets/{id}', [TicketController::class, 'show'], ['perm:tickets.view']);
+$router->post('/tickets/{id}/reply', [TicketController::class, 'reply'], ['perm:tickets.manage']);
+$router->post('/tickets/{id}/assign', [TicketController::class, 'assign'], ['perm:tickets.manage']);
+$router->post('/tickets/{id}/status', [TicketController::class, 'status'], ['perm:tickets.manage']);
+
+// Inventory
+$router->get('/inventory', [InventoryController::class, 'index'], ['perm:inventory.view']);
+$router->get('/inventory/create', [InventoryController::class, 'create'], ['perm:inventory.manage']);
+$router->post('/inventory', [InventoryController::class, 'store'], ['perm:inventory.manage']);
+$router->get('/inventory/{id}/edit', [InventoryController::class, 'edit'], ['perm:inventory.manage']);
+$router->post('/inventory/{id}', [InventoryController::class, 'update'], ['perm:inventory.manage']);
+$router->get('/inventory/{id}/stock', [InventoryController::class, 'stock'], ['perm:inventory.view']);
+$router->post('/inventory/{id}/stock', [InventoryController::class, 'stockStore'], ['perm:inventory.manage']);
+$router->get('/inventory/low-stock', [InventoryController::class, 'lowStock'], ['perm:inventory.view']);
+
+// Advanced Reporting Center
+$router->get('/reports', [ReportController::class, 'index'], ['perm:reports.view']);
+$router->get('/reports/revenue', [ReportController::class, 'revenue'], ['perm:reports.view']);
+$router->get('/reports/collections', [ReportController::class, 'collections'], ['perm:reports.view']);
+$router->get('/reports/outstanding', [ReportController::class, 'outstanding'], ['perm:reports.view']);
+$router->get('/reports/packages', [ReportController::class, 'packages'], ['perm:reports.view']);
+$router->get('/reports/aging', [ReportController::class, 'aging'], ['perm:reports.view']);
+
+// Bulk Import / Export
+$router->get('/importexport', [ImportExportController::class, 'index'], ['perm:reports.view']);
+$router->get('/importexport/customers/export', [ImportExportController::class, 'customerExport'], ['perm:customers.export']);
+$router->get('/importexport/customers/import', [ImportExportController::class, 'customerImportForm'], ['perm:customers.create']);
+$router->post('/importexport/customers/import', [ImportExportController::class, 'customerImportStore'], ['perm:customers.create']);
+$router->get('/importexport/payments/export', [ImportExportController::class, 'paymentExport'], ['perm:payments.view']);
+$router->get('/importexport/payments/import', [ImportExportController::class, 'paymentImportForm'], ['perm:payments.collect']);
+$router->post('/importexport/payments/import', [ImportExportController::class, 'paymentImportStore'], ['perm:payments.collect']);
+
+// AI Intelligence
+$router->get('/ai', [AiController::class, 'index'], ['perm:ai.view']);
+$router->get('/ai/assistant', [AiController::class, 'assistant'], ['perm:ai.view']);
+$router->post('/ai/assistant', [AiController::class, 'assistantAsk'], ['perm:ai.view']);
+$router->post('/ai/assistant/{id}/delete', [AiController::class, 'assistantDelete'], ['perm:ai.view']);
+$router->get('/ai/forecast', [AiController::class, 'forecast'], ['perm:ai.view']);
+$router->get('/ai/churn', [AiController::class, 'churn'], ['perm:ai.view']);
+$router->get('/ai/anomalies', [AiController::class, 'anomalies'], ['perm:ai.view']);
+$router->get('/ai/reports', [AiController::class, 'reports'], ['perm:ai.view']);
+$router->get('/ai/reports/pdf', [AiController::class, 'reportPdf'], ['perm:ai.view']);
+$router->get('/ai/settings', [AiController::class, 'settings'], ['perm:ai.manage']);
+$router->post('/ai/settings', [AiController::class, 'saveSettings'], ['perm:ai.manage']);
+$router->post('/ai/test', [AiController::class, 'test'], ['perm:ai.manage']);
+
+// Phase 6: integrations (SMS/email/WhatsApp) + topology
+$router->get('/integrations', [IntegrationController::class, 'index'], ['perm:integrations.manage']);
+$router->post('/integrations', [IntegrationController::class, 'save'], ['perm:integrations.manage']);
+$router->post('/integrations/test', [IntegrationController::class, 'test'], ['perm:integrations.manage']);
+$router->post('/integrations/process', [IntegrationController::class, 'processQueue'], ['perm:integrations.manage']);
+
+// Employee & Operations
+$router->get('/employees', [EmployeeController::class, 'index'], ['perm:employees.view']);
+$router->get('/employees/create', [EmployeeController::class, 'create'], ['perm:employees.manage']);
+$router->post('/employees', [EmployeeController::class, 'store'], ['perm:employees.manage']);
+$router->get('/employees/{id}/edit', [EmployeeController::class, 'edit'], ['perm:employees.manage']);
+$router->post('/employees/{id}', [EmployeeController::class, 'update'], ['perm:employees.manage']);
+$router->post('/employees/{id}/toggle', [EmployeeController::class, 'toggle'], ['perm:employees.manage']);
+$router->get('/employees/{id}/attendance', [EmployeeController::class, 'attendance'], ['perm:employees.view']);
+$router->post('/employees/{id}/attendance', [EmployeeController::class, 'attendanceStore'], ['perm:employees.manage']);
+$router->get('/employees/tasks', [EmployeeController::class, 'tasks'], ['perm:employees.view']);
+$router->get('/employees/tasks/create', [EmployeeController::class, 'taskCreate'], ['perm:employees.manage']);
+$router->post('/employees/tasks', [EmployeeController::class, 'taskStore'], ['perm:employees.manage']);
+$router->get('/employees/tasks/{id}', [EmployeeController::class, 'taskShow'], ['perm:employees.view']);
+$router->post('/employees/tasks/{id}', [EmployeeController::class, 'taskUpdate'], ['perm:employees.manage']);
+
+// Customer Portal
+$router->get('/portal/login', [\App\Controllers\Portal\AuthController::class, 'login']);
+$router->post('/portal/login', [\App\Controllers\Portal\AuthController::class, 'authenticate']);
+$router->post('/portal/logout', [\App\Controllers\Portal\AuthController::class, 'logout']);
+$router->get('/portal/register', [\App\Controllers\Portal\AuthController::class, 'register']);
+$router->post('/portal/register', [\App\Controllers\Portal\AuthController::class, 'storeRegister']);
+$router->get('/portal/dashboard', [\App\Controllers\Portal\DashboardController::class, 'index']);
+$router->get('/portal/profile', [\App\Controllers\Portal\DashboardController::class, 'profile']);
+$router->get('/portal/tickets', [\App\Controllers\Portal\DashboardController::class, 'tickets']);
+$router->get('/portal/tickets/create', [\App\Controllers\Portal\DashboardController::class, 'ticketsCreate']);
+$router->post('/portal/tickets', [\App\Controllers\Portal\DashboardController::class, 'ticketsStore']);
+
+

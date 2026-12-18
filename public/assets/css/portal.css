@@ -1,0 +1,115 @@
+/* ========================================
+   BOL Customer Portal Styles
+   ======================================== */
+
+:root{
+  --portal-navy:#0b2545;
+  --portal-blue:#1766c2;
+  --portal-teal:#0f9d9a;
+  --portal-bg:#f2f5f9;
+  --portal-card:#fff;
+  --portal-line:#dfe5ee;
+  --portal-ink:#14213d;
+  --portal-muted:#5d6b82;
+}
+
+html[lang=bn] .portal-page{font-family:"NotoBn","Plex",system-ui,sans-serif;line-height:1.65}
+
+.portal-page{background:var(--portal-bg);color:var(--portal-ink);font-family:"Plex","NotoBn",system-ui,sans-serif;font-size:.925rem}
+
+.portal-topbar{
+  background:#fff;
+  border-bottom:1px solid var(--portal-line);
+  position:sticky;
+  top:0;
+  z-index:1030;
+}
+.portal-topbar .container-xxl{padding:.55rem 1rem}
+.portal-brand{
+  display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--portal-ink);font-weight:700;font-size:1.1rem
+}
+.portal-brand b{color:var(--portal-navy)}
+.portal-brand small{color:var(--portal-muted);font-size:.78rem}
+
+.portal-main{padding:1.5rem 1rem 3rem;min-height:60vh}
+
+.portal-footer{
+  background:#fff;
+  border-top:1px solid var(--portal-line);
+  margin-top:auto;
+}
+
+/* Cards */
+.portal-card{
+  background:var(--portal-card);
+  border:1px solid var(--portal-line);
+  border-radius:.75rem;
+  box-shadow:0 4px 12px rgba(11,37,69,.06);
+  transition:transform .15s,box-shadow .15s;
+}
+.portal-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(11,37,69,.12)}
+.portal-card .card-header{
+  background:#fff;
+  border-bottom:1px solid var(--portal-line);
+  font-weight:600;
+  color:var(--portal-ink);
+  padding:1rem 1.25rem;
+}
+.portal-card .card-body{padding:1.25rem}
+
+/* KPI */
+.portal-kpi{
+  background:var(--portal-card);
+  border:1px solid var(--portal-line);
+  border-radius:.75rem;
+  padding:1rem 1.25rem;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 2px 6px rgba(11,37,69,.04);
+}
+.portal-kpi .v{font-size:1.75rem;font-weight:700;color:var(--portal-navy);line-height:1.1}
+.portal-kpi .l{color:var(--portal-muted);font-size:.82rem}
+.portal-kpi .icon{width:48px;height:48px;border-radius:.5rem;display:grid;place-items:center;font-size:1.4rem;color:#fff}
+.portal-kpi .icon.navy{background:var(--portal-navy)}
+.portal-kpi .icon.blue{background:var(--portal-blue)}
+.portal-kpi .icon.teal{background:var(--portal-teal)}
+.portal-kpi .icon.amber{background:#d99a00}
+.portal-kpi .icon.rose{background:#c2410c}
+
+/* Invoice status badge */
+.inv-badge{
+  font-size:.75rem;
+  padding:.35rem .65rem;
+  border-radius:1rem;
+  font-weight:600;
+}
+.inv-paid{background:#dcfce7;color:#166534}
+.inv-issued{background:#dbeafe;color:#1e40af}
+.inv-partial{background:#fef3c7;color:#92400e}
+.inv-overdue{background:#fee2e2;color:#991b1b}
+.inv-void{background:#e2e8f0;color:#475569}
+
+/* Forms */
+.portal-form{background:var(--portal-card);border:1px solid var(--portal-line);border-radius:.75rem;padding:1.5rem}
+.form-label{font-weight:500;font-size:.85rem;color:var(--portal-ink);margin-bottom:.25rem}
+
+/* Ticket list */
+.ticket-row{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;border-bottom:1px solid var(--portal-line)}
+.ticket-row:last-child{border-bottom:none}
+.ticket-info .ticket-no{font-weight:700;color:var(--portal-navy)}
+.ticket-info .ticket-subj{color:var(--portal-ink)}
+.ticket-info small{color:var(--portal-muted);font-size:.78rem}
+.ticket-badge{font-size:.72rem;padding:.3rem .6rem;border-radius:1rem;font-weight:600;white-space:nowrap}
+
+/* Auth pages */
+.auth-portal{min-height:80vh;display:flex;align-items:center;justify-content:center}
+.auth-portal .box{width:100%;max-width:420px}
+.auth-portal .card{background:var(--portal-card);border:1px solid var(--portal-line);border-radius:.75rem;padding:1.5rem;box-shadow:0 8px 32px rgba(11,37,69,.08)}
+
+/* Responsive */
+@media (max-width:576px){
+  .portal-main{padding:1rem}
+  .portal-topbar .container-xxl{padding:.5rem 1rem}
+  .portal-topbar .d-flex.gap-3{flex-direction:column;align-items:flex-start;gap:.5rem}
+}
+
+@media print{.portal-topbar,.portal-footer,.btn,.no-print{display:none!important}}

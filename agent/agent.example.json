@@ -1,0 +1,21 @@
+{
+  "server_url": "https://isp.example.com",
+  "token": "bolagent_xxxxxxxx_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "poll_interval": 5,
+  "health_interval": 60,
+  "max_jobs_per_poll": 5,
+  "log_file": "bol-agent.log",
+  "ca_file": null,
+  "routers": {
+    "1": {
+      "host": "192.168.88.1",
+      "port": 8728,
+      "ssl": false,
+      "username": "bol-agent",
+      "password": "CHANGE-ME",
+      "verify_peer": false,
+      "tls_fingerprint_sha256": "",
+      "profile_defaults": { "local-address": "10.255.0.1", "dns-server": "8.8.8.8,1.1.1.1" }
+    }
+  }
+}

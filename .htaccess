@@ -1,0 +1,10 @@
+# Use when the whole project sits in public_html (cPanel). Everything is routed into /public;
+# application code, config, storage and database folders are never served directly.
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(app|config|database|lang|storage|bin|docs|vendor|lib|tests|agent)(/|$) - [F,L]
+  RewriteRule ^$ public/ [L]
+  RewriteCond %{REQUEST_URI} !^/public/
+  RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

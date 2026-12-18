@@ -1,0 +1,20 @@
+[Unit]
+Description=BOL Network Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bolagent
+WorkingDirectory=/opt/bol-agent
+ExecStart=/usr/bin/php /opt/bol-agent/bol-agent.php --config=/opt/bol-agent/agent.json
+Restart=always
+RestartSec=5
+# hardening
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

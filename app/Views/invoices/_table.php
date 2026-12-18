@@ -1,0 +1,8 @@
+<div class="px-3 pt-3 d-flex flex-wrap gap-4 small"><span><span class="text-muted"><?= e(__('invoices.sum_total')) ?>:</span> <strong><?= e(money($totals['t'])) ?></strong></span><span><span class="text-muted"><?= e(__('invoices.sum_due')) ?>:</span> <strong class="text-danger"><?= e(money($totals['d'])) ?></strong></span></div>
+<div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th><?= e(__('invoices.number')) ?></th><th><?= e(__('common.customer')) ?></th><th><?= e(__('invoices.period')) ?></th><th><?= e(__('invoices.due_date')) ?></th><th class="text-end"><?= e(__('invoices.total')) ?></th><th class="text-end"><?= e(__('invoices.balance')) ?></th><th><?= e(__('common.status')) ?></th></tr></thead><tbody>
+<?php foreach ($result['rows'] as $r): ?><tr><td class="text-nowrap"><a class="rowlink" href="<?= e(url('/invoices/' . $r['id'])) ?>"><?= e($r['invoice_no']) ?></a></td>
+<td><a class="text-decoration-none" href="<?= e(url('/customers/' . $r['customer_id'])) ?>"><?= e($r['full_name']) ?></a><div class="small text-muted"><?= e($r['customer_code']) ?></div></td>
+<td class="small text-nowrap"><?= e(fmt_date($r['period_start'], 'd M')) ?> – <?= e(fmt_date($r['period_end'], 'd M Y')) ?></td><td class="text-nowrap"><?= e(fmt_date($r['due_date'])) ?></td>
+<td class="text-end"><?= e(money($r['total'])) ?></td><td class="text-end fw-medium"><?= $r['status'] === 'void' ? '—' : e(money($r['due'])) ?></td><td><?= inv_badge($r['status']) ?></td></tr><?php endforeach; ?>
+<?php if (!$result['rows']): ?><tr><td colspan="7" class="text-center text-muted py-5"><?= e(__('invoices.empty')) ?></td></tr><?php endif; ?></tbody></table></div>
+<?= \App\Core\View::partial('partials/pagination', ['result' => $result]) ?>

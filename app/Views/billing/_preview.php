@@ -1,0 +1,6 @@
+<div class="card-header"><?= e(__('billing.preview')) ?> — <?= e(fmt_date($asOf)) ?></div>
+<?php if (!$plan): ?><div class="p-4 text-muted"><?= e(__('billing.nothing')) ?></div><?php else: ?>
+<div class="p-3 border-bottom"><strong><?= e(__('billing.plan_summary', ['n' => num(count($plan)), 't' => money($total)])) ?></strong></div>
+<div class="table-responsive" style="max-height:340px"><table class="table table-sm mb-0"><thead><tr><th><?= e(__('common.customer')) ?></th><th><?= e(__('billing.period')) ?></th><th class="text-end"><?= e(__('invoices.amount')) ?></th></tr></thead><tbody>
+<?php foreach (array_slice($plan, 0, 200) as $p): ?><tr><td><?= e($p['full_name']) ?> <span class="text-muted small"><?= e($p['customer_code']) ?></span></td><td class="small text-nowrap"><?= e(fmt_date($p['period_start'], 'd M')) ?> – <?= e(fmt_date($p['period_end'], 'd M Y')) ?><?= $p['prorated'] ? ' <span class="badge text-bg-info">' . e(__('billing.prorated')) . ' ' . e(num($p['days'])) . '/' . e(num($p['cycle_days'])) . '</span>' : '' ?></td><td class="text-end"><?= e(money($p['amount'])) ?></td></tr><?php endforeach; ?></tbody></table></div>
+<?php if (count($plan) > 200): ?><div class="p-2 small text-muted text-center">+ <?= e(num(count($plan) - 200)) ?> …</div><?php endif; endif; ?>

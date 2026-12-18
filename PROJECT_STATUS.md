@@ -1,0 +1,196 @@
+# BOL ISP Manager — Project Status
+
+**Company:** Baizid Online (BOL)  
+**Website:** https://www.baizid.online  
+**Current Phase:** Phase 5 complete → Phase 6 (Integration & Polish) next  
+**Last Updated:** 2026-12-17
+
+---
+
+## ✅ COMPLETED MODULES (Production Ready)
+
+### Phase 1 — Foundation
+- [x] Custom PHP 8.2+ lightweight framework (cPanel-compatible)
+- [x] Database schema (48 tables, utf8mb4, InnoDB, FK constraints)
+- [x] Migration system (001–010, version-controlled)
+- [x] RBAC (Role-Based Access Control)
+- [x] Audit logging with hash-chain integrity
+- [x] CSRF, XSS, SQL injection protection
+- [x] Multi-language (English + Bengali)
+- [x] Installer wizard
+- [x] Backup/restore utilities
+- [x] CLI tools (migrate, backup, restore, billing, network, purge-demo)
+
+### Phase 2 — Billing & Accounting
+- [x] 3 billing modes (Calendar, Fixed Monthly, Anniversary)
+- [x] Automatic invoice generation with pro-rating
+- [x] Payment collection (Cash, bKash, Nagad, Rocket, Bank, Card)
+- [x] Duplicate payment protection (idempotency keys, gateway_txn_id unique)
+- [x] Customer advance/wallet system
+- [x] Credit/debit notes with maker-checker approval
+- [x] Refunds with approval workflow
+- [x] Dunning (auto-suspension for non-payment)
+- [x] Double-entry ledger (Chart of Accounts, Journal, Trial Balance)
+- [x] PDF invoices & receipts (Dompdf v3.1.6 bundled)
+- [x] Reconciliation service
+- [x] Immutable financial records (append-only triggers)
+- [x] Financial integrity checks
+
+### Phase 3 — Network Automation
+- [x] BOL Network Agent (PHP CLI, systemd + Windows service)
+- [x] RouterOS API v6/v7 client (plain + TLS api-ssl)
+- [x] TLS certificate fingerprint pinning
+- [x] Legacy + modern RouterOS login
+- [x] Job queue (lease with visibility timeout, retry with back-off, dead-letter)
+- [x] Desired-state automation (provision, suspend, reactivate, update_rate, remove)
+- [x] PPPoE + Hotspot support
+- [x] Safety gates (global switch + per-router switch + connection test + active agent)
+- [x] Session monitoring (live sessions, disconnect, history)
+- [x] Router health monitoring (CPU, RAM, temperature, uptime)
+- [x] Profile sync automation
+- [x] Agent API (token auth, stateless, HTTPS, IP/CIDR allow-list, brute-force throttle)
+
+### Phase 2b — Premium Dashboard (UI Upgrade)
+- [x] 12 KPI widgets (customers, revenue, outstanding, overdue, net profit, sessions, tickets, renewals)
+- [x] Interactive charts: new customers (bar), monthly revenue (line), subscribers by package (doughnut)
+- [x] Router health status cards (online/offline/degraded)
+- [x] Upcoming renewals card with overdue alert
+- [x] Dark mode support with localStorage persistence + system preference detection
+- [x] Recent activity feed
+
+### Phase 3b — Customer Self-Service Portal (NEW)
+- [x] Customer login/authentication (phone or email + portal_password_hash)
+- [x] Customer registration with package selection
+- [x] Customer dashboard (connection info, invoices, payments, tickets, quick actions)
+- [x] Customer profile management
+- [x] Support ticket creation (portal-submitted tickets)
+- [x] Support ticket listing/viewing
+- [x] Document upload listing
+- [x] Portal-specific layout (portal.css, portal layout)
+- [x] CSRF-protected portal forms
+- [x] Portal language keys (English + Bengali fallback)
+
+### Phase 4a — Support Ticket System (Staff Side) ✅ DONE
+- [x] TicketController (index, show, create, store, reply, assign, status)
+- [x] Ticket listing with filtering (status, priority, assignee, search, pagination)
+- [x] Ticket detail view with conversation thread
+- [x] Ticket creation with customer selection
+- [x] Staff replies (public + internal notes)
+- [x] Ticket assignment & status changes
+- [x] Email notifications on new tickets
+- [x] Pagination via standard Paginator partial
+- [x] Routes: /tickets, /tickets/create, /tickets/{id}, /tickets/{id}/reply, /tickets/{id}/assign, /tickets/{id}/status
+- [x] Permissions: tickets.view, tickets.manage
+- [x] Navigation added to main layout
+- [x] Language keys added (English)
+
+### Phase 4b — Inventory Management ✅ DONE
+- [x] InventoryController (index, create, store, edit, update, stock, stockStore, lowStock)
+- [x] Inventory listing with filtering (search, category, pagination)
+- [x] Item create/edit with SKU, name, category, unit, cost, reorder level
+- [x] Stock movement tracking (purchase, issue to customer/technician, return, adjustment)
+- [x] Low stock alert report
+- [x] Stock movement history per item
+- [x] Routes: /inventory, /inventory/create, /inventory/{id}/edit, /inventory/{id}/stock, /inventory/low-stock
+- [x] Permissions: inventory.view, inventory.manage
+- [x] Navigation added to main layout
+- [x] Language keys added (English)
+
+---
+
+## 🚧 PLANNED / IN PROGRESS
+
+### Phase 4c — Employee & Operations ✅ DONE
+- [x] Employee management (CRUD, active/inactive toggle, audit logging)
+- [x] Employee attendance tracking (check-in/check-out, status, per-employee history)
+- [x] Task assignment system (create, assign, status updates, comments/history)
+- [x] EmployeeController (index, create, store, edit, update, toggle, attendance, attendanceStore, tasks, taskCreate, taskStore, taskShow, taskUpdate)
+- [x] Employee listing with search/active filter and pagination
+- [x] Attendance list per employee with mark attendance modal
+- [x] Task list with filtering (status, search, pagination)
+- [x] Task detail view with comments/history and status update form
+- [x] Routes: /employees, /employees/create, /employees/{id}/edit, /employees/{id}/toggle, /employees/{id}/attendance, /employees/tasks, /employees/tasks/create, /employees/tasks/{id}
+- [x] Permissions: employees.view, employees.manage
+- [x] Navigation added to main layout
+- [x] Language keys added (English)
+- [x] Seeder updated with employee permissions for support & technician roles
+
+### Phase 4d — Advanced Reporting Center ✅ DONE
+- [x] ReportController (index, revenue, collections, outstanding, packages, aging)
+- [x] Revenue report: daily revenue, collected, outstanding by date range
+- [x] Collections report: payments collected by date range
+- [x] Outstanding/overdue report: unpaid invoices with days overdue
+- [x] Package performance report: subscribers + outstanding per package
+- [x] Customer aging report: per-customer outstanding + overdue
+- [x] CSV export for all reports
+- [x] PDF export for all reports (Dompdf)
+- [x] Date range / as-of date filters
+- [x] Reporting Center dashboard with report cards
+- [x] Routes: /reports, /reports/revenue, /reports/collections, /reports/outstanding, /reports/packages, /reports/aging
+- [x] Permissions: reports.view, reports.export
+- [x] Navigation added to main layout
+- [x] Language keys added (English)
+- [x] PDF views: pdf_revenue, pdf_collections, pdf_outstanding, pdf_aging
+
+### Phase 4e — Bulk Import/Export ✅ DONE
+- [x] Customer import via CSV (ImportExportController::customerImportForm/Store)
+- [x] Payment import via CSV (ImportExportController::paymentImportForm/Store)
+- [x] Customer & payment export to CSV with formula-injection guard
+- [x] Import/Export center UI + routes (/importexport...) + nav entry
+- [x] Permissions: importexport.import, importexport.export (Seeder)
+
+### Phase 5 — AI Intelligence ✅ DONE
+- [x] AI Management Assistant (`AiController::assistant/assistantAsk/assistantDelete`, conversation + message history per user, AJAX chat)
+- [x] Natural language queries (English + Bangla) with intent routing: revenue/collections, receivables, customers, tickets, routers, packages, low stock, business summary
+- [x] Revenue forecasting (least-squares linear trend over 12 months of completed payments, 3-month projection + confidence)
+- [x] Churn prediction (rule-based risk scoring: account status, overdue invoices/days, payment recency)
+- [x] Network anomaly detection (router offline/degraded, CPU/temperature/memory pressure, repeated job failures, provisioning backlog)
+- [x] Automated report generation (executive summary + KPI/forecast/churn/anomaly sections; HTML view + PDF via Dompdf)
+- [x] Configurable AI providers (OpenAI, Claude, Gemini), encrypted API key storage, base URL override, temperature/max tokens, connection test
+- [x] AI Intelligence dashboard, Forecast, Churn, Anomalies, Reports and AI Settings views (`app/Views/ai/`)
+- [x] `AiService` engine works without an API key (local deterministic intelligence) and optionally augments free-form questions via provider
+- [x] Migration `database/migrations/012_ai_intelligence.sql` (`ai_conversations`, `ai_messages`, `ai.*` settings)
+- [x] Routes: `/ai`, `/ai/assistant`, `/ai/assistant/{id}/delete`, `/ai/forecast`, `/ai/churn`, `/ai/anomalies`, `/ai/reports`, `/ai/reports/pdf`, `/ai/settings`, `/ai/test`
+- [x] Permissions: `ai.view`, `ai.manage` (admin/super_admin; `ai.view` for accountant); nav group "Intelligence"
+- [x] Language keys added (English); `View::render` now propagates `$scripts`/`$charts` from views to the layout so chart and chat scripts load
+- [x] Audit logging for assistant questions, conversation deletion and AI settings changes (API keys never logged)
+
+### Phase 6 — Integration & Polish
+- [ ] WhatsApp Business API
+- [ ] SMS gateway integration
+- [ ] Email notifications (PHPMailer)
+- [ ] Network topology visualization
+
+---
+
+## 📊 TESTING STATUS
+
+| Test Suite | Assertions | Status |
+|-----------|-----------|--------|
+| Financial (`tests/run.php`) | 67+ | ✅ PASS |
+| Network E2E (`tests/agent_e2e.php`) | 69+42 | ✅ PASS |
+| Network Unit (`tests/agent_unit.php`) | — | ✅ PASS |
+| UI HTTP | Manual | ✅ Verified |
+
+---
+
+## 🔐 SECURITY CHECKLIST
+
+- [x] PDO prepared statements
+- [x] Password hashing (password_hash)
+- [x] CSRF tokens on all POST routes
+- [x] XSS escaping via e() helper
+- [x] Rate limiting (login + agent API)
+- [x] Secure session handling
+- [x] RBAC authorization
+- [x] Immutable audit trail
+- [x] Encrypted credentials (Crypto service)
+- [x] HTTPS enforcement (agent)
+- [x] Backup folder protection (.htaccess)
+- [x] Config files outside public root
+- [x] Portal CSRF protection
+- [x] Portal session isolation (separate from admin session)
+- [x] Ticket CSRF protection
+- [x] Inventory CSRF protection
+
+---

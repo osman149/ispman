@@ -1,0 +1,11 @@
+{
+  "name": "baizidonline/bol-isp-manager",
+  "description": "BOL ISP Manager - billing and MikroTik network management for Baizid Online",
+  "type": "project",
+  "require": {
+    "php": ">=8.2",
+    "phpmailer/phpmailer": "^6.9"
+  },
+  "suggest": {"dompdf/dompdf": "Bundled in lib/dompdf (v3.1.6). Only install via Composer if you prefer to manage it yourself."},
+  "config": { "optimize-autoloader": true, "platform": { "php": "8.2.0" } }
+}

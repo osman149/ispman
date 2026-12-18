@@ -1,0 +1,7 @@
+/config/env.php
+/storage/installed.lock
+/storage/logs/*
+/storage/backups/*
+/storage/sessions/*
+/vendor/
+!/storage/**/.gitkeep

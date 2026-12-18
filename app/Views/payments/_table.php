@@ -1,0 +1,9 @@
+<?php $sum = array_sum(array_map(fn($t) => (float) $t['amt'], $totals)); ?>
+<div class="px-3 pt-3 small d-flex flex-wrap gap-3"><span><span class="text-muted"><?= e(__('payments.total_collected')) ?>:</span> <strong><?= e(money($sum)) ?></strong></span>
+<?php foreach ($totals as $t): ?><span class="text-muted"><?= e(__('payments.method.' . $t['method'])) ?>: <?= e(money($t['amt'])) ?> (<?= e(num($t['n'])) ?>)</span><?php endforeach; ?></div>
+<div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th><?= e(__('payments.receipt')) ?></th><th><?= e(__('common.date')) ?></th><th><?= e(__('common.customer')) ?></th><th><?= e(__('payments.method')) ?></th><th><?= e(__('payments.reference')) ?></th><th class="text-end"><?= e(__('payments.amount')) ?></th><th><?= e(__('payments.collected_by')) ?></th><th><?= e(__('common.status')) ?></th></tr></thead><tbody>
+<?php foreach ($result['rows'] as $r): ?><tr class="<?= $r['status'] === 'reversed' ? 'text-muted' : '' ?>"><td><a class="rowlink" href="<?= e(url('/payments/' . $r['id'])) ?>"><?= e($r['receipt_no']) ?></a></td><td class="text-nowrap"><?= e(fmt_datetime($r['received_at'])) ?></td>
+<td><a class="text-decoration-none" href="<?= e(url('/customers/' . $r['customer_id'])) ?>"><?= e($r['full_name']) ?></a><div class="small text-muted"><?= e($r['customer_code']) ?></div></td><td><?= e(__('payments.method.' . $r['method'])) ?></td><td class="small"><?= e($r['gateway_txn_id'] ?: $r['reference']) ?></td>
+<td class="text-end fw-medium"><?= e(money($r['amount'])) ?></td><td class="small"><?= e($r['collector']) ?></td><td><?= inv_badge($r['status']) ?></td></tr><?php endforeach; ?>
+<?php if (!$result['rows']): ?><tr><td colspan="8" class="text-center text-muted py-5"><?= e(__('payments.empty')) ?></td></tr><?php endif; ?></tbody></table></div>
+<?= \App\Core\View::partial('partials/pagination', ['result' => $result]) ?>
