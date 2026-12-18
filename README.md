@@ -52,7 +52,7 @@ Designed for shared hosting and VPS environments, the platform requires no frame
 | **Primary Market** | Bangladesh |
 | **Currency** | BDT (৳) |
 | **Timezone** | Asia/Dhaka |
-| **Version** | 1.12.0-phase12 |
+| **Version** | 1.16.0-phase5 |
 | **Architecture** | Monolithic PHP, multi-module |
 
 ---
@@ -68,6 +68,7 @@ Features are grouped by module. Status tags reflect actual implementation: <span
 | **MikroTik Network Management** | Multi-router (RouterOS v6/v7), Direct PHP-to-MikroTik API-SSL, BOL Network Agent, PPPoE & Hotspot provisioning, bandwidth profiles, active sessions, router health | <span style="background:#0d9488;color:#fff;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700;">Done</span> |
 | **Financial Management** | Payment collection (Cash, bKash, Nagad, Rocket, Bank, Card), reseller wallet accounting, double-entry ledger, credit/debit notes, refunds with maker-checker, trial balance | <span style="background:#0d9488;color:#fff;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700;">Done</span> |
 | **Business Operations** | Support tickets (staff + portal), inventory & stock movement, employee & attendance management, RBAC, notification queue (SMS/WhatsApp/email) | <span style="background:#0d9488;color:#fff;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700;">Done</span> |
+| **AI Intelligence** | Multi-provider LLM (OpenAI, Claude, Gemini, OpenRouter, Groq, Custom), natural-language queries, revenue forecasting, churn prediction, anomaly detection, automated reports, predictive maintenance, health scores, automation rules with approval workflow, usage logging, rate limiting, CSV/Excel export, prompt injection protection, audit trail | <span style="background:#0d9488;color:#fff;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700;">Done</span> |
 | **Customer Experience** | Self-service portal (login/registration), invoice & payment history, connection information, support tickets, captive portal / walled garden | <span style="background:#0d9488;color:#fff;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:700;">Done</span> |
 
 ---
@@ -385,6 +386,7 @@ For detailed setup, see [`docs/NETWORK.md`](docs/NETWORK.md) and [`agent/README.
 | Deployment | cPanel / VPS / XAMPP installation, cron, network agent, integrations | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) |
 | Billing Guide | Billing cycles, payments, adjustments, refunds, accounting, PDFs | [`docs/BILLING.md`](docs/BILLING.md) |
 | Network Guide | Network Agent setup, RouterOS preparation, job queue, monitoring | [`docs/NETWORK.md`](docs/NETWORK.md) |
+| AI Intelligence | AI-assisted ISP management: multi-provider, forecasting, churn, anomalies, reports, predictive maintenance, health scores, automation, exports, security | [`docs/AI.md`](docs/AI.md) |
 | Testing | Test suites, smoke matrix, financial suite, E2E network tests | [`docs/TESTING.md`](docs/TESTING.md) |
 | Backup & Recovery | Backup creation, verification, restore drill | [`docs/BACKUP_RECOVERY.md`](docs/BACKUP_RECOVERY.md) |
 | Upgrading | Upgrade notes and migration guidance | [`docs/UPGRADING.md`](docs/UPGRADING.md) |
@@ -394,12 +396,12 @@ For detailed setup, see [`docs/NETWORK.md`](docs/NETWORK.md) and [`agent/README.
 
 ## Roadmap
 
-All 12 delivery phases are complete. The following areas are candidates for future investment:
+All core delivery phases are complete. The following areas are candidates for future investment:
 
 | Area | Possible Future Features | Status |
 |---|---|---|
 | Analytics | Advanced ISP analytics, predictive network analytics | Planned |
-| AI | AI-assisted ISP management, natural-language operations | Done (foundation) |
+| AI | AI-assisted ISP management, natural-language operations | **Done (Phases 1-5 complete)** |
 | Customer Portal | Enhanced self-service features, mobile-responsive improvements | Done (foundation) |
 | Payments | Advanced payment gateway integrations | Done (foundation) |
 | Mobile | Native mobile application | Planned |
@@ -425,6 +427,18 @@ Completed phases are tracked in [`PROJECT_STATUS.md`](PROJECT_STATUS.md) with pe
 | Immutable finance | Optional DB triggers make ledger lines, payments, invoices append-only |
 | Session security | Secure session handling, separate admin and portal sessions |
 | Backup protection | Backup folder denied by `.htaccess` |
+
+### AI-Specific Security Controls
+
+| Control | Description |
+|---|---|
+| Provider abstraction | Provider-independent adapter pattern; no hardcoded API keys |
+| Encrypted API keys | AES-256-GCM at rest; never displayed after saving |
+| Prompt injection protection | 16-pattern detection with audit logging |
+| Rate limiting | Per-user/provider quotas (requests, tokens, USD cost) |
+| Read-only by default | AI diagnostics never execute destructive actions |
+| Sensitive data redaction | API keys, JWTs, tokens redacted before logging |
+| Usage audit trail | Immutable `ai_audit_logs` for all AI operations |
 
 ### Recommended Controls (Deployer Responsibility)
 
@@ -461,10 +475,19 @@ For a complete checklist, see [`PROJECT_STATUS.md`](PROJECT_STATUS.md#security-c
 
 ### Database Migrations
 
-- Numbered SQL files under `database/migrations/` (001–017)
+- Numbered SQL files under `database/migrations/` (001–018)
 - Apply: `php bin/migrate.php`
 - Apply + reseed: `php bin/migrate.php --seed`
 - Migration numbers must be contiguous with no duplicates (enforced by `tests/static_check.php`)
+
+Key migration highlights:
+- 001–012: Core schema (customers, billing, network, finance, inventory, tickets, employees, agents, integrations)
+- 013: Agent protocol tables
+- 014: Hotspot & PPPoE logging
+- 015: Router health & job queue
+- 016: Network topology & agent auth
+- 017: Direct API router health/sessions/jobs
+- 018: **AI Intelligence** — providers, settings, usage logs, insights, alerts, predictions, automation rules, approvals, audit logs, usage quotas
 
 ### Testing
 
