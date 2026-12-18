@@ -6,10 +6,10 @@
 @font-face{font-family:"NotoBn";font-weight:600;font-display:swap;src:url(../vendor/fonts/noto-sans-bengali-bengali-600-normal.woff2) format("woff2")}
 
 :root{
-  --bol-navy:#0b2545;--bol-navy-2:#13315c;--bol-blue:#1766c2;--bol-teal:#0f9d9a;--bol-teal-soft:#d9f2f1;
-  --bol-bg:#f2f5f9;--bol-card:#fff;--bol-line:#dfe5ee;--bol-ink:#14213d;--bol-muted:#5d6b82;
-  --bs-primary:#1766c2;--bs-primary-rgb:23,102,194;--bs-link-color:#1766c2;--bs-body-font-family:"Plex","NotoBn",system-ui,sans-serif;
-  --bs-body-color:var(--bol-ink);--bs-body-bg:var(--bol-bg);--bs-border-color:var(--bol-line);--bs-border-radius:.5rem;
+  --bol-navy:#102A43;--bol-navy-2:#163A5F;--bol-blue:#1769AA;--bol-blue-2:#2488D8;--bol-teal:#0D9488;--bol-teal-soft:#d9f2f1;
+  --bol-bg:#F4F7FB;--bol-card:#FFFFFF;--bol-line:#E2E8F0;--bol-ink:#243447;--bol-muted:#718096;
+  --bs-primary:#1769AA;--bs-primary-rgb:23,105,170;--bs-link-color:#1769AA;--bs-body-font-family:"Plex","NotoBn",system-ui,sans-serif;
+  --bs-body-color:var(--bol-ink);--bs-body-bg:var(--bol-bg);--bs-border-color:var(--bol-line);--bs-border-radius:.75rem;
   --sidebar-w:248px;
 }
 html[lang=bn] body{font-family:"NotoBn","Plex",system-ui,sans-serif;line-height:1.65}
