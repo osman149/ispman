@@ -49,6 +49,8 @@ return [
  'customers.reveal' => 'Reveal password', 'customers.hide' => 'Hide', 'customers.need_setup' => 'Create at least one package and one router before adding customers.',
  'customers.suspend' => 'Suspend', 'customers.reactivate' => 'Reactivate', 'customers.disconnect' => 'Disconnect', 'customers.history' => 'Recent changes', 'customers.sync' => 'Router sync',
  'customers.empty' => 'No customers yet. Add your first subscriber.', 'customers.sync_note' => 'Network changes are applied by the BOL Network Agent once automatic operations are enabled.',
+ 'customers.tab_overview' => 'Overview', 'customers.tab_personal' => 'Personal', 'customers.tab_connection' => 'Connection', 'customers.tab_billing' => 'Billing', 'customers.tab_payments' => 'Payments', 'customers.tab_network' => 'Network', 'customers.tab_tickets' => 'Tickets', 'customers.tab_activity' => 'Activity',
+ 'customers.personal_info' => 'Personal information', 'customers.billing_info' => 'Billing information',
  'packages.add' => 'Add package', 'packages.edit' => 'Edit package', 'packages.saved' => 'Package saved.', 'packages.code' => 'Code', 'packages.speed' => 'Speed (down / up)', 'packages.price' => 'Price (BDT)',
  'packages.type' => 'Type', 'packages.profile' => 'MikroTik profile', 'packages.subscribers' => 'Subscribers', 'packages.validity' => 'Validity (days)', 'packages.reseller_price' => 'Reseller price (BDT)',
  'packages.shared' => 'Shared users', 'packages.pool' => 'Address pool', 'packages.burst_down' => 'Burst download (Kbps)', 'packages.burst_up' => 'Burst upload (Kbps)', 'packages.down' => 'Download (Kbps)', 'packages.up' => 'Upload (Kbps)',

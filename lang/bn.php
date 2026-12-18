@@ -131,6 +131,16 @@ return [
   "customers.reactivate" => 'পুনরায় চালু করুন',
   "customers.disconnect" => 'সংযোগ বিচ্ছিন্ন করুন',
   "customers.history" => 'সাম্প্রতিক পরিবর্তন',
+  "customers.tab_overview" => 'সারাংশ',
+  "customers.tab_personal" => 'ব্যক্তিগত',
+  "customers.tab_connection" => 'সংযোগ',
+  "customers.tab_billing" => 'বিলিং',
+  "customers.tab_payments" => 'পেমেন্ট',
+  "customers.tab_network" => 'নেটওয়ার্ক',
+  "customers.tab_tickets" => 'টিকিট',
+  "customers.tab_activity" => 'কার্যক্রম',
+  "customers.personal_info" => 'ব্যক্তিগত তথ্য',
+  "customers.billing_info" => 'বিলিং তথ্য',
   "packages.add" => 'প্যাকেজ যোগ করুন',
   "packages.edit" => 'প্যাকেজ সম্পাদনা',
   "packages.saved" => 'প্যাকেজ সংরক্ষিত হয়েছে।',
@@ -477,3 +487,4 @@ return [
     'status.passed' => 'সফল',
     'status.failed' => 'ব্যর্থ',
   ];
+
