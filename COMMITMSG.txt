@@ -1,6 +1,4 @@
-Add Dockerfile and GitHub Actions for GHCR publishing
+Fix README logo reference in directory tree
 
-- Dockerfile: PHP 8.2 Apache image with required extensions, document root set to public/
-- .github/workflows/docker.yml: builds and pushes to ghcr.io/osman149/ispman on push to main and tags
-- .dockerignore: excludes git, storage, tests, agent, docs, vendored libs
-- Populates GitHub Packages section with container images
+- Change img/logo.svg to img/ispman.png in project structure tree
+- All doc links verified existing

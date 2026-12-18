@@ -246,7 +246,7 @@ bol-isp-manager/
 │   └── assets/
 │       ├── css/app.css      # BOL design system (brand colors)
 │       ├── js/app.js        # Theme selector, AJAX handlers
-│       ├── img/logo.svg     # BOL brand logo
+│       ├── img/ispman.png    # BOL brand logo
 │       └── vendor/          # Bootstrap, Bootstrap Icons
 ├── app/                     # Application code
 │   ├── Core/                # Framework kernel: Router, Database, View, Auth, Csrf, Session, Lang, Config, Request, Validator, Crypto
