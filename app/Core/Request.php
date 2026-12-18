@@ -53,7 +53,11 @@ final class Request
     }
 
     public function query(string $key, mixed $default = null): mixed { return $_GET[$key] ?? $default; }
-    public function post(): array { return $this->body; }
+    public function queryAll(array $keys): array { return array_intersect_key($_GET, array_flip($keys)); }
+    public function post(string|null $key = null, mixed $default = null): mixed
+    {
+        return $key === null ? $this->body : ($this->body[$key] ?? $default);
+    }
     public function all(): array { return array_merge($_GET, $this->body); }
     public function header(string $name): ?string
     {

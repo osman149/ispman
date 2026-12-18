@@ -21,8 +21,8 @@ final class AuthController extends Controller
             $this->portalJson(['ok' => false, 'error' => __('errors.csrf')], 419);
         }
 
-        $identifier = trim((string) ($_POST['identifier'] ?? ''));
-        $password   = (string) ($_POST['password'] ?? '');
+        $identifier = trim((string) ($this->request->post('identifier', '')));
+        $password   = (string) ($this->request->post('password', ''));
 
         if ($identifier === '' || $password === '') {
             $this->portalJson(['ok' => false, 'error' => __('portal.fill_fields')]);
@@ -79,15 +79,15 @@ final class AuthController extends Controller
         }
 
         $data = [
-            'full_name'      => trim((string) ($_POST['full_name'] ?? '')),
-            'phone'          => Phone::normalize((string) ($_POST['phone'] ?? '')),
-            'alt_phone'      => Phone::normalize((string) ($_POST['alt_phone'] ?? '')),
-            'email'          => trim((string) ($_POST['email'] ?? '')),
-            'address'        => trim((string) ($_POST['address'] ?? '')),
-            'area_id'        => (int) ($_POST['area_id'] ?? 0),
-            'package_id'     => (int) ($_POST['package_id'] ?? 0),
-            'password'       => (string) ($_POST['password'] ?? ''),
-            'password_confirm' => (string) ($_POST['password_confirm'] ?? ''),
+            'full_name'      => trim((string) ($this->request->post('full_name', ''))),
+            'phone'          => Phone::normalize((string) ($this->request->post('phone', ''))),
+            'alt_phone'      => Phone::normalize((string) ($this->request->post('alt_phone', ''))),
+            'email'          => trim((string) ($this->request->post('email', ''))),
+            'address'        => trim((string) ($this->request->post('address', ''))),
+            'area_id'        => (int) ($this->request->post('area_id', 0)),
+            'package_id'     => (int) ($this->request->post('package_id', 0)),
+            'password'       => (string) ($this->request->post('password', '')),
+            'password_confirm' => (string) ($this->request->post('password_confirm', '')),
         ];
 
         $errors = [];

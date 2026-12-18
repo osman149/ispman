@@ -12,7 +12,7 @@ final class CustomerController extends Controller
 {
     private function filters(): array
     {
-        return array_intersect_key($_GET, array_flip(['q', 'status', 'area_id', 'package_id', 'router_id', 'billing_mode', 'sort', 'dir']));
+        return $this->request->queryAll(['q', 'status', 'area_id', 'package_id', 'router_id', 'billing_mode', 'sort', 'dir']);
     }
 
     private function lookups(): array

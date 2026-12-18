@@ -11,7 +11,7 @@ final class RefundController extends Controller
 {
     public function index(): void
     {
-        $st = in_array($_GET['status'] ?? '', ['requested', 'approved', 'paid', 'rejected'], true) ? $_GET['status'] : '';
+        $st = in_array($this->request->query('status', ''), ['requested', 'approved', 'paid', 'rejected'], true) ? $this->request->query('status') : '';
         $p = []; $w = [Scope::customers('cu', $p)];
         if ($st) { $w[] = 'r.status = ?'; $p[] = $st; }
         $result = Paginator::run('r.*, cu.full_name, cu.customer_code, ur.name AS requester, ua.name AS approver', 'refunds r JOIN customers cu ON cu.id = r.customer_id LEFT JOIN users ur ON ur.id = r.requested_by LEFT JOIN users ua ON ua.id = r.approved_by WHERE ' . implode(' AND ', $w), $p, 'r.id DESC', $this->page());

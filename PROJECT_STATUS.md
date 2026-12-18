@@ -2,8 +2,9 @@
 
 **Company:** Baizid Online (BOL)  
 **Website:** https://www.baizid.online  
-**Current Phase:** Phase 5 complete → Phase 6 (Integration & Polish) next  
-**Last Updated:** 2026-12-17
+**Current Phase:** Phase 7 complete (Testing & Production) — all phases 1–7 delivered  
+**Last Updated:** 2026-12-18  
+**Version:** 1.7.0-phase7 (`config/app.php`)
 
 ---
 
@@ -98,7 +99,7 @@
 
 ---
 
-## 🚧 PLANNED / IN PROGRESS
+## ✅ COMPLETED MODULES (continued)
 
 ### Phase 4c — Employee & Operations ✅ DONE
 - [x] Employee management (CRUD, active/inactive toggle, audit logging)
@@ -155,22 +156,46 @@
 - [x] Language keys added (English); `View::render` now propagates `$scripts`/`$charts` from views to the layout so chart and chat scripts load
 - [x] Audit logging for assistant questions, conversation deletion and AI settings changes (API keys never logged)
 
-### Phase 6 — Integration & Polish
-- [ ] WhatsApp Business API
-- [ ] SMS gateway integration
-- [ ] Email notifications (PHPMailer)
-- [ ] Network topology visualization
+### Phase 6 — Integration & Polish ✅ DONE
+- [x] `IntegrationService` with generic HTTP SMS gateway + BulkSMSBD/Infobip presets
+- [x] WhatsApp Meta Cloud API + generic JSON gateway, default country code 880
+- [x] Email via vendored PHPMailer v6.12.0 (SMTP or PHP `mail()`)
+- [x] Encrypted provider secrets via `SettingsService::set(..., true)`; secrets never rendered back
+- [x] Notification queue/worker (`bin/notify.php --limit=25`), delivery logs and Test buttons
+- [x] Email + WhatsApp message templates (English + Bengali) and event-driven queue flags
+- [x] Network topology visualization (`/network/topology`), read-only from live routers/connections
+- [x] Migration `013_phase6_integrations.sql`, `integrations.manage` permission, nav entries, `IntegrationController`
+- [x] Routes: `/integrations` (GET/POST save), `/integrations/test`, `/integrations/process` (queue), `/network/topology`
+
+### Phase 7 — Testing & Production ✅ DONE
+- [x] `tests/static_check.php` — route imports/actions, duplicate routes, view references, permission keys, CSRF allow-list, controller `Request` abstraction, migration numbering, mojibake + BOM checks (11 checks, DB-free)
+- [x] `bin/system_check.php` — CLI preflight over `ConfigValidator::requirements()` + optional `--runtime`/`--strict`
+- [x] `bin/verify_backup.php` — non-destructive `.sql.gz` integrity/structure verification with SHA-256
+- [x] Fixed missing controller imports in `app/routes.php` (tickets, inventory, integrations, topology)
+- [x] Fixed private `json()` overrides in `TicketController`/`InventoryController` (now use `Controller::json()`)
+- [x] Controllers now read input via `Request::query()/queryAll()/post()` instead of `$_GET`/`$_POST`
+- [x] Repaired mojibake Bengali templates in `013_phase6_integrations.sql`; added idempotent repair migration `014_fix_bengali_templates.sql`
+- [x] Removed UTF-8 BOMs from first-party PHP/SQL; static check prevents regressions
+- [x] Production docs: `docs/DEPLOYMENT.md`, `docs/TESTING.md`, `docs/UPGRADING.md`, `docs/BACKUP_RECOVERY.md`; status/README/TODO/ARCHITECTURE refreshed
 
 ---
 
 ## 📊 TESTING STATUS
 
-| Test Suite | Assertions | Status |
-|-----------|-----------|--------|
-| Financial (`tests/run.php`) | 67+ | ✅ PASS |
-| Network E2E (`tests/agent_e2e.php`) | 69+42 | ✅ PASS |
-| Network Unit (`tests/agent_unit.php`) | — | ✅ PASS |
-| UI HTTP | Manual | ✅ Verified |
+| Check / Suite | Assertions | Local result |
+|---|---|---|
+| PHP lint (app, agent, bin, config, database, lang, public, tests) | 217 files | ✅ PASS — 0 failures |
+| `tests/static_check.php` | 11 checks | ✅ PASS |
+| `tests/agent_unit.php` | 42 | ✅ PASS |
+| `bin/system_check.php` (requirements) | 18 checks | ✅ PASS (1 recommended `intl` warning) |
+| `bin/verify_backup.php` (synthetic good/corrupt files) | 8 + 6 | ✅ PASS |
+| Financial (`tests/run.php`) | 67+ | ⏳ NOT RUN locally — needs throwaway `*_test` MySQL DB |
+| Network E2E (`tests/agent_e2e.php`) | 69 + 42 | ⏳ NOT RUN locally — needs throwaway DB + web server |
+| Runtime health (`--runtime`) | — | ⏳ NOT RUN locally — needs `config/env.php` + DB |
+| 1000+ subscriber performance / UI HTTP / role smoke | Manual | ⏳ On-site verification required |
+
+### Environment-dependent verification still required
+No MySQL server and no `config/env.php` exist in this workspace. On the target host, run the DB suites, the backup restore drill, a real MikroTik lab test, live SMS/WhatsApp/SMTP provider tests, the role smoke matrix and the performance baseline (see `docs/TESTING.md`). Record results here before go-live sign-off.
 
 ---
 

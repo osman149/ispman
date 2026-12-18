@@ -11,7 +11,7 @@ final class AdjustmentController extends Controller
 {
     public function index(): void
     {
-        $type = in_array($_GET['type'] ?? '', ['credit_note', 'debit_note'], true) ? $_GET['type'] : '';
+        $type = in_array($this->request->query('type', ''), ['credit_note', 'debit_note'], true) ? $this->request->query('type') : '';
         $p = []; $w = [Scope::customers('cu', $p)];
         if ($type) { $w[] = 'a.adjustment_type = ?'; $p[] = $type; }
         $result = Paginator::run('a.*, cu.full_name, cu.customer_code, i.invoice_no, u.name AS by_name', 'adjustments a JOIN customers cu ON cu.id = a.customer_id LEFT JOIN invoices i ON i.id = a.invoice_id LEFT JOIN users u ON u.id = a.created_by WHERE ' . implode(' AND ', $w), $p, 'a.id DESC', $this->page());

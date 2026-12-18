@@ -11,7 +11,7 @@ final class AuditController extends Controller
     public function index(): void
     {
         $where = ['1=1']; $params = [];
-        $f = array_intersect_key($_GET, array_flip(['q', 'user_id', 'entity_type', 'from', 'to']));
+        $f = $this->request->queryAll(['q', 'user_id', 'entity_type', 'from', 'to']);
         if (($f['q'] ?? '') !== '') { $where[] = '(a.action LIKE ? OR a.entity_id = ?)'; $params[] = '%' . addcslashes($f['q'], '%_\\') . '%'; $params[] = $f['q']; }
         if (($f['user_id'] ?? '') !== '') { $where[] = 'a.user_id = ?'; $params[] = (int) $f['user_id']; }
         if (($f['entity_type'] ?? '') !== '') { $where[] = 'a.entity_type = ?'; $params[] = $f['entity_type']; }

@@ -9,7 +9,7 @@ use App\Support\{FormToken, Money, Paginator, Scope};
 
 final class InvoiceController extends Controller
 {
-    private function filters(): array { return array_intersect_key($_GET, array_flip(['q', 'status', 'from', 'to', 'mode', 'customer_id'])); }
+    private function filters(): array { return $this->request->queryAll(['q', 'status', 'from', 'to', 'mode', 'customer_id']); }
 
     private function where(array $f, array &$p): string
     {

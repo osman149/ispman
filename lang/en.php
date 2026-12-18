@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 return [
  'app.name' => 'BOL ISP Manager',
  'nav.dashboard' => 'Dashboard', 'nav.customers' => 'Customers', 'nav.packages' => 'Packages', 'nav.routers' => 'Routers', 'nav.agents' => 'Network agents',

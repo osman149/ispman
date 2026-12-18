@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 $queue = $queue ?? [];
 $logs = $logs ?? [];
 $s = $sms ?? []; $e = $email ?? []; $w = $whatsapp ?? [];

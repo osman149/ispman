@@ -12,7 +12,7 @@ final class AccountingController extends Controller
     public function trialBalance(): void
     {
         $ok = fn($d, $def) => preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $d) ? $d : $def;
-        $from = $ok($_GET['from'] ?? '', date('Y-01-01')); $to = $ok($_GET['to'] ?? '', date('Y-m-d'));
+        $from = $ok($this->request->query('from', ''), date('Y-01-01')); $to = $ok($this->request->query('to', ''), date('Y-m-d'));
         $rows = LedgerService::trialBalance($from, $to);
         $this->view('accounting/trial_balance', ['title' => __('nav.accounting'), 'rows' => $rows, 'from' => $from, 'to' => $to,
             'dr' => Money::sum(array_column($rows, 'debit') ?: ['0']), 'cr' => Money::sum(array_column($rows, 'credit') ?: ['0']),
@@ -21,7 +21,7 @@ final class AccountingController extends Controller
 
     public function journal(): void
     {
-        $f = array_intersect_key($_GET, array_flip(['q', 'from', 'to', 'source']));
+        $f = $this->request->queryAll(['q', 'from', 'to', 'source']);
         $w = ['1=1']; $p = [];
         if (($f['q'] ?? '') !== '') { $w[] = '(e.entry_no LIKE ? OR e.description LIKE ?)'; $l = '%' . addcslashes($f['q'], '%_\\') . '%'; array_push($p, $l, $l); }
         if (($f['from'] ?? '') !== '') { $w[] = 'e.entry_date >= ?'; $p[] = $f['from']; }

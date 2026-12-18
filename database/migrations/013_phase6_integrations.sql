@@ -1,4 +1,4 @@
-﻿CREATE TABLE IF NOT EXISTS integration_logs (
+CREATE TABLE IF NOT EXISTS integration_logs (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   channel ENUM('sms','email','whatsapp') NOT NULL,
   event VARCHAR(60) NOT NULL,
@@ -51,19 +51,19 @@ INSERT IGNORE INTO settings (setting_key, setting_value) VALUES
 
 INSERT IGNORE INTO notification_templates (template_key, channel, locale, subject, body) VALUES
  ('invoice_issued', 'email', 'en', 'BOL Invoice :invoice', 'Dear :name,\n\nYour BOL invoice :invoice for :amount is due on :due.\n\nThank you for choosing Baizid Online.'),
- ('invoice_issued', 'email', 'bn', 'BOL à¦‡à¦¨à¦­à¦¯à¦¼à§‡à¦¸ :invoice', 'à¦ªà§à¦°à¦¿à¦¯à¦¼ :name,\n\nà¦†à¦ªà¦¨à¦¾à¦° BOL à¦‡à¦¨à¦­à¦¯à¦¼à§‡à¦¸ :invoice (:amount) à¦ªà¦°à¦¿à¦¶à§‹à¦§à§‡à¦° à¦¶à§‡à¦· à¦¤à¦¾à¦°à¦¿à¦– :dueà¥¤\n\nBOL-à¦à¦° à¦¸à¦¾à¦¥à§‡ à¦¥à¦¾à¦•à¦¾à¦° à¦œà¦¨à§à¦¯ à¦§à¦¨à§à¦¯à¦¬à¦¾à¦¦à¥¤'),
+ ('invoice_issued', 'email', 'bn', 'BOL ইনভয়েস :invoice', 'প্রিয় :name,\n\nআপনার BOL ইনভয়েস :invoice (:amount) পরিশোধের শেষ তারিখ :due।\n\nBOL-এর সাথে থাকার জন্য ধন্যবাদ।'),
  ('payment_received', 'email', 'en', 'Payment received - :receipt', 'Dear :name,\n\nWe received your payment of :amount. Receipt: :receipt.\n\nThank you.'),
- ('payment_received', 'email', 'bn', 'à¦ªà§‡à¦®à§‡à¦¨à§à¦Ÿ à¦ªà¦¾à¦“à¦¯à¦¼à¦¾ à¦—à§‡à¦›à§‡ - :receipt', 'à¦ªà§à¦°à¦¿à¦¯à¦¼ :name,\n\nà¦†à¦®à¦°à¦¾ à¦†à¦ªà¦¨à¦¾à¦° :amount à¦ªà§‡à¦®à§‡à¦¨à§à¦Ÿ à¦ªà§‡à¦¯à¦¼à§‡à¦›à¦¿à¥¤ à¦°à¦¶à¦¿à¦¦: :receiptà¥¤\n\nà¦§à¦¨à§à¦¯à¦¬à¦¾à¦¦à¥¤'),
+ ('payment_received', 'email', 'bn', 'পেমেন্ট পাওয়া গেছে - :receipt', 'প্রিয় :name,\n\nআমরা আপনার :amount পেমেন্ট পেয়েছি। রশিদ: :receipt।\n\nধন্যবাদ।'),
  ('suspended', 'email', 'en', 'BOL connection suspended', 'Dear :name,\n\nYour BOL connection has been suspended due to unpaid dues of :amount. Please clear your dues to restore service.'),
- ('suspended', 'email', 'bn', 'BOL à¦¸à¦‚à¦¯à§‹à¦— à¦¸à§à¦¥à¦—à¦¿à¦¤', 'à¦ªà§à¦°à¦¿à¦¯à¦¼ :name,\n\nà¦¬à¦•à§‡à¦¯à¦¼à¦¾ :amount à¦¥à¦¾à¦•à¦¾à¦¯à¦¼ à¦†à¦ªà¦¨à¦¾à¦° BOL à¦¸à¦‚à¦¯à§‹à¦— à¦¸à§à¦¥à¦—à¦¿à¦¤ à¦•à¦°à¦¾ à¦¹à¦¯à¦¼à§‡à¦›à§‡à¥¤ à¦¸à§‡à¦¬à¦¾ à¦ªà§à¦¨à¦°à¦¾à¦¯à¦¼ à¦šà¦¾à¦²à§ à¦•à¦°à¦¤à§‡ à¦¬à¦•à§‡à¦¯à¦¼à¦¾ à¦ªà¦°à¦¿à¦¶à§‹à¦§ à¦•à¦°à§à¦¨à¥¤'),
+ ('suspended', 'email', 'bn', 'BOL সংযোগ স্থগিত', 'প্রিয় :name,\n\nবকেয়া :amount থাকায় আপনার BOL সংযোগ স্থগিত করা হয়েছে। সেবা পুনরায় চালু করতে বকেয়া পরিশোধ করুন।'),
  ('reactivated', 'email', 'en', 'BOL connection reactivated', 'Dear :name,\n\nYour BOL connection has been reactivated. Enjoy your internet service.'),
- ('reactivated', 'email', 'bn', 'BOL à¦¸à¦‚à¦¯à§‹à¦— à¦ªà§à¦¨à¦°à¦¾à¦¯à¦¼ à¦šà¦¾à¦²à§', 'à¦ªà§à¦°à¦¿à¦¯à¦¼ :name,\n\nà¦†à¦ªà¦¨à¦¾à¦° BOL à¦¸à¦‚à¦¯à§‹à¦— à¦†à¦¬à¦¾à¦° à¦šà¦¾à¦²à§ à¦•à¦°à¦¾ à¦¹à¦¯à¦¼à§‡à¦›à§‡à¥¤'),
+ ('reactivated', 'email', 'bn', 'BOL সংযোগ পুনরায় চালু', 'প্রিয় :name,\n\nআপনার BOL সংযোগ আবার চালু করা হয়েছে।'),
  ('invoice_issued', 'whatsapp', 'en', NULL, 'Dear :name, your BOL invoice :invoice of :amount is due on :due. Thank you.'),
- ('invoice_issued', 'whatsapp', 'bn', NULL, 'à¦ªà§à¦°à¦¿à¦¯à¦¼ :name, à¦†à¦ªà¦¨à¦¾à¦° BOL à¦‡à¦¨à¦­à¦¯à¦¼à§‡à¦¸ :invoice (:amount) à¦ªà¦°à¦¿à¦¶à§‹à¦§à§‡à¦° à¦¶à§‡à¦· à¦¤à¦¾à¦°à¦¿à¦– :dueà¥¤ à¦§à¦¨à§à¦¯à¦¬à¦¾à¦¦à¥¤'),
+ ('invoice_issued', 'whatsapp', 'bn', NULL, 'প্রিয় :name, আপনার BOL ইনভয়েস :invoice (:amount) পরিশোধের শেষ তারিখ :due। ধন্যবাদ।'),
  ('payment_received', 'whatsapp', 'en', NULL, 'Dear :name, we received :amount (receipt :receipt). Thank you for staying with BOL.'),
- ('payment_received', 'whatsapp', 'bn', NULL, 'à¦ªà§à¦°à¦¿à¦¯à¦¼ :name, à¦†à¦®à¦°à¦¾ :amount à¦ªà§‡à¦¯à¦¼à§‡à¦›à¦¿ (à¦°à¦¶à¦¿à¦¦ :receipt)à¥¤ BOL-à¦à¦° à¦¸à¦¾à¦¥à§‡ à¦¥à¦¾à¦•à¦¾à¦° à¦œà¦¨à§à¦¯ à¦§à¦¨à§à¦¯à¦¬à¦¾à¦¦à¥¤'),
+ ('payment_received', 'whatsapp', 'bn', NULL, 'প্রিয় :name, আমরা :amount পেয়েছি (রশিদ :receipt)। BOL-এর সাথে থাকার জন্য ধন্যবাদ।'),
  ('suspended', 'whatsapp', 'en', NULL, 'Dear :name, your BOL connection is suspended due to unpaid dues of :amount.'),
- ('suspended', 'whatsapp', 'bn', NULL, 'à¦ªà§à¦°à¦¿à¦¯à¦¼ :name, à¦¬à¦•à§‡à¦¯à¦¼à¦¾ :amount à¦¥à¦¾à¦•à¦¾à¦¯à¦¼ à¦†à¦ªà¦¨à¦¾à¦° BOL à¦¸à¦‚à¦¯à§‹à¦— à¦¬à¦¨à§à¦§ à¦•à¦°à¦¾ à¦¹à¦¯à¦¼à§‡à¦›à§‡à¥¤'),
+ ('suspended', 'whatsapp', 'bn', NULL, 'প্রিয় :name, বকেয়া :amount থাকায় আপনার BOL সংযোগ বন্ধ করা হয়েছে।'),
  ('reactivated', 'whatsapp', 'en', NULL, 'Dear :name, your BOL connection has been reactivated.'),
- ('reactivated', 'whatsapp', 'bn', NULL, 'à¦ªà§à¦°à¦¿à¦¯à¦¼ :name, à¦†à¦ªà¦¨à¦¾à¦° BOL à¦¸à¦‚à¦¯à§‹à¦— à¦†à¦¬à¦¾à¦° à¦šà¦¾à¦²à§ à¦•à¦°à¦¾ à¦¹à¦¯à¦¼à§‡à¦›à§‡à¥¤');
+ ('reactivated', 'whatsapp', 'bn', NULL, 'প্রিয় :name, আপনার BOL সংযোগ আবার চালু করা হয়েছে।');
 

@@ -11,7 +11,7 @@ final class NetworkController extends Controller
 {
     public function index(): void
     {
-        $f = array_intersect_key($_GET, array_flip(['status', 'type', 'router_id']));
+        $f = $this->request->queryAll(['status', 'type', 'router_id']);
         $w = ['1=1']; $p = [];
         if (in_array($f['status'] ?? '', ['queued', 'leased', 'succeeded', 'dead', 'cancelled'], true)) { $w[] = 'j.status = ?'; $p[] = $f['status']; }
         if (($f['type'] ?? '') !== '') { $w[] = 'j.job_type = ?'; $p[] = $f['type']; }
@@ -39,7 +39,7 @@ final class NetworkController extends Controller
 
     public function sessions(): void
     {
-        $f = array_intersect_key($_GET, array_flip(['q', 'router_id']));
+        $f = $this->request->queryAll(['q', 'router_id']);
         $w = ['1=1']; $p = [];
         if (($f['q'] ?? '') !== '') { $l = '%' . addcslashes($f['q'], '%_\\') . '%'; $w[] = '(s.username LIKE ? OR s.ip_address LIKE ? OR s.mac_address LIKE ? OR cu.full_name LIKE ? OR cu.customer_code LIKE ?)'; array_push($p, $l, $l, $l, $l, $l); }
         if (($f['router_id'] ?? '') !== '') { $w[] = 's.router_id = ?'; $p[] = (int) $f['router_id']; }

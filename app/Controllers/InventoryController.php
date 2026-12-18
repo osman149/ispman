@@ -56,12 +56,12 @@ final class InventoryController extends Controller
             $this->json(['ok' => false, 'error' => __('errors.csrf')], 419);
         }
 
-        $sku      = trim((string) ($_POST['sku'] ?? ''));
-        $name     = trim((string) ($_POST['name'] ?? ''));
-        $category = (string) ($_POST['category'] ?? 'other');
-        $unit     = trim((string) ($_POST['unit'] ?? 'pcs'));
-        $cost     = trim((string) ($_POST['unit_cost'] ?? '0'));
-        $reorder  = trim((string) ($_POST['reorder_level'] ?? '0'));
+        $sku      = trim((string) ($this->request->post('sku', '')));
+        $name     = trim((string) ($this->request->post('name', '')));
+        $category = (string) ($this->request->post('category', 'other'));
+        $unit     = trim((string) ($this->request->post('unit', 'pcs')));
+        $cost     = trim((string) ($this->request->post('unit_cost', '0')));
+        $reorder  = trim((string) ($this->request->post('reorder_level', '0')));
 
         $errors = [];
         if ($sku === '') { $errors['sku'] = __('validation.required'); }
@@ -89,7 +89,7 @@ final class InventoryController extends Controller
 
             if ((float) $cost > 0 && Database::value('SELECT COUNT(*) FROM inventory_items WHERE id = ? AND quantity_on_hand > 0', [$id]) === 0) {
                 // Initial stock entry if quantity provided
-                $initialQty = (float) ($_POST['initial_qty'] ?? 0);
+                $initialQty = (float) ($this->request->post('initial_qty', 0));
                 if ($initialQty > 0) {
                     Database::insert('stock_movements', [
                         'item_id'       => $id,
@@ -131,12 +131,12 @@ final class InventoryController extends Controller
             $this->json(['ok' => false, 'error' => __('errors.not_found')]);
         }
 
-        $name     = trim((string) ($_POST['name'] ?? ''));
-        $category = (string) ($_POST['category'] ?? 'other');
-        $unit     = trim((string) ($_POST['unit'] ?? 'pcs'));
-        $cost     = trim((string) ($_POST['unit_cost'] ?? '0'));
-        $reorder  = trim((string) ($_POST['reorder_level'] ?? '0'));
-        $isActive = !empty($_POST['is_active']) ? 1 : 0;
+        $name     = trim((string) ($this->request->post('name', '')));
+        $category = (string) ($this->request->post('category', 'other'));
+        $unit     = trim((string) ($this->request->post('unit', 'pcs')));
+        $cost     = trim((string) ($this->request->post('unit_cost', '0')));
+        $reorder  = trim((string) ($this->request->post('reorder_level', '0')));
+        $isActive = !empty($this->request->post('is_active')) ? 1 : 0;
 
         $errors = [];
         if ($name === '') { $errors['name'] = __('validation.required'); }
@@ -203,13 +203,13 @@ final class InventoryController extends Controller
             $this->json(['ok' => false, 'error' => __('errors.not_found')]);
         }
 
-        $type        = (string) ($_POST['movement_type'] ?? 'purchase');
-        $quantity    = trim((string) ($_POST['quantity'] ?? ''));
-        $unitCost    = trim((string) ($_POST['unit_cost'] ?? '0'));
-        $customerId  = (int) ($_POST['customer_id'] ?? 0);
-        $supplierId  = (int) ($_POST['supplier_id'] ?? 0);
-        $serialNo    = trim((string) ($_POST['serial_no'] ?? ''));
-        $note        = trim((string) ($_POST['note'] ?? ''));
+        $type        = (string) ($this->request->post('movement_type', 'purchase'));
+        $quantity    = trim((string) ($this->request->post('quantity', '')));
+        $unitCost    = trim((string) ($this->request->post('unit_cost', '0')));
+        $customerId  = (int) ($this->request->post('customer_id', 0));
+        $supplierId  = (int) ($this->request->post('supplier_id', 0));
+        $serialNo    = trim((string) ($this->request->post('serial_no', '')));
+        $note        = trim((string) ($this->request->post('note', '')));
 
         $errors = [];
         if (!in_array($type, ['purchase', 'issue_to_customer', 'issue_to_technician', 'return', 'adjustment'], true)) {
@@ -272,13 +272,5 @@ final class InventoryController extends Controller
             'items'     => $items,
             'categories' => $categories,
         ], 'layouts/main');
-    }
-
-    private function json(array $data, int $code = 200): void
-    {
-        http_response_code($code);
-        header('Content-Type: application/json');
-        echo json_encode($data);
-        exit;
     }
 }

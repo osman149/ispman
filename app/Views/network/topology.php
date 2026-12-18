@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 $stats = $topology['stats'] ?? [];
 $routers = $topology['routers'] ?? [];
 $olts = $topology['olts'] ?? [];

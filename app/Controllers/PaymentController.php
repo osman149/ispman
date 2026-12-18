@@ -11,7 +11,7 @@ final class PaymentController extends Controller
 {
     public function index(): void
     {
-        $f = array_intersect_key($_GET, array_flip(['q', 'method', 'status', 'from', 'to']));
+        $f = $this->request->queryAll(['q', 'method', 'status', 'from', 'to']);
         $p = []; $w = [Scope::customers('cu', $p)];
         if (($f['q'] ?? '') !== '') { $like = '%' . addcslashes($f['q'], '%_\\') . '%'; $w[] = '(p.receipt_no LIKE ? OR cu.full_name LIKE ? OR cu.customer_code LIKE ? OR cu.phone LIKE ? OR p.reference LIKE ? OR p.gateway_txn_id LIKE ?)'; array_push($p, $like, $like, $like, $like, $like, $like); }
         if (in_array($f['method'] ?? '', PaymentService::METHODS, true)) { $w[] = 'p.method = ?'; $p[] = $f['method']; }

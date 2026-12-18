@@ -102,12 +102,12 @@ final class TicketController extends Controller
             $this->json(['ok' => false, 'error' => __('errors.csrf')], 419);
         }
 
-        $customerId = (int) ($_POST['customer_id'] ?? 0);
-        $subject    = trim((string) ($_POST['subject'] ?? ''));
-        $category   = (string) ($_POST['category'] ?? 'other');
-        $priority   = (string) ($_POST['priority'] ?? 'normal');
-        $assignedTo = (int) ($_POST['assigned_to'] ?? 0);
-        $body       = trim((string) ($_POST['body'] ?? ''));
+        $customerId = (int) ($this->request->post('customer_id', 0));
+        $subject    = trim((string) ($this->request->post('subject', '')));
+        $category   = (string) ($this->request->post('category', 'other'));
+        $priority   = (string) ($this->request->post('priority', 'normal'));
+        $assignedTo = (int) ($this->request->post('assigned_to', 0));
+        $body       = trim((string) ($this->request->post('body', '')));
 
         $errors = [];
         if ($customerId <= 0) { $errors['customer_id'] = __('validation.required'); }
@@ -161,9 +161,9 @@ final class TicketController extends Controller
             $this->json(['ok' => false, 'error' => __('errors.not_found')]);
         }
 
-        $body = trim((string) ($_POST['body'] ?? ''));
-        $isInternal = !empty($_POST['is_internal']);
-        $newStatus = (string) ($_POST['status'] ?? '');
+        $body = trim((string) ($this->request->post('body', '')));
+        $isInternal = !empty($this->request->post('is_internal'));
+        $newStatus = (string) ($this->request->post('status', ''));
 
         if ($body === '') {
             $this->json(['ok' => false, 'error' => __('validation.required')]);
@@ -204,7 +204,7 @@ final class TicketController extends Controller
             $this->json(['ok' => false, 'error' => __('errors.csrf')], 419);
         }
 
-        $assignedTo = (int) ($_POST['assigned_to'] ?? 0);
+        $assignedTo = (int) ($this->request->post('assigned_to', 0));
         Database::update('tickets', ['assigned_to' => $assignedTo ?: null, 'updated_at' => date('Y-m-d H:i:s')], 'id = ?', [$id]);
 
         $this->json(['ok' => true]);
@@ -216,7 +216,7 @@ final class TicketController extends Controller
             $this->json(['ok' => false, 'error' => __('errors.csrf')], 419);
         }
 
-        $status = (string) ($_POST['status'] ?? '');
+        $status = (string) ($this->request->post('status', ''));
         if (!in_array($status, ['open', 'in_progress', 'waiting_customer', 'resolved', 'closed'], true)) {
             $this->json(['ok' => false, 'error' => __('validation.invalid')]);
         }
@@ -230,13 +230,5 @@ final class TicketController extends Controller
         Database::update('tickets', $updates, 'id = ?', [$id]);
 
         $this->json(['ok' => true]);
-    }
-
-    private function json(array $data, int $code = 200): void
-    {
-        http_response_code($code);
-        header('Content-Type: application/json');
-        echo json_encode($data);
-        exit;
     }
 }

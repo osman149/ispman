@@ -140,10 +140,10 @@ final class DashboardController extends Controller
         $c = $this->requireAuth();
         $cid = (int) $c['id'];
 
-        $subject = trim((string) ($_POST['subject'] ?? ''));
-        $category = (string) ($_POST['category'] ?? 'other');
-        $priority = (string) ($_POST['priority'] ?? 'normal');
-        $description = trim((string) ($_POST['description'] ?? ''));
+        $subject = trim((string) ($this->request->post('subject', '')));
+        $category = (string) ($this->request->post('category', 'other'));
+        $priority = (string) ($this->request->post('priority', 'normal'));
+        $description = trim((string) ($this->request->post('description', '')));
 
         $errors = [];
         if ($subject === '') { $errors['subject'] = __('validation.required'); }

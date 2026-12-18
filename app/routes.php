@@ -1,7 +1,7 @@
-﻿<?php
+<?php
 declare(strict_types=1);
 
-use App\Controllers\{NetworkController, AgentApiController, AccountingController, AdjustmentController, AgentController, AiController, BillingController, EmployeeController, ImportExportController, InvoiceController, PaymentController, RefundController, ReportController, StatementController, AreaController, AuditController, AuthController, CustomerController, DashboardController, InstallController,
+use App\Controllers\{NetworkController, NetworkTopologyController, AgentApiController, AccountingController, AdjustmentController, AgentController, AiController, BillingController, EmployeeController, ImportExportController, IntegrationController, InventoryController, InvoiceController, PaymentController, RefundController, ReportController, StatementController, TicketController, AreaController, AuditController, AuthController, CustomerController, DashboardController, InstallController,
     NotificationController, PackageController, RouterController, SearchController, SettingsController, UserController};
 
 /** @var App\Core\Router $router */
