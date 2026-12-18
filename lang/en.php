@@ -79,7 +79,6 @@ return [
  'install.fix_blocking' => 'Fix the items marked Required before continuing.', 'install.host' => 'Database host', 'install.dbname' => 'Database name', 'install.dbuser' => 'Database user', 'install.dbpass' => 'Database password',
  'install.company' => 'Company name', 'install.admin_name' => 'Administrator name', 'install.admin_user' => 'Administrator username', 'install.admin_email' => 'Administrator email', 'install.admin_pass' => 'Password',
  'install.admin_pass_confirm' => 'Confirm password', 'install.default_locale' => 'Interface language',
-
  'nav.invoices' => 'Invoices', 'nav.payments' => 'Payments', 'nav.adjustments' => 'Credit & debit notes', 'nav.refunds' => 'Refunds', 'nav.billing' => 'Billing runs', 'nav.accounting' => 'Accounting', 'nav.group.billing' => 'Billing',
  'inv.issued' => 'Issued', 'inv.partially_paid' => 'Part paid', 'inv.paid' => 'Paid', 'inv.overdue' => 'Overdue', 'inv.void' => 'Void', 'inv.written_off' => 'Written off', 'inv.completed' => 'Completed', 'inv.reversed' => 'Reversed',
  'inv.requested' => 'Requested', 'inv.approved' => 'Approved', 'inv.rejected' => 'Rejected', 'inv.credit_note' => 'Credit note', 'inv.debit_note' => 'Debit note', 'inv.open' => 'All open',
@@ -124,7 +123,6 @@ return [
  'net.sync_pending' => 'Sync pending now', 'net.auto_on' => 'Automatic network operations are ON: suspensions, reactivations and changes are sent to routers.', 'net.auto_off' => 'Automatic network operations are OFF: changes wait here until you press "Sync pending now".',
  'net.routers_online' => 'Routers online', 'net.dead_jobs' => 'Failed jobs', 'net.failed_conns' => 'failed connections', 'net.agent_up' => 'Agent online', 'net.agent_down' => 'Agent offline', 'net.jobs' => 'Job queue', 'net.attempts' => 'Tries',
  'net.retry' => 'Retry', 'net.uptime' => 'Uptime', 'net.no_sessions' => 'No live sessions reported yet.', 'net.sync_profiles' => 'Sync profiles', 'net.pending_sync' => 'Waiting to sync', 'net.live' => 'Live', 'net.online' => 'Online', 'net.offline' => 'Offline', 'net.sync_now' => 'Sync now',
-
 // Customer Portal
 'portal.sign_in' => 'Sign In', 'portal.register' => 'Register', 'portal.sign_in_to_your_account' => 'Sign in to your account', 'portal.create_account' => 'Create a new account',
 'portal.new_customer' => 'New customer?', 'portal.register_now' => 'Register now', 'portal.already_have_account' => 'Already have an account?', 'portal.contact_support' => 'Contact support',
@@ -147,7 +145,6 @@ return [
 'dashboard.advance_balance' => 'Advance Balance', 'payments.cash' => 'Cash', 'payments.bkash' => 'bKash', 'payments.nagad' => 'Nagad',
 'payments.rocket' => 'Rocket', 'payments.bank' => 'Bank Transfer', 'payments.card' => 'Card', 'payments.reseller_wallet' => 'Reseller Wallet',
 'common.ticket_no' => 'Ticket No', 'common.subject' => 'Subject', 'common.category' => 'Category', 'common.priority' => 'Priority',
-
 // Support Tickets
 'nav.tickets' => 'Support Tickets', 'tickets.new_ticket' => 'New Ticket', 'tickets.ticket_details' => 'Ticket Details',
 'tickets.new_ticket_notice' => 'New ticket :no created', 'tickets.opened_via.staff' => 'Staff', 'tickets.opened_via.portal' => 'Customer Portal', 'tickets.opened_via.phone' => 'Phone',
@@ -159,7 +156,6 @@ return [
 'common.select_customer' => 'Select a customer', 'common.internal_note' => 'Internal Note', 'common.internal' => 'Internal',
 'common.keep_current' => 'Keep current', 'common.unassigned' => 'Unassigned', 'common.view' => 'View',
 'portal.staff_reply' => 'Staff Reply', 'errors.not_found' => 'Record not found.',
-
 // Inventory
 'nav.inventory' => 'Inventory', 'inventory.add_item' => 'Add Item', 'inventory.edit_item' => 'Edit Item',
 'inventory.stock_movements' => 'Stock Movements — :name', 'inventory.stock' => 'Stock Movements',
@@ -170,7 +166,6 @@ return [
 'inventory.router' => 'Router', 'inventory.onu' => 'ONU/ONT', 'inventory.cable' => 'Cable',
 'inventory.connector' => 'Connector', 'inventory.switch' => 'Switch', 'inventory.tool' => 'Tool',
 'inventory.other' => 'Other',
-
 // Inventory continued
 'inventory.reorder_hint' => 'Alert when stock falls to this level.', 'inventory.initial_qty' => 'Initial Qty',
 'inventory.initial_qty_hint' => 'Starting stock quantity (optional).', 'inventory.sku_cannot_change' => 'SKU cannot be changed after creation.',
@@ -180,10 +175,8 @@ return [
 'inventory.movement.issue_to_technician' => 'Issue to Technician', 'inventory.movement.return' => 'Return',
 'inventory.movement.adjustment' => 'Adjustment', 'inventory.movement_type' => 'Movement Type',
 'inventory.serial_no' => 'Serial Number', 'common.customer' => 'Customer', 'common.supplier' => 'Supplier',
-
 // Inventory continued
 'inventory.stock_ok' => 'All Stock Levels OK', 'inventory.stock_ok_desc' => 'No items are below their reorder level.',
-
 // Employee & Operations
 'nav.employees' => 'Employees', 'employees.add' => 'Add Employee', 'employees.edit' => 'Edit Employee',
 'employees.saved' => 'Employee saved.', 'employees.status_changed' => 'Employee status updated.',
@@ -223,11 +216,9 @@ return [
 'employees.status.pending' => 'Pending', 'employees.status.in_progress' => 'In Progress',
 'employees.status.completed' => 'Completed', 'employees.status.cancelled' => 'Cancelled',
 'validation.time' => 'Enter a valid time (HH:MM).',
-
 // Employee detail views
 'employees.employee_details' => 'Employee Details', 'employees.attendance_records' => 'Attendance Records',
 'employees.mark_attendance' => 'Mark Attendance', 'common.select_employee' => 'Select an employee',
-
 // Advanced Reporting Center
 'nav.reports' => 'Reports', 'reports.center' => 'Reporting Center',
 'reports.revenue' => 'Revenue Report', 'reports.collections' => 'Collections Report',
@@ -243,7 +234,6 @@ return [
 'reports.price' => 'Price', 'reports.outstanding_balance' => 'Outstanding Balance',
 'reports.days_overdue' => 'Days Overdue', 'reports.customer' => 'Customer',
 'common.revenue' => 'Revenue', 'common.outstanding' => 'Outstanding',
-
 // Bulk Import / Export
 'nav.importexport' => 'Import / Export', 'importexport.center' => 'Bulk Import / Export',
 'importexport.import_customers' => 'Import Customers', 'importexport.import_payments' => 'Import Payments',
@@ -261,7 +251,6 @@ return [
 'importexport.template_customers' => 'customer_id,full_name,phone,email,address,area_id,package_id,status,billing_mode',
 'importexport.template_payments' => 'receipt_no,customer_id,amount,method,notes,received_at',
 'importexport.payment_methods' => 'cash, bkash, nagad, rocket, bank, card',
-
 // AI Intelligence (Phase 5)
 'nav.group.intelligence' => 'Intelligence', 'nav.ai' => 'AI Intelligence',
 'ai.title' => 'AI Intelligence', 'ai.subtitle' => 'Smart insights, forecasting and automation for your ISP operations.',
@@ -390,7 +379,6 @@ return [
     'integrations.queued' => 'Queued',
     'integrations.sent' => 'Sent',
     'integrations.failed' => 'Failed',
-
     'net.topology' => 'Network topology',
     'net.topology_desc' => 'Visual overview of routers, linked OLTs, and service areas based on current network records.',
     'net.topology_map' => 'Topology map',
@@ -480,5 +468,18 @@ return [
     'usage.bytes_in' => 'Down (bytes)',
     'usage.bytes_out' => 'Up (bytes)',
     'usage.ended' => 'Ended',
-    ];;
-
+    // Phase 9 - Captive portal / walled garden
+    'portal.captive_title' => 'Service Suspended',
+    'portal.data_quota_exceeded' => 'Data Quota Exceeded',
+    'portal.captive_quota_body' => 'Hi :name, your monthly data quota has been reached and your service is temporarily suspended. It will reset at the start of your next billing cycle, or you can contact support to top up.',
+    'portal.captive_quota_action' => 'Your connection will be restored automatically at the next cycle.',
+    'portal.used_this_cycle' => 'Used this cycle',
+    'portal.data_quota' => 'Data quota',
+    'portal.cycle' => 'Billing cycle',
+    'portal.back_to_portal' => 'Back to portal',
+    'portal.account_suspended' => 'Account Suspended',
+    'portal.captive_suspended_body' => 'Your account has been suspended. Please contact support to reactivate your service.',
+    'portal.service_unavailable' => 'Service Unavailable',
+    'portal.captive_service_body' => 'Your service is currently not available.',
+    'portal.captive_contact_support' => 'Need help? Reach out to our support team.',
+];

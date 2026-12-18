@@ -18,6 +18,10 @@ final class DashboardController extends Controller
     public function index(): void
     {
         $c = $this->requireAuth();
+        if ((string) ($c['status'] ?? '') === 'suspended') {
+            $this->redirect('/portal/captive');
+        }
+
         $cid = (int) $c['id'];
 
         $conn = Database::one(

@@ -239,4 +239,7 @@ $router->get('/portal/tickets', [\App\Controllers\Portal\DashboardController::cl
 $router->get('/portal/tickets/create', [\App\Controllers\Portal\DashboardController::class, 'ticketsCreate']);
 $router->post('/portal/tickets', [\App\Controllers\Portal\DashboardController::class, 'ticketsStore']);
 
+// Phase 9: captive portal (walled garden)
+$router->get('/portal/captive', [\App\Controllers\Portal\CaptiveController::class, 'show']);
+
 

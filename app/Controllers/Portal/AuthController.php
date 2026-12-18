@@ -42,6 +42,12 @@ final class AuthController extends Controller
             $this->portalJson(['ok' => false, 'error' => __('portal.account_disabled')]);
         }
 
+        // Quota-exceeded / suspended customers go to the captive portal (walled garden).
+        $redirect = url('/portal/dashboard');
+        if ((string) $customer['status'] === 'suspended') {
+            $redirect = url('/portal/captive');
+        }
+
         Session::set('portal_customer', [
             'id'          => (int) $customer['id'],
             'customer_code' => $customer['customer_code'],
@@ -53,7 +59,7 @@ final class AuthController extends Controller
         ]);
         Session::set('portal_loaded', time());
 
-        $this->portalJson(['ok' => true, 'redirect' => url('/portal/dashboard')]);
+        $this->portalJson(['ok' => true, 'redirect' => $redirect]);
     }
 
     public function logout(): void

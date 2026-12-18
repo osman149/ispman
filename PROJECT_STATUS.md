@@ -194,6 +194,8 @@
 - [x] Routes: `/usage`, `/usage/{id}`, `/usage/{id}/reconcile`, `/usage/report`; `usage.view`/`usage.manage` permissions
 - [x] Wired into `RouterHealthService::ingest()` so quotas reconcile on every agent session sync
 - [x] Views: `app/Views/usage/` (index, show, report); nav entry under Network
+- [x] Captive portal / walled garden: `app/Controllers/Portal/CaptiveController.php`, `app/Views/portal/captive.php`, route `/portal/captive`; suspended/quota-exceeded customers redirected from portal login + dashboard guard
+- [x] `suspension_reason` ENUM extended to `quota_exceeded` (migration `016_quota_exceeded_reason.sql`)
 - [x] Language keys added (English); Bengali falls back to English
 
 ---
@@ -202,7 +204,7 @@
 
 | Check / Suite | Assertions | Local result |
 |---|---|---|
-| PHP lint (app, agent, bin, config, database, lang, public, tests) | 217 files | ✅ PASS — 0 failures |
+| PHP lint (app, agent, bin, config, database, lang, public, tests) | all files | ✅ PASS — 0 failures |
 | `tests/static_check.php` | 11 checks | ✅ PASS |
 | `tests/agent_unit.php` | 42 | ✅ PASS |
 | `bin/system_check.php` (requirements) | 18 checks | ✅ PASS (1 recommended `intl` warning) |
