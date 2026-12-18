@@ -27,7 +27,7 @@ return [
  'validation.password_policy' => 'Use at least 10 characters with letters and numbers.', 'validation.profile' => 'Use letters, numbers, dot, dash or underscore (max 60).',
  'validation.money' => 'Enter an amount like 1200 or 1200.50.', 'validation.nid' => 'NID must be 10, 13 or 17 digits.',
  'dashboard.total_customers' => 'Total customers', 'dashboard.active' => 'Active', 'dashboard.suspended' => 'Suspended', 'dashboard.awaiting' => 'Awaiting install',
- 'dashboard.collected' => 'Collected this month', 'dashboard.outstanding' => 'Outstanding', 'dashboard.new_customers' => 'New customers, last 6 months', 'dashboard.by_package' => 'Subscribers by package',
+ 'dashboard.collected' => 'Collected this month', 'dashboard.collected_today' => 'Collected today', 'dashboard.outstanding' => 'Outstanding', 'dashboard.net_profit' => 'Net profit (month)', 'dashboard.new_customers' => 'New customers, last 6 months', 'dashboard.by_package' => 'Subscribers by package',
  'dashboard.routers' => 'Routers', 'dashboard.unsynced' => 'Connections waiting to sync', 'dashboard.open_jobs' => 'Open network jobs', 'dashboard.recent' => 'Recent activity',
  'dashboard.empty_chart' => 'Add customers to see this chart.', 'dashboard.no_routers' => 'No routers yet.',
  'dashboard.upcoming_renewals' => 'Renewals (next 7 days)', 'dashboard.pending_tickets' => 'Open tickets', 'dashboard.urgent_tickets' => 'Urgent tickets',
