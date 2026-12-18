@@ -1,3 +1,7 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('nav.dashboard'), 'url' => '/'],
+  ['label' => __('nav.packages'), 'url' => '/packages'],
+]]) ?>
 <div class="page-head"><h1><?= e(__('nav.packages')) ?></h1><?php if (can('packages.manage')): ?><a class="btn btn-primary" href="<?= e(url('/packages/create')) ?>"><i class="bi bi-plus-lg me-1"></i><?= e(__('packages.add')) ?></a><?php endif; ?></div>
 <div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
 <thead><tr><th><?= e(__('packages.code')) ?></th><th><?= e(__('common.name')) ?></th><th><?= e(__('packages.type')) ?></th><th><?= e(__('packages.speed')) ?></th><th class="text-end"><?= e(__('packages.price')) ?></th><th><?= e(__('packages.profile')) ?></th><th class="text-end"><?= e(__('packages.subscribers')) ?></th><th><?= e(__('common.status')) ?></th><th></th></tr></thead><tbody>

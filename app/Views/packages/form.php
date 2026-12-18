@@ -1,3 +1,8 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('nav.dashboard'), 'url' => '/'],
+  ['label' => __('nav.packages'), 'url' => '/packages'],
+  ['label' => $title, 'url' => null],
+]]) ?>
 <?php $p = $package ?? []; $v = fn($f, $d = '') => old($old, $f, $p[$f] ?? $d); $editing = (bool) $package;
 $field = function (string $name, string $label, string $type = 'text', string $extra = '', string $default = '') use ($v, $errors) {
     echo '<label class="form-label" for="' . $name . '">' . e($label) . '</label><input type="' . $type . '" class="form-control' . is_invalid($errors, $name) . '" id="' . $name . '" name="' . $name . '" value="' . $v($name, $default) . '" ' . $extra . '>' . err($errors, $name);
