@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/assets/img/logo.svg" alt="BOL ISP Manager logo" width="88" height="88" style="border-radius: 12px;">
+<img src="https://github.com/osman149/ispman/blob/main/public/assets/img/ispman.png" alt="BOL ISP Manager logo" width="88" height="88" style="border-radius: 12px;">
 
 # BOL ISP Manager
 
