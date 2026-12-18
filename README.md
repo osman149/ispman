@@ -2,69 +2,179 @@
 
 <div align="center">
 
-**Billing, network automation & usage accounting for ISPs — built for cPanel shared hosting & VPS.**
+**Billing, Network Automation & Usage Accounting for ISPs — cPanel & VPS Ready**
 
-[![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB3?style=flat-square&logo=php&logoColor=white)](https://php.net)
-[![MySQL/MariaDB](https://img.shields.io/badge/MySQL%2FMariaDB-8%20%2F%2010.4%2B-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://mariadb.org)
-[![Bootstrap 5](https://img.shields.io/badge/Bootstrap-5-7952B3?style=flat-square&logo=bootstrap&logoColor=white)](https://getbootstrap.com)
-[![cPanel Ready](https://img.shields.io/badge/cPanel-Shared%20Hosting%20%2F%20VPS-FFA100?style=flat-square&logo=cpanel&logoColor=white)](#install-cpanel-shared-hosting)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](#license)
-[![Phase 9](https://img.shields.io/badge/Phase-9%20Usage%20%26%20Walled%20Garden-28a745?style=flat-square)](#phase-9-usage-accounting--walled-garden)
+[![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB3?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
+[![MySQL/MariaDB](https://img.shields.io/badge/MySQL%2FMariaDB-8%20%2F%2010.4%2B-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://mariadb.org)
+[![Bootstrap 5](https://img.shields.io/badge/Bootstrap-5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com)
+[![cPanel Ready](https://img.shields.io/badge/cPanel-Shared%20%2F%20VPS-FFA100?style=for-the-badge&logo=cpanel&logoColor=white)](#installation)
+[![MIT License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](#license)
+[![Phase 9](https://img.shields.io/badge/Phase-9%20Usage%20%26%20Walled%20Garden-28a745?style=for-the-badge)](#phase-roadmap)
 
 </div>
 
 ---
 
-## Table of Contents
+<div align="center">
 
-- [Overview](#overview)
-- [Key Features](#key-features)
-- [Phase Roadmap](#phase-roadmap)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Installation — cPanel Shared Hosting](#installation--cpanel-shared-hosting)
-- [Installation — XAMPP (Windows)](#installation--xampp-windows)
-- [Cron Jobs](#cron-jobs)
-- [CLI Commands](#cli-commands)
-- [Usage](#usage)
-- [Configuration](#configuration)
-- [Testing](#testing)
-- [Security](#security)
-- [Known Limitations](#known-limitations)
-- [Contributing](#contributing)
-- [License](#license)
-- [Support](#support)
+> **BOL ISP Manager** — A complete internet service provider management platform for **Baizid Online (BOL)**, Chattogram.  
+> Built on a dependency-free PHP 8.2+ framework. No Laravel. No Composer required. Dompdf and PHPMailer are vendored in `lib/`.
+
+</div>
 
 ---
 
-## Overview
+## 📑 Table of Contents
 
-**BOL ISP Manager** is a complete internet service provider management platform built for **Baizid Online (BOL)**, Chattogram. It handles the full subscriber lifecycle — from provisioning and billing to network automation, reseller/partner management, and usage accounting with walled-garden enforcement.
+<details>
+<summary>Click to expand navigation</summary>
 
-It is a **dependency-free custom PHP 8.2+ framework** (no Laravel, no Composer required). Dompdf and PHPMailer are vendored in `lib/`. Designed to run on **cPanel shared hosting, VPS, and XAMPP** with zero environment friction.
+- [🚀 Overview](#-overview)
+- [✨ Key Features](#-key-features)
+- [📂 Project Layout](#-project-layout)
+- [🏗️ Architecture](#️-architecture)
+- [🗺️ Phase Roadmap](#️-phase-roadmap)
+- [🛠️ Tech Stack](#️-tech-stack)
+- [💾 Installation — cPanel Shared Hosting](#-installation--cpanel-shared-hosting)
+- [🪟 Installation — XAMPP (Windows)](#-installation--xampp-windows)
+- [⏰ Cron Jobs](#-cron-jobs)
+- [💻 CLI Commands](#-cli-commands)
+- [🔐 Security](#-security)
+- [🧪 Testing](#-testing)
+- [⚠️ Known Limitations](#️-known-limitations)
+- [🤝 Contributing](#-contributing)
+- [📄 License](#-license)
+- [📞 Support](#-support)
+
+</details>
+
+---
+
+## 🚀 Overview
+
+BOL ISP Manager handles the full subscriber lifecycle — from provisioning and billing to network automation, reseller/partner management, and usage accounting with walled-garden enforcement.
+
+| Capability | Description |
+|------------|-------------|
+| **Subscribers** | Customer CRUD, PPPoE/Hotspot connections, packages, areas, NID, MAC, static IP, advance balance |
+| **Billing** | Calendar / fixed-monthly / anniversary cycles with pro-rating, invoices + PDF, duplicate-protected payments, credit/debit notes, refunds (maker-checker), dunning, double-entry ledger |
+| **Customer Portal** | Isolated self-service portal — registration, login, invoices, payments, tickets, profile |
+| **Network Automation** | BOL Network Agent (PHP CLI), RouterOS API v6/v7 (plain + TLS, fingerprint pinning), safe job queue, session/health monitoring |
+| **Operations** | Staff tickets, inventory + stock, employees/attendance/tasks, reporting center (CSV + PDF), bulk CSV import/export |
+| **AI Intelligence** | Local deterministic assistant (English + Bangla), revenue forecast, churn risk, anomaly detection |
+| **Integrations** | SMS (generic / BulkSMSBD / Infobip), WhatsApp (Meta Cloud / generic), email via PHPMailer, notification queue, topology view |
+| **Resellers** | Partner CRUD, wallet top-up / commission / correction / statement, wallet as payment method |
+| **Usage & Walled Garden** | Per-connection data quota vs package limit, auto-suspend/reactivation, threshold alerts (50/75/90/100%), usage reports, captive portal redirect |
 
 > 📊 Full phase status: [`PROJECT_STATUS.md`](PROJECT_STATUS.md) · Roadmap/history: [`TODO.md`](TODO.md) · Upgrade notes: [`docs/UPGRADING.md`](docs/UPGRADING.md)
 
 ---
 
-## Key Features
+## 📂 Project Layout
 
-| Area | Capabilities |
-|------|-------------|
-| **Subscribers** | Customer CRUD, connections (PPPoE/Hotspot), packages, areas, NID, MAC, static IP, advance balance |
-| **Billing** | Calendar / fixed-monthly / anniversary cycles with pro-rating, invoices + PDF, duplicate-protected payments, credit/debit notes, refunds (maker-checker), dunning, double-entry ledger, reconciliation |
-| **Dashboard** | 12 KPI widgets + Chart.js charts, router health, dark mode |
-| **Customer Portal** | Isolated self-service portal — registration, login, invoices, payments, tickets, profile |
-| **Network Automation** | BOL Network Agent (PHP CLI, outbound HTTPS), RouterOS API v6/v7 (plain + TLS, legacy + modern login, fingerprint pinning), safe job queue, PPPoE + Hotspot, session/health monitoring |
-| **Operations** | Staff tickets, inventory + stock movements, employees/attendance/tasks, reporting center (CSV + PDF), bulk CSV import/export |
-| **AI Intelligence** | Local deterministic assistant (English + Bangla), revenue forecast, churn risk, anomaly detection, PDF reports, optional encrypted OpenAI/Claude/Gemini keys |
-| **Integrations** | SMS (generic HTTP / BulkSMSBD / Infobip), WhatsApp (Meta Cloud / generic JSON), email via vendored PHPMailer, notification queue + logs, network topology view |
-| **Resellers** | Reseller CRUD, partner wallet (top-up / commission / correction / statement), reseller wallet as a payment method, `NumberSequence` partner codes |
-| **Phase 9 — Usage & Walled Garden** | Per-connection data quota vs `packages.data_quota_mb`, auto-suspend/reactivation, threshold alerts (50/75/90/100%), usage reports, captive portal / walled-garden redirect page |
+```text
+bol-isp-manager/
+├── app/
+│   ├── Core/             # Framework core: Router, Database, View, Auth, Csrf, Session, Lang, Config
+│   ├── Controllers/      # HTTP controllers (admin + Portal/)
+│   │   └── Portal/       # Customer portal controllers (Auth, Dashboard, Captive)
+│   ├── Models/           # Domain models (Customer, Package, Invoice, …)
+│   ├── Services/         # Business services (UsageService, PaymentService, NetworkSyncService, …)
+│   ├── Support/          # Helpers (Paginator, Scope, Money, Phone)
+│   └── Views/            # Views (layouts/main, layouts/portal, admin pages)
+├── config/
+│   ├── app.php           # Application version & settings
+│   └── env.php           # Installer-created (0600) — DB credentials + encryption key
+├── database/migrations/  # Numbered SQL migrations (001_core … 016_quota_exceeded_reason)
+├── lib/                  # Vendored: Dompdf, PHPMailer
+├── public/               # Document root (index.php, assets/)
+├── storage/              # Backups, logs, cache, sessions (writable)
+├── tests/                # static_check, agent_unit, run, agent_e2e
+├── docs/                 # DEPLOYMENT, UPGRADING, TESTING, NETWORK, BILLING, ARCHITECTURE
+└── agent/                # BOL Network Agent (PHP CLI)
+```
+
+### Project structure diagram
+
+```mermaid
+graph TD
+    subgraph Public ["public/ (Document Root)"]
+        index[ index.php ]
+        assets[ assets/ ]
+    end
+
+    subgraph App ["app/"]
+        Core[ Core/ ]
+        Ctrl[ Controllers/ ]
+        Models[ Models/ ]
+        Svc[ Services/ ]
+        Views[ Views/ ]
+    end
+
+    subgraph Config ["config/"]
+        app[ app.php ]
+        env[ env.php ]
+    end
+
+    subgraph DB ["database/migrations/"]
+        m[ 001 → 016.sql ]
+    end
+
+    subgraph Storage ["storage/"]
+        backups[ backups/ ]
+        logs[ logs/ ]
+        cache[ cache/ ]
+    end
+
+    subgraph Tests ["tests/"]
+        static[ static_check.php ]
+        unit[ agent_unit.php ]
+    end
+
+    Public --> App
+    App --> Config
+    App --> DB
+    App --> Storage
+    Tests -.-> App
+```
 
 ---
 
-## Phase Roadmap
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    subgraph UserLayer ["User Layer"]
+        Staff[ Staff Admin ]
+        Customer[ Customer Portal ]
+    end
+
+    subgraph Web ["Web Layer (PHP 8.2+)"]
+        Router[ Router ]
+        Controller[ Controllers ]
+        Service[ Services ]
+    end
+
+    subgraph Data ["Data Layer"]
+        MySQL[ ( MySQL / MariaDB ) ]
+        Storage[ storage/ ]
+    end
+
+    subgraph Network ["Network Layer"]
+        Agent[ BOL Network Agent ]
+        RouterOS[ MikroTik RouterOS ]
+    end
+
+    Staff --> Web
+    Customer --> Web
+    Web --> Data
+    Agent <--> RouterOS
+    Agent -.-> Web
+```
+
+---
+
+## 🗺️ Phase Roadmap
 
 | Phase | Area | Status |
 |-------|------|--------|
@@ -81,43 +191,21 @@ It is a **dependency-free custom PHP 8.2+ framework** (no Laravel, no Composer r
 
 ---
 
-## Tech Stack
+## 🛠️ Tech Stack
 
 ```
-Backend : PHP 8.2+ (no Composer, no framework)
-Database: MySQL 8.0.16+ / MariaDB 10.4+
-Frontend: Bootstrap 5, vanilla JS, Chart.js
-PDF     : Dompdf (vendored)
-Mail    : PHPMailer (vendored)
-Auth    : bcrypt password hashing, CSRF tokens, AES-256-GCM credential encryption
-```
-
----
-
-## Project Structure
-
-```
-bol-isp-manager/
-├── app/
-│   ├── Core/             # Framework core (Router, Database, View, Auth, Csrf, Session, Lang, Config)
-│   ├── Controllers/      # HTTP controllers (admin + Portal/)
-│   ├── Models/           # Domain models (Customer, Package, Invoice, …)
-│   ├── Services/         # Business services (UsageService, PaymentService, NetworkSyncService, …)
-│   ├── Support/          # Helpers (Paginator, Scope, Money, Phone)
-│   └── Views/            # Blade-like PHP views (layouts/main, layouts/portal, admin pages)
-├── config/               # app.php (version), env.php (created by installer, 0600)
-├── database/migrations/  # Numbered SQL migrations (001_core … 016_quota_exceeded_reason)
-├── lib/                  # Vendored: Dompdf, PHPMailer
-├── public/               # Document root (index.php, assets/)
-├── storage/              # Backups, logs, cache, sessions (writable)
-├── tests/                # static_check, agent_unit, run, agent_e2e
-├── docs/                 # DEPLOYMENT, UPGRADING, TESTING, NETWORK, BILLING, ARCHITECTURE
-└── agent/                # BOL Network Agent (PHP CLI)
+Backend   : PHP 8.2+ (no Composer, no framework)
+Database  : MySQL 8.0.16+ / MariaDB 10.4+
+Frontend  : Bootstrap 5, vanilla JS, Chart.js
+PDF       : Dompdf (vendored in lib/)
+Mail      : PHPMailer (vendored in lib/)
+Auth      : bcrypt, CSRF tokens, AES-256-GCM credential encryption
+Hosting   : cPanel shared hosting, VPS, XAMPP
 ```
 
 ---
 
-## Installation — cPanel Shared Hosting
+## 💾 Installation — cPanel Shared Hosting
 
 1. **Upload** the project folder contents (e.g. `/home/USER/bol/`). Do **not** upload a local `config/env.php`.
 2. **Document root:** point the domain/subdomain to `bol/public`.  
@@ -132,13 +220,13 @@ Step-by-step: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
 
 ---
 
-## Installation — XAMPP (Windows)
+## 🪟 Installation — XAMPP (Windows)
 
 Copy to `C:\xampp\htdocs\bol`, start Apache + MySQL, create an empty database `bol` in phpMyAdmin, open `http://localhost/bol/`. Enable `openssl`, `mbstring`, `pdo_mysql` in `php.ini`.
 
 ---
 
-## Cron Jobs
+## ⏰ Cron Jobs
 
 ```cron
 * * * * *   /usr/local/bin/php /home/USER/bol/bin/network.php
@@ -149,7 +237,7 @@ Copy to `C:\xampp\htdocs\bol`, start Apache + MySQL, create an empty database `b
 
 ---
 
-## CLI Commands
+## 💻 CLI Commands
 
 ```
 php bin/migrate.php [--seed]                         apply pending migrations (+ reseed reference data)
@@ -169,34 +257,22 @@ php tests/agent_e2e.php H DB_test U P                server + real agent + simul
 
 ---
 
-## Usage
+## 🔐 Security
 
-### Usage Accounting & Walled Garden (Phase 9)
-
-- Each `package` carries `data_quota_mb`. Usage is reconciled per billing cycle (`calendar`, `fixed_monthly`, `anniversary`) from `active_sessions` + `session_history`.
-- Connections exceeding quota are **auto-suspended** (walled garden) and can be reactivated at cycle reset or manually.
-- Staff view: `/usage` (list), `/usage/{id}` (detail + reconcile), `/usage/report` (system-wide GB report).
-- Captive portal: suspended/quota-exceeded customers are redirected to `/portal/captive` on login, showing their usage, quota, cycle, and support contact.
-- Permissions: `usage.view` (staff), `usage.manage` (reconcile).
-
-### Reseller / Partner Wallet (Phase 8)
-
-- Reseller CRUD with partner wallet balance, top-up / commission / correction / statement.
-- Reseller wallet is a payment method inside the atomic payment transaction with double-entry ledger.
-- Read-only `/my-wallet` for linked reseller users.
-
----
-
-## Configuration
-
-`config/app.php` — application version, base URL override, session settings.  
-`config/env.php` — **created by the installer** (mode `0600`). Holds DB credentials and the **encryption key**. Back it up separately; without it, stored router passwords and integration secrets cannot be decrypted.
+| Item | Practice |
+|------|----------|
+| `config/env.php` | Holds DB credentials + **encryption key**. Created `0600`. Back it up separately — without it, stored secrets cannot be decrypted. |
+| Router credentials | Default to **agent-local** (never sent to this server); stored-encrypted mode is optional. |
+| Integration secrets | Encrypted at rest (AES-256-GCM), never rendered back to the browser. |
+| CSRF | All POST routes protected except the three agent API routes (enforced by `static_check.php`). |
+| HTTPS | Required before registering a network agent. |
+| Backups | Folder denied by `.htaccess`. Store copies off-server. |
 
 Preserve `config/env.php` and `storage/` on upgrades.
 
 ---
 
-## Testing
+## 🧪 Testing
 
 See [`docs/TESTING.md`](docs/TESTING.md) for the full smoke matrix, backup drill (`docs/BACKUP_RECOVERY.md`) and cPanel go-live checklist.
 
@@ -214,18 +290,7 @@ Real cPanel deployment, real MikroTik lab, live SMS/WhatsApp/SMTP providers, res
 
 ---
 
-## Security
-
-* `config/env.php` holds DB credentials and the **encryption key** — back it up separately (`0600`).
-* Router API credentials default to **agent-local** (never sent to this server); stored-encrypted mode is optional.
-* Secrets in `/integrations` and `/ai/settings` are encrypted at rest (AES-256-GCM) and never rendered back.
-* All POST routes are CSRF-protected except the three agent API routes (enforced by `static_check.php`).
-* HTTPS is required before registering a network agent.
-* Backups contain customer data; the backup folder is denied by `.htaccess`. Store copies off-server.
-
----
-
-## Known Limitations
+## ⚠️ Known Limitations
 
 * PPPoE-focused network automation (Hotspot supported).
 * PDF reports are English-only with BDT currency.
@@ -234,7 +299,7 @@ Real cPanel deployment, real MikroTik lab, live SMS/WhatsApp/SMTP providers, res
 
 ---
 
-## Contributing
+## 🤝 Contributing
 
 1. Fork the repository.
 2. Create a feature branch (`git checkout -b feature/your-feature`).
@@ -246,13 +311,13 @@ Please run `php tests/static_check.php` and `php tests/agent_unit.php` before su
 
 ---
 
-## License
+## 📄 License
 
 MIT License. See [`LICENSE`](LICENSE) for details.
 
 ---
 
-## Support
+## 📞 Support
 
 * **Docs:** [`docs/`](docs/) — deployment, upgrading, testing, network, billing, architecture
 * **Status:** [`PROJECT_STATUS.md`](PROJECT_STATUS.md)
