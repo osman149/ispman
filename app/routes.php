@@ -214,6 +214,10 @@ $router->get('/ai/approvals', [AiController::class, 'approvals'], ['perm:ai.appr
 $router->post('/ai/approvals/{id}/decide', [AiController::class, 'decideApproval'], ['perm:ai.approvals']);
 $router->get('/ai/usage', [AiController::class, 'usage'], ['perm:ai.usage']);
 
+// AI Predictive Maintenance & Health
+$router->get('/ai/predictive', [AiController::class, 'predictive'], ['perm:ai.view']);
+$router->get('/ai/health', [AiController::class, 'health'], ['perm:ai.view']);
+
 // Phase 6: integrations (SMS/email/WhatsApp) + topology
 $router->get('/integrations', [IntegrationController::class, 'index'], ['perm:integrations.manage']);
 $router->post('/integrations', [IntegrationController::class, 'save'], ['perm:integrations.manage']);

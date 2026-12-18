@@ -480,4 +480,24 @@ final class AiController extends Controller
             'totals'  => $totals,
         ], 'layouts/main');
     }
+
+    // ─────────────────────────── Predictive Maintenance ───────────────────────────
+
+    public function predictive(): void
+    {
+        $analysis = AiPredictiveMaintenance::analyze();
+        $this->view('ai/predictive', [
+            'title'     => __('ai.predictive_maintenance'),
+            'analysis'  => $analysis,
+        ], 'layouts/main');
+    }
+
+    public function health(): void
+    {
+        $analysis = AiPredictiveMaintenance::analyze();
+        $this->view('ai/health', [
+            'title'    => __('ai.health_scores'),
+            'analysis' => $analysis,
+        ], 'layouts/main');
+    }
 }
