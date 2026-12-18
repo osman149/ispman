@@ -1,3 +1,7 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('nav.dashboard'), 'url' => '/'],
+  ['label' => __('nav.tickets'), 'url' => null],
+]]) ?>
 <div class="page-head">
   <h1><?= e(__('nav.tickets')) ?></h1>
   <?php if (can('tickets.manage')): ?>

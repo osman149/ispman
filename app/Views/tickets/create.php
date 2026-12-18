@@ -1,3 +1,8 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('nav.dashboard'), 'url' => '/'],
+  ['label' => __('nav.tickets'), 'url' => '/tickets'],
+  ['label' => __('tickets.new_ticket'), 'url' => null],
+]]) ?>
 <div class="page-head">
   <h1><?= e(__('tickets.new_ticket')) ?></h1>
   <a href="<?= e(url('/tickets')) ?>" class="btn btn-outline-secondary"><?= e(__('common.back')) ?></a>

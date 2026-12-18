@@ -1,3 +1,8 @@
+<?= \App\Core\View::partial('components/breadcrumb', ['breadcrumbs' => [
+  ['label' => __('nav.dashboard'), 'url' => '/'],
+  ['label' => __('nav.tickets'), 'url' => '/tickets'],
+  ['label' => '#' . e($ticket['ticket_no']), 'url' => null],
+]]) ?>
 <div class="page-head">
   <h1><?= e(__('common.ticket_no')) ?> #<?= e($ticket['ticket_no']) ?></h1>
   <div class="d-flex gap-2">
